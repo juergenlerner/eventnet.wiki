@@ -8,3 +8,6 @@ A relational event model, consequently, seeks to explain _who is going to do whe
 
 The **event network analyzer** software tackles this by taking one or several input files, containing lists of relational events, and computing expanatory variables (_statistics_) for all observations, events and non-events, that can then be analyzed by standard statistical software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/). 
       
+## Starting eventnet
+
+To use eventnet, download the file [eventnet-0.4.jar](https://github.com/juergenlerner/eventnet/blob/master/eventnet-0.4.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.4.jar`.
