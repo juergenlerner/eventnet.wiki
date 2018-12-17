@@ -6,3 +6,4 @@ Eventnet is written in java and should run on any computer on which the [java ru
 
 ## First steps and tutorials.
 
+A first introduction to eventnet is provided in the [first-steps tutorial](First steps (tutorial)).
