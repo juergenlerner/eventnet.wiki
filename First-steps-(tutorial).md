@@ -10,4 +10,12 @@ The **event network analyzer** software tackles this by taking one or several in
       
 ## Starting eventnet
 
-To use eventnet, download the file [eventnet-0.4.jar](https://github.com/juergenlerner/eventnet/blob/master/eventnet-0.4.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.4.jar`.
+To use eventnet, download the [JAR file of the latest version](https://github.com/juergenlerner/eventnet/wiki) and start the program by double-clicking or via the command `java -jar eventnet-x.y.jar`. (The latter option is even preferable since you will get more detailed error messages, if any, and you can increase the memory size. For instance, the command `java -jar -Xmx4g eventnet-x.y.jar` starts eventnet with 4GB memory, etc.)
+
+A graphical user interface (GUI) opens in which you can specify the input data and what eventnet should do with it. All of these specifications can be saved in a **configuration file**, which can be opened in eventnet on the same or a different computer. A saved configuration, thus, ensures reproducibility and can save a lot of work.
+
+##Eventnet configurations
+
+A configuration, together with the input data determines the result. This ensures reproducibility. It is also possible to create or modify the configuration file (which is in XML format) "by hand"; or otherwise and let eventnet execute the computations. Configurations can be saved, loaded, renamed, or executed via the `file` menu and/or in the area on the left-hand side of the eventnet GUI. The content of a configuration is specified in the six tabs in the larger right-hand side of the eventnet GUI. The content of these tabs should be filled in order, from (i) to (vi), since options for latter settings might depend on previous ones.
+
+The six parts of a configuration, specified each in one of the six tabs, are described in the following. (The description below is very short. More details can be found in the [basic tutorial](../Basic-tutorial).)
