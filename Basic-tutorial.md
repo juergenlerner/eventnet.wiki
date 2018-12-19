@@ -8,9 +8,25 @@ The event network that we study is a two-mode network in which users interact wi
 Readers interested in following the steps below can download these dyadic events in the file [human_migration_events.zip](https://github.com/juergenlerner/eventnet/blob/master/data/wiki/human_migration/human_migration_events.zip) (10.5 MB). You have to extract (unzip) this file on your computer to use it in eventnet. This event network consists of more than 950,000 relational events, connecting 87,000 registered users with 4,000 articles. The eventnet configuration to reproduce this study can be downloaded as the file [human_migration_configuration.xml](https://github.com/juergenlerner/eventnet/blob/master/data/wiki/human_migration/human_migration_configuration.xml).
 
 ## Starting eventnet and loading the configuration
+[_(top)_](#study-overview)
 
 To follow the steps below [download eventnet](https://github.com/juergenlerner/eventnet/wiki) and start the program (open the graphical user interface), download the event file linked above and possibly (unless you want to make all settings yourself) the configuration file.
 
 To load that configuration into eventnet, use the `file` menu, choose **merge into current configuration** (if you want to preserve the current configuration, then choose **open configuration**) browse to the configuration file and open it. The minimal change in this configuration that you have to do yourself is to set the input directory (click on the **browse** button in the _files_-tab and locate the previously downloaded event file on your computer) and the output directory. It is advisable to choose an empty output directory or at least one in which there is no valuable data; _better do not use the input directory as output directory_. In general, eventnet might produce several output files whose names are assembled depending on the configuration settings. After these changes, you should already be able to execute the computation by clicking on the **process** button (left-hand side of the GUI). However, below we discuss the options (and their effect) in the six tabs of the eventnet GUI. See the [first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/First-steps-(tutorial)) for an overview.
 
 You can save a modified configuration via the **file** menu (or by typing _Control-s_). This allows you to continue after closing and restarting eventnet, to send the configuration to others for reproducibility, etc. Remember that the input data together with the configuration determines the output (up to potential random sampling).
+
+## File tab
+[_(top)_](#study-overview)
+     
+In the file tab you can set one or several input event files (or directories), CSV settings to parse these files, and an output directory. Different files can for instance contain events from different but comparable event networks. The results computed from different input files will also be written to different output files.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/file_tab.png" width="800px" alt="file tab" />
+
+If you select several files then these must have a compatible structure. That is, components that are referenced in the next tab (_events_) must be present in all files and they must have the same column names. If you select directories, instead of files, then eventnet processes all files in the choosen directories. Additionally you can define that only files with a given ending (such as _.csv_) in these directories should be processed. If directories are selected then the output files will be written into respective subdirectories of the given output directory.
+
+The delimiter in the CSV settings defines the character that separates one entry from the next. In our example, this is the semicolon. Quote characters are often used to enclose text that might contain the delimiter character. At the moment the input file(s) must have a header, that is, the column names must be explicitly given in the file. A preview table shows the first few lines of the input file. Wrong CSV settings often become apparent in this preview.
+
+In the given example there are four columns named _time_, _user_, _article_, and _type_. One line in this file encodes that a given user contributed to a given article at the given point in time; the interaction type can be either _edit_ or _talk_.
+
+As indicated above, you should choose as output directory one that contains no valuable data since (assuming some bad luck with the file names) some of its content might be overwritten.
