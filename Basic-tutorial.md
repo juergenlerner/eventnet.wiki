@@ -8,7 +8,7 @@ The event network that we study is a two-mode network in which users interact wi
 Readers interested in following the steps below can download these dyadic events in the file [human_migration_events.zip](https://github.com/juergenlerner/eventnet/blob/master/data/wiki/human_migration/human_migration_events.zip) (10.5 MB). You have to extract (unzip) this file on your computer to use it in eventnet. This event network consists of more than 950,000 relational events, connecting 87,000 registered users with 4,000 articles. The eventnet configuration to reproduce this study can be downloaded as the file [human_migration_configuration.xml](https://github.com/juergenlerner/eventnet/blob/master/data/wiki/human_migration/human_migration_configuration.xml).
 
 ## Starting eventnet and loading the configuration
-[_(top)_](#study-overview)
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
 
 To follow the steps below [download eventnet](https://github.com/juergenlerner/eventnet/wiki) and start the program (open the graphical user interface), download the event file linked above and possibly (unless you want to make all settings yourself) the configuration file.
 
@@ -17,7 +17,7 @@ To load that configuration into eventnet, use the `file` menu, choose **merge in
 You can save a modified configuration via the **file** menu (or by typing _Control-s_). This allows you to continue after closing and restarting eventnet, to send the configuration to others for reproducibility, etc. Remember that the input data together with the configuration determines the output (up to potential random sampling).
 
 ## File tab
-[_(top)_](#study-overview)
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
      
 In the file tab you can set one or several input event files (or directories), CSV settings to parse these files, and an output directory. Different files can for instance contain events from different but comparable event networks. The results computed from different input files will also be written to different output files.
 
@@ -30,3 +30,24 @@ The delimiter in the CSV settings defines the character that separates one entry
 In the given example there are four columns named _time_, _user_, _article_, and _type_. One line in this file encodes that a given user contributed to a given article at the given point in time; the interaction type can be either _edit_ or _talk_.
 
 As indicated above, you should choose as output directory one that contains no valuable data since (assuming some bad luck with the file names) some of its content might be overwritten.
+
+## Event tab
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
+
+In the second tab (_events_) you can map the different components of an event to columns of the input file (or set them to `<implied>`) and define whether the event network is one-mode or multi-mode.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/event_tab.png" width="800px" alt="event tab" />
+
+The seven components of an event are _SOURCE_, _TARGET_, _TIME_, _TYPE_, _WEIGHT_, _EVENT_INTERVAL_ID_, and _NETWORK_ID_. Only the source and the target are required, the other components can be set to `<implied>`, with varying defaults for the different components. Even the source and/or the target could be empty for some events. For instance, events that happen on nodes (rather than on dyads), or events that set node attributes, could be given by events where the source or the target gives the respective node and where the other component is empty. The different components are explained in the following.
+
+* **(source)** indicates who initiates the event. In our example the user is the source.
+* **(target)** indicates who receives the event. In our example the article is the target.
+* **(time)** gives the time of the event. Time can be given by integers, decimal numbers, or date-time strings such as `18.06.2018` or `2017-12-22T11:39:50Z`. In the latter case, additional information about how to parse and interpret the data-time strings has to be given in the next tab (_time_). Events in the file must be sorted in time from the first event to the last event. (As an exception of that rule, see the _network id_ component below.) Several events might happen at the same point in time; these are called "simultaneous events". If time is implied then events are implicitly numbered 1, 2, 3, ..., and these numbers are taken as the event time. In our example we have time given by integers representing milliseconds (the time precision is still seconds since the last three digits are always 000).
+* **(type)** gives categorical (multinomial) information about what the source does to the target. If type is implied then it is implicitly equal to `EVENT`. In our example we have two types, _edit_ and _talk_.
+* **(weight)** is a decimal (or integer) number giving the strength, magnitude, etc of the event. If weight is implied then it is implicitly equal to one. In our example we do not have event weights. However, it would be thinkable that edit events have weight equal to the number of characters modified and talk events have weight equal to the number of characters of the user's contribution to the discussion page.
+* **(event interval id)** is a string that marks sub-sequences of simultaneous events, when simultaneity is not defined by the time variable but is externally given. For instance, if time is implied we might still have some information that certain events happen simultaneously. Consecutive events that have the identical value in the event interval id _might_ be considered as simultaneous, dependent on settings in the next tab (_time_). In our example we do not have explicit event interval ids.
+* **(network id)** marks sub-sequences that occur in the same event network. By default (that is, if the network id is implied) events in one file are considered as occurring in the same network. However it is possible to specify that events in the same file belong to different networks by providing a network id. In this case, all events in the same network have to appear consecutively in the file and events within a network have to be ordered in time. Events from different networks are considered to be independent of each other so that statistics explaining events in one network do not depend on any events from another network. Eventnet will use different output files for events from different networks, even if these are in the same input file. In our example we do not have explicit network ids so that all events in the single input file are considered to occur in the same network.
+
+Apart from assigning (some of) the seven event components, you can also define whether the network is one-mode (that is, it has a single node set) or multi-mode (that is, it has two or more node sets). If the network is multi-mode then you can assign intuitive names to the different node sets. In our example, we have a two-mode network whose node sets are called "users" and "articles". If the network is multi-mode you have to map events types to pairs of node sets: one from which the sources of the events are taken and one containing the targets of events. Different event types (click on the **learn event types from file** button to enter the event types into eventnet) can occur between different sets of nodes. For instance it would be possible that events of some type occur from users to articles, events from a second type from articles to users, events from a third type from users to users, etc. Thus, multi-mode networks in eventnet are "mixed mode". In our example, however, we have that events of both types, _edit_ and _talk_, have sources from the set of users and targets from the set of articles. Direct communication between users would be an example of events happening from users to users; however, we do not have direct communication between users in our example data. The check boxes **allow loops** are only relevant for types of events where sources and targets are taken from the same set. Indeed, if sources and targets are taken from different sets, then they cannot be equal and so there cannot be any loops. 
+
+The settings for multi-mode networks can also restrict the risk set, that is, the pairs of nodes on which an event of a certain type could happen. See the description on the _observation tab_ for more information on this.
