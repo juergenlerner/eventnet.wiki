@@ -9,3 +9,5 @@ Eventnet is written in java and should run on any computer on which the [java ru
 A first introduction to eventnet is provided in the [first-steps tutorial](First-steps-(tutorial)).
 
 More details can be found in the [basic tutorial](Basic-tutorial).
+
+We further illustrate how to [analyze large event networks](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)), comprising millions of nodes and hundreds of millions of events.
