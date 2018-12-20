@@ -1,5 +1,7 @@
 In this tutorial we illustrate how networks of relational events can be analyzed with eventnet and describe the most relevant options. For illustration we take a case study in which we analyze the collective production of Wikipedia articles by voluntary users. The description of eventnet provided by this tutorial, however, goes beyond the options that are necessary for this study. You might also have a look at the [first-steps tutorial](First-steps-(tutorial)) for getting an overview about what eventnet does.
 
+In this tutorial we first [outline a study](#study-overview) from which we take our example data followed by a description of how to [load the example configuration](#starting-eventnet-and-loading-the-configuration). We then describe options that can be set in the six different tabs of the eventnet GUI ([file tab](#file-tab), [event tab](#event-tab), [time tab](#time-tab), [attributes tab](#attributes-tab), [statistics tab](#statistics-tab), and [observations tab](#observations-tab)) and close by a description on [how to analyze the output files with R](#analyzing-the-output-files-with-R).
+
 ## Study overview
 In this study we analyze network effects that drive attention of contributing Wikipedia users to Wikipedia articles. In particular, we consider all articles in the English-language edition of Wikipedia that are in the category [Category:Human migration](https://en.wikipedia.org/wiki/Category:Human_migration) or in a sub-category of it or in a sub-category of a sub-category. We consider this research setting as relevant since migration is a topic that is very high on the public agenda and Wikipedia is one of the most popular sources of information. However the main purpose of this webpage is to illustrate the use of the eventnet software.
 
@@ -21,7 +23,7 @@ You can save a modified configuration via the **file** menu (or by typing _Contr
      
 In the file tab you can set one or several input event files (or directories), CSV settings to parse these files, and an output directory. Different files can for instance contain events from different but comparable event networks. The results computed from different input files will also be written to different output files.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/file_tab.png" width="800px" alt="file tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/file_tab.png" width="1000px" alt="file tab" />
 
 If you select several files then these must have a compatible structure. That is, components that are referenced in the next tab (_events_) must be present in all files and they must have the same column names. If you select directories, instead of files, then eventnet processes all files in the choosen directories. Additionally you can define that only files with a given ending (such as _.csv_) in these directories should be processed. If directories are selected then the output files will be written into respective subdirectories of the given output directory.
 
@@ -36,7 +38,7 @@ As indicated above, you should choose as output directory one that contains no v
 
 In the second tab (_events_) you can map the different components of an event to columns of the input file (or set them to `<implied>`) and define whether the event network is one-mode or multi-mode.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/event_tab.png" width="800px" alt="event tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/event_tab.png" width="1000px" alt="event tab" />
 
 The seven components of an event are _SOURCE_, _TARGET_, _TIME_, _TYPE_, _WEIGHT_, _EVENT_INTERVAL_ID_, and _NETWORK_ID_. Only the source and the target are required, the other components can be set to `<implied>`, with varying defaults for the different components. Even the source and/or the target could be empty for some events. For instance, events that happen on nodes (rather than on dyads), or events that set node attributes, could be given by events where the source or the target gives the respective node and where the other component is empty. The different components are explained in the following.
 
@@ -57,7 +59,7 @@ The settings for multi-mode networks can also restrict the risk set, that is, th
 
 In the time tab you can specify the format of the time variable as given in the input file and you can define which events are considered as simultaneous.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/time_tab.png" width="800px" alt="time tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/time_tab.png" width="1000px" alt="time tab" />
 
 Time can be given by integers, decimal numbers, or date-time strings such as `18.06.2018` or `2017-12-22T11:39:50Z`. In the latter case, additional information about how to parse and interpret the data-time strings has to be given by specifying a **date format pattern**, such as `dd.MM.yyyy` or `yyyy-MM-dd'T'HH:mm:ss'Z'`. The date can be given in common or less common formats; [see the java documentation for a detailed description](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) (or [ask us](https://github.com/juergenlerner/eventnet)). To provide some guidance on choosing a date format pattern, eventnet shows the current date and time with the currently chosen pattern and the first few time strings from the input file.
 
@@ -75,4 +77,20 @@ Simultaneous events are treated as conditionally independent, given the network 
 Assigning a **time unit** can make the time scale more intuitive. Actually millions or billions of milliseconds are not intuitive; days, for instance, are better. So, in our example, we set `86400000` as the time unit, which is the number of milliseconds of one day. Note that setting the time unit does not decrease the time precision. It just scales the time axis by defining a unit of time. If time is given by date-time strings then it is possible to set (multiples of) natural time spans (such as hour, day, week, month) as time units. If time is given by decimal numbers, a time **precision** has to be specified; for instance, setting the time precision to `0.01` considers two digits after the decimal point, setting it to `1E-10` would consider ten digits after the decimal point, etc.
 
 If the event interval type is `TIME_UNIT`, then there is the possibility to also **return empty time units**. For instance, if the time unit is one day then there might be days on which no event happened. If the respective box (**return empty time units**) has been checked, dummy events representing such empty time units will be generated. These empty time unit events might also generate observations (after all, events could have happened on these days). The dummy events have a flag so that latter components of the configuration (such as attributes or observations) can choose whether to respond to such dummy events or not.	
+
+
+## Attributes tab
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
+
+
+## Statistics tab
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
+
+
+## Observations tab
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
+
+
+## Analyzing the output files with R
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
 
