@@ -78,10 +78,26 @@ Assigning a **time unit** can make the time scale more intuitive. Actually milli
 
 If the event interval type is `TIME_UNIT`, then there is the possibility to also **return empty time units**. For instance, if the time unit is one day then there might be days on which no event happened. If the respective box (**return empty time units**) has been checked, dummy events representing such empty time units will be generated. These empty time unit events might also generate observations (after all, events could have happened on these days). The dummy events have a flag so that latter components of the configuration (such as attributes or observations) can choose whether to respond to such dummy events or not.	
 
-
 ## Attributes tab
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
 
+Attributes record essential information about past events. Attributes are functions assigning numerical (decimal) values to dyads (that is, to pairs of nodes), to nodes, or to the whole network. The values of attributes, in general, change as time moves on. Attributes are used to define explanatory variables ([statistics](#statistics-tab)) that explain the rate of future events and/or to define the risk set (see the [observation tab](#observations-tab)).
+
+<img src="https://github.com/juergenlerner/eventnet/raw/master/img/wiki/attribute_tab.png" width="800px" alt="attribute tab" />
+
+Eventnet provides common and less common types and variants of attributes. Among the most common are dyadic attributes that aggregate, separately for each pair of nodes `(u,v)`, past events initiated by node `u` and directed to node `v`. For instance, such a dyadic attribute might simply count such events (potentially only events of a given type), it might aggregate the weight of such events, and it might have a decay that decreases the influence of past events as time moves on. Common node-level attributes might aggregate in-comming or out-going (or both) events of nodes and common network-level events might aggregate all events among any nodes, giving an indicator of the current activity level in the whole network. Attributes might also remember the time points of the last event (in the whole network, incident to a given node, or on a given dyad).
+
+To create a new attribute click on the **create** button. Then you have to select the attribute class (dyad, node, or network) and then its type. A dialog opens in which the attribute can be defined. The list of attributes that have already been defined is shown in the attributes tab. Those attributes can also be modified (**edit**), **removed**, or a **copy of them can be edited**. The latter option is convenient if attributes share some common settings. In the following we describe the definition of some of the attributes used in our example.
+
+The image below shows a dialog to define an attribute named **edit** which counts for each pair of nodes `(u,a)`, where `u` is a Wikipedia user and `a` is a Wikipedia article, the number of past events of type _edit_ from `u` to `a`, that is, the number of times user `u` edited article `a` before the current time. We have a similar attribute named **talk** which records the number of past talk events on user-article pairs.
+
+<img src="https://github.com/juergenlerner/eventnet/raw/master/img/wiki/attribute_dyad_level.png" width="400px" alt="dyad-level attribute dialog" />
+
+Only few of the possible options for defining attributes are used in this concrete example. For instance, attributes might have a decay which means that, if no update happens in between, their value gets halved whenever the time advances by a given **halflife** period. Attributes with a decay give more weight to recent past events. Attributes can also define that they are rounded down to zero if their value drops below a given threshold (which might happen due to decay).  
+
+The last two sections **updates by events** and **updates by time** can define types of events whose weights are used to update the current attribute values, or time variables that are used to update current values. As an example for the former option we add the weights of events of type _edit_ to the current attribute value (these weights are actually equal to one in the given example in which event weights are implied). An an example of the latter option the attribute **last event time** records the time of the last event on a given dyad (these settings can be viewed by clicking the **edit** button close to that attribute in the attribute tab). Common functions (or lists of functions) can be applied to transform weights or time variables before updating values.
+
+Node-level attributes can aggregate in-comming or out-going events (or both) incident to nodes. In our example we have, separately for the two event types _edit_ and _talk_, attributes for the activity (out-degree) of users and the popularity (in-degree) of articles.
 
 ## Statistics tab
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
