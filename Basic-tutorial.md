@@ -83,7 +83,7 @@ If the event interval type is `TIME_UNIT`, then there is the possibility to also
 
 Attributes record essential information about past events. Attributes are functions assigning numerical (decimal) values to dyads (that is, to pairs of nodes), to nodes, or to the whole network. The values of attributes, in general, change as time moves on. Attributes are used to define explanatory variables ([statistics](#statistics-tab)) that explain the rate of future events and/or to define the risk set (see the [observation tab](#observations-tab)).
 
-<img src="https://github.com/juergenlerner/eventnet/raw/master/img/wiki/attribute_tab.png" width="800px" alt="attribute tab" />
+<img src="https://github.com/juergenlerner/eventnet/raw/master/img/wiki/attribute_tab.png" width="1000px" alt="attribute tab" />
 
 Eventnet provides common and less common types and variants of attributes. Among the most common are dyadic attributes that aggregate, separately for each pair of nodes `(u,v)`, past events initiated by node `u` and directed to node `v`. For instance, such a dyadic attribute might simply count such events (potentially only events of a given type), it might aggregate the weight of such events, and it might have a decay that decreases the influence of past events as time moves on. Common node-level attributes might aggregate in-comming or out-going (or both) events of nodes and common network-level events might aggregate all events among any nodes, giving an indicator of the current activity level in the whole network. Attributes might also remember the time points of the last event (in the whole network, incident to a given node, or on a given dyad).
 
@@ -102,6 +102,21 @@ Node-level attributes can aggregate in-comming or out-going events (or both) inc
 ## Statistics tab
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
 
+Statistics are the variables that explain future event as a function of past events, that is, as a function of attributes defined in the attribute tab. 
+
+<img src="https://github.com/juergenlerner/eventnet/raw/master/img/wiki/statistic_tab.png" width="1000px" alt="statistic tab" />
+
+The predicted rate of events on a dyad `(u,v)` can depend on
+
+* past events on `(u,v)`, `(v,u)`, or both (**DYAD_STATISTIC**)
+* past events incident to `u`, `v`, or both (**DEGREE_STATISTIC**)
+* common neighbors of `u` and `v` (**TRIANGLE_STATISTIC**)
+* 4-cycles including the dyad `(u,v)` (**FOUR_CYCLE_STATISTIC**)
+* attributes of `u` or `v` (**NODE_STATISTIC**)
+
+The last variant can also mimick degree statistics, if degrees have been maintained in attributes (as in our example). This option is even more efficient than computing degrees from dyad-level attributes. The statistics that depend on the concatenation of ties (triangle and four-cycle) can take values from different attributes for the different ties. For instance, assuming that we have a dyad-level attribute representing friendship among actors and a dyad-level attribute representing enmity, we can, for instance, define a triangle statistic "enemy of friend" dependent on common neighbors that are friends of `u` and enemies of `v`.
+
+In our example we define as explanatory variables (statistics) dyad statistics, modeling the tendency to repeatedly contribute to the same article; degree statistics (actually operationalized as node statistics), modeling activity and popularity effects; and four cycle statistics, modeling local clustering of users and articles. We do not consider triangle statistics since we analyze a bipartite network. These statistics are defined separatly based on past edit events and past talk events.
 
 ## Observations tab
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
