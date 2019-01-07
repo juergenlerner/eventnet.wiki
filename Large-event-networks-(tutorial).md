@@ -74,3 +74,11 @@ The given [configuration file](https://github.com/juergenlerner/eventnet/raw/mas
 * **(varying m for fixed p)** For _p=0.00001_ and eight different values of _m_, starting from _m=1_ and doubling in each step, we define ten observations for each of these combinations of sample parameters. This allows us to assess the benefit of sampling more controls per event.
 * **(varying m and p for a given total budget of dyads)** Keeping the number of sampled dyads (events plus controls) constant at the value determined by _p=0.0001_ and _m=5_, we let _m_ vary from 2 to 256 and decrease _p_ accordingly, and define 10 observations for each of these combinations of values. This allows us to assess whether more events at the expense of less controls, or the other way round, gives more reliable estimates.
 
+## Results
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial))
+
+In general, some tens of thousands of events (sampled from the 360 million input events) and a small number of controls per event seem to be enough to reliably estimate model parameters. Some of the effecs, most notably the degree effects **popularity** and **activity** can even be estimated with much smaller numbers of events, such as a few hundred. The parameter of the repetition effect turned out to be the one that has the highest variability caused by sampling. This is probably caused by very skewed distributions of the repetition variable among the controls: most controls have a value of zero and only very few are assigned non-zero values. The variability in parameters is probably due to the rarity of sampling controls with non-zero values in the repetition statistic.
+
+In general, it seems to be preferable to sample more events and less controls if the total budget of sampled dyads is limited. Thus, the number of controls per event (that is, the parameter `number.of.non.events` in the observation definitions) should be set to a small number, for instance, in the interval from two to ten. 
+
+These results will be discussed in more detail in future versions of this tutorial.
