@@ -51,3 +51,26 @@ edit.model <- coxph(edit.surv ~ repetition
 # print model parameters
 print(summary(edit.model))
 ```
+## Sampling
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial))
+
+In each of the 380 observations (see an example below) we sample from the observed events and we apply case-control sampling.
+
+``` xml
+     ...
+     <observation name="EDIT.FIX.00" type="DEFAULT_DYADIC_OBSERVATION" description="edit events"
+	apply.case.control.sampling="true" number.of.non.events="5"
+	apply.sampling.from.observed.events="true" prob.to.sample.observed.events="1.0E-4"
+	source.node.set="users" target.node.set="articles"/>
+     ...
+```
+
+Sampling from the observed events means that statistics are not computed for all input events but only for a random sample of them. In the observation above, the probability to include any given input event in the sample is _p=0.0001_, that is, we include on average one event out of 10,000 input events in each of the resulting CSV files in the output directory. Case-control sampling means that for each sampled observed event we include a fixed number randomly selected controls, that is, dyads from the risk set <b>not</b> experiencing the event at that time. In the example above we select _m=5_ controls per event. The risk set is the full cartesian product consisting of all user-article pairs. (The size of this risk set is larger than 30 trillion at the end of the observation period.)
+
+The given [configuration file](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/all_edits/config.test.sampling.reliability.xml) defines observations for four different types of experiments.
+
+* **(fixed p and m)** We define 100 idential observations with the sample parameters _p=0.0001_ and _m=5_. This allows us to assess the variability of model parameter estimates caused by sampling for these given sample parameters.
+* **(varying p for fixed m)** For _m=5_ and ten different values of _p_, starting from _p=0.00005_ and being divided by 2 in each step, we define ten observations for each of these combinations of sample parameters. This allows us to assess which sample size is just sufficient to reliably estimate the model parameters.
+* **(varying m for fixed p)** For _p=0.00001_ and eight different values of _m_, starting from _m=1_ and doubling in each step, we define ten observations for each of these combinations of sample parameters. This allows us to assess the benefit of sampling more controls per event.
+* **(varying m and p for a given total budget of dyads)** Keeping the number of sampled dyads (events plus controls) constant at the value determined by _p=0.0001_ and _m=5_, we let _m_ vary from 2 to 256 and decrease _p_ accordingly, and define 10 observations for each of these combinations of values. This allows us to assess whether more events at the expense of less controls, or the other way round, gives more reliable estimates.
+
