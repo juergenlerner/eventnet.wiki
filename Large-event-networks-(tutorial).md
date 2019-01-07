@@ -16,7 +16,7 @@ The computation of explanatory variables can be started with the command `java -
       
 Updating directories or filenames might also be done by editing the configuration XML file directly, without starting the eventnet GUI, as indicated in the XML code below.
 
-``` XML
+``` xml
   ...
   <input.files accept=".csv" has.header="true" delimiter="SEMICOLON" quote.char="DOUBLEQUOTE">
     <input.directory name="."/>
@@ -24,4 +24,30 @@ Updating directories or filenames might also be done by editing the configuratio
   </input.files>
   <output.directory name="./output"/>
   ...
+```
+## Network model
+[_(top)_](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial))
+
+Many of the settings provided in the [configuration file](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/all_edits/config.test.sampling.reliability.xml) are similar to those described in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial). Differences include that in this study we have no event types (all events are edit events) and that we [set a decay with a halflife of 30 days](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#attributes-tab) to all attributes. The network effects are given by the [statistics](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#statistics-tab) **repetition**, **popularity**, **activity**, **four-cycle**, and the interaction effect of popularity with activity (**assortativity**). The last effect does not have to be computed explicitly by eventnet. 
+
+A crucial difference is in the sampling strategy, defined in all [observations](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#observations-tab). In this study, where we analyze 360 million events, we also sample from the observed events, in addition to case-control sampling. This is described in more detail in the next section.
+
+An example script for how to analyze each of the output files with R is given in the following.
+``` R
+# attach the library
+library(survival)
+# set the working directory; change potentially
+setwd("./output")
+# read explanatory variables from any of the output files, for instance 
+edit.events <- read.csv2("WikiEvent.2018.csv_EDIT.FIX.00.csv", dec = '.')
+# specify and estimate a Cox proportional hazard model
+edit.surv <- Surv(time = rep(0,dim(edit.events)[1]), event = edit.events$IS_OBSERVED)
+edit.model <- coxph(edit.surv ~ repetition 
+                  + article_popularity 
+                  * user_activity 
+                  + four_cycle
+		  + strata(EVENT) 
+                  , data = edit.events)
+# print model parameters
+print(summary(edit.model))
 ```
