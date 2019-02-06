@@ -54,7 +54,15 @@ Open the eventnet GUI. In the **files tab** browse to the input event file (`tin
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_files_tab.png" width="800px" alt="files tab" />
 
-In the **events tab** specify that the `SOURCE` of events is in the column labeled "sender" and the `TARGET` of events is in the column labeled "receiver". No other settings have to be done in this tab. (Indeed, in our tiny example we have no event types or weights; the event time is given implicitly by the order of events in the input file.) These settings are shown in the screenshot below.
+In the **events tab** specify that the **SOURCE** of events is in the column labeled "sender" and the **TARGET** of events is in the column labeled "receiver". No other settings have to be done in this tab. (Indeed, in our tiny example we have no event types or weights; the event time is given implicitly by the order of events in the input file; and the relational events are from a one-mode network.) These settings are shown in the screenshot below.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_events_tab.png" width="800px" alt="events tab" />
+
+In the **time tab** specify that the **event interval type** is `EVENT`. This means that each event happens "alone", that is, there are no simultaneous events. No other settings have to be done in this tab. These settings are shown in the screenshot below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_time_tab.png" width="800px" alt="time tab" />
+
+In the **attributes tab** click on the **create attribute** button. In the next dialog, set the **attribute class** to `DYAD_LEVEL` and the **type name** to `DEFAULT_DYAD_LEVEL_ATTRIBUTE` and click on ok. In the **create or edit attribute dialog** (see below) give a name to this attribute (like "past_interaction"), click on the **add event type** button; the **add event response** dialog opens. Set the **event type** to `EVENT`, click on **set** and then, in the **create attribute dialog** on **ok**. The resulting attribute adds up for each dyad the number of past events that happened on that dyad. There is no scaling, no decay, etc.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_attribute_dialog.png" width="800px" alt="create attribute dialog" />
 
