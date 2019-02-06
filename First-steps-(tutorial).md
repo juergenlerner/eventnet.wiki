@@ -78,7 +78,15 @@ Create a fifth statistic named "transitive_tie" by the settings shown below. Cre
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_transitive_tie.png" width="350px" alt="create statistic transitive tie" />
 
-The statistics tab now displays a list of six statistics as shown below. In the following. eventnet will compute the values of these six statistics for each observation (events and non-event dyads).
+The statistics tab now displays a list of six statistics as shown below. In the following, eventnet will compute the values of these six statistics for each observation (events and non-event dyads).
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_statistics_tab.png" width="800px" alt="statistics tab" />
+
+In the **observations tab** create a single observation (click on the **create observation** button) with settings as in the screenshot below. You have to specify a name, like "OBS", **uncheck** the box **apply case-control sampling**, and **check** the box **exclude loops**. No other settings have to be done.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_observation_dialog.png" width="350px" alt="create observation dialog" />
+
+Click on the **process** button in the left-hand side of the eventnet GUI to start the computation. With this small example it will finish rather immediatelly and will report the number of processed items (for instance, 10 events). The computed statistics of all observations (events and non-event dyads) are in a file `tiny_example_OBS.csv` in the output directory.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_process.png" width="1000px" alt="process" />
 
