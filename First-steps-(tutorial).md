@@ -84,9 +84,34 @@ The statistics tab now displays a list of six statistics as shown below. In the 
 
 In the **observations tab** create a single observation (click on the **create observation** button) with settings as in the screenshot below. You have to specify a name, like "OBS", **uncheck** the box **apply case-control sampling**, and **check** the box **exclude loops**. No other settings have to be done.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_observation_dialog.png" width="350px" alt="create observation dialog" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_observation_dialog.png" width="450px" alt="create observation dialog" />
 
 Click on the **process** button in the left-hand side of the eventnet GUI to start the computation. With this small example it will finish rather immediatelly and will report the number of processed items (for instance, 10 events). The computed statistics of all observations (events and non-event dyads) are in a file `tiny_example_OBS.csv` in the output directory.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_process.png" width="1000px" alt="process" />
 
+To **fit a relational event model** on the precomputed statistics with the `coxph` function of the "survival" package in the [R software for statistical computing](https://www.r-project.org/) you can use the following code. Models could be estimated with different explanatory variables (for instance, interaction effects), different functions, different packages, or different statistical software.
+
+``` R
+# set the working directory
+setwd("<output directory of eventnet>")
+# read the events
+events <- read.csv("tiny_example_OBS.csv")
+
+## install the R package 'survival' if necessary (uncomment the following line)
+#install.packages("survival")
+# attach the library
+library(survival)
+
+## specify and estimate a Cox proportional hazard model
+my.surv <- Surv(time = rep(1,dim(events)[1]), event = events$IS_OBSERVED)
+my.model <- coxph(my.surv ~ repetition + reciprocation 
+                  + outdegree_sender 
+                  + indegree_receiver
+                  + transitive_tie 
+                  + cyclical_tie
+                  + strata(EVENT)
+                  , data = events)
+# print estimated parameters, standard errors, ...
+summary(my.model)
+```
