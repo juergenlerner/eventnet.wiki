@@ -30,7 +30,7 @@ You can specify dyad-level attributes (for instance, recording the number of eve
 
 A completed configuration can be executed by clicking on the `process` button in the GUI or - without opening the GUI - via the command `java -jar eventnet-x.y.jar configuration_filename.xml`. (The latter option is preferable, at least when analyzing large files or when searching for errors in the configuration file.)
 
-The results are written to the output directory (or sub-directories thereof). The output files can be conveniently analyzed with standard software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/). Example R scripts (and more) can be found in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial).
+The results are written to the output directory (or sub-directories thereof). The output files can be conveniently analyzed with standard software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/). 
 
 ## A tiny example
 
@@ -90,12 +90,12 @@ Click on the **process** button in the left-hand side of the eventnet GUI to sta
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_process.png" width="1000px" alt="process" />
 
-To **fit a relational event model** on the precomputed statistics with the `coxph` function of the "survival" package in the [R software for statistical computing](https://www.r-project.org/) you can use the following code. Models could be estimated with different explanatory variables (for instance, interaction effects), different functions, different packages, or different statistical software.
+To **fit a relational event model** on the precomputed statistics with the `coxph` function of the "survival" package in the [R software for statistical computing](https://www.r-project.org/) you can use the following code. Models could be estimated with different explanatory variables (for instance, including interaction effects), different functions, different packages, or different statistical software.
 
 ``` R
 # set the working directory
 setwd("<output directory of eventnet>")
-# read the events
+# read the explanatory variables of all observations
 events <- read.csv("tiny_example_OBS.csv")
 
 ## install the R package 'survival' if necessary (uncomment the following line)
@@ -115,3 +115,6 @@ my.model <- coxph(my.surv ~ repetition + reciprocation
 # print estimated parameters, standard errors, ...
 summary(my.model)
 ```
+In this particular example, not a single effect is significant. Indeed, we had only 10 observed events which apparently is not enough. Depending on the distribution of the explanatory variables, some hundred events might be sufficient for producing significant results.
+
+A much larger case study, using real empirical data, is given in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial).
