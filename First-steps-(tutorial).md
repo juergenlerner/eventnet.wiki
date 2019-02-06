@@ -1,4 +1,4 @@
-Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
+Event network analyzer (eventnet): statistical analysis of networks of relational events.
 
 ## Overview
 	
@@ -31,3 +31,26 @@ You can specify dyad-level attributes (for instance, recording the number of eve
 A completed configuration can be executed by clicking on the `process` button in the GUI or - without opening the GUI - via the command `java -jar eventnet-x.y.jar configuration_filename.xml`. (The latter option is preferable, at least when analyzing large files or when searching for errors in the configuration file.)
 
 The results are written to the output directory (or sub-directories thereof). The output files can be conveniently analyzed with standard software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/). Example R scripts (and more) can be found in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial).
+
+## A tiny example
+
+We illustrate the use of eventnet on a tiny list of just 10 input events. This data is completely made-up and will not yield any empirical insight. It is for the sole purpose of illustrating a minimal set of tasks needed to specify and estimate a relational event model with eventnet. The sequence of "observed" events is  
+```
+sender,receiver
+A,B
+A,D
+B,A
+B,C
+A,B
+D,C
+C,B
+A,C
+A,D
+A,C
+```
+If you want to replicate this example you could copy and paste these events into a file `tiny_example.csv`.
+
+Open the eventnet GUI. In the **files tab** browse to the input event file (`tiny_example.csv`), set the delimiter to `COMMA`, and browse to an output base directory to which you want to write the results. These settings are shown in the screenshot below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_files_tab.png" width="800px" alt="files tab" />
+
