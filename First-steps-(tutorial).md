@@ -54,3 +54,7 @@ Open the eventnet GUI. In the **files tab** browse to the input event file (`tin
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_files_tab.png" width="800px" alt="files tab" />
 
+In the **events tab** specify that the `SOURCE` of events is in the column labeled "sender" and the `TARGET` of events is in the column labeled "receiver". No other settings have to be done in this tab. (Indeed, in our tiny example we have no event types or weights; the event time is given implicitly by the order of events in the input file.) These settings are shown in the screenshot below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_events_tab.png" width="800px" alt="events tab" />
+
