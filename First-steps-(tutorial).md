@@ -64,5 +64,21 @@ In the **time tab** specify that the **event interval type** is `EVENT`. This me
 
 In the **attributes tab** click on the **create attribute** button. In the next dialog, set the **attribute class** to `DYAD_LEVEL` and the **type name** to `DEFAULT_DYAD_LEVEL_ATTRIBUTE` and click on ok. In the **create or edit attribute dialog** (see below) give a name to this attribute (like "past_interaction"), click on the **add event type** button; the **add event response** dialog opens. Set the **event type** to `EVENT`, click on **set** and then, in the **create attribute dialog** on **ok**. The resulting attribute adds up for each dyad the number of past events that happened on that dyad. There is no scaling, no decay, etc.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_attribute_dialog.png" width="800px" alt="create attribute dialog" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_attribute_dialog.png" width="450px" alt="create attribute dialog" />
+
+In the **statistics tab** click on the **create statistic** button. In the **create statistic** dialog create a statistic named "repetition" by the settings shown below. Create a similar statistic "reciprocation" by changing the **dyad direction** from `OUT` to `IN`. 
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_repetition.png" width="350px" alt="create statistic repetition" />
+
+Create a third statistic named "outdegree_sender" by the settings shown below. Create a similar (forth) statistic "indegree_target" by changing the **dyad direction** from `OUT` to `IN` and the **endpoint** from `SOURCE` to `TARGET`. 
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_outdegree_sender.png" width="350px" alt="create statistic outdegree sender" />
+
+Create a fifth statistic named "transitive_tie" by the settings shown below. Create a similar statistic "cyclical_tie" by interchanging the **dyad direction** from `OUT` to `IN` (direction of the first dyad) and from `IN` to `OUT` (direction of the second dyad). 
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_transitive_tie.png" width="350px" alt="create statistic transitive tie" />
+
+The statistics tab now displays a list of six statistics as shown below. In the following. eventnet will compute the values of these six statistics for each observation (events and non-event dyads).
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_statistics_tab.png" width="800px" alt="statistics tab" />
 
