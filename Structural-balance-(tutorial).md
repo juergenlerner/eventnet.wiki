@@ -1,0 +1,1 @@
+# Analyzing strucural balance in networks of signed events
