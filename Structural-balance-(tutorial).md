@@ -55,3 +55,18 @@ Depending on the assumed form of these covariate effects, they can be specified 
 An example of such a complex covariate effect would be the assumption that actors fight those who attack their allies. Specifically, if actors `A` and `B` share a formal alliance (given by an exogenous covariate) and actor `C` initiated many hostile events towards `B` than `A` might be more likely to fight `C` (an enemy of `A`'s ally). This more complex indicator of an indirect relation between `A` and `C` cannot be directly extracted from the covariate information but requires to combine covariates with past interaction on a different dyad. To achieve this, covariates have to be entered into eventnet and their values have to be stored in dedicated dyad-level or node-level attributes.
 
 The second approach to specifiy covariate effects is actually generally applicable. That is, even in situations in which covariates _could_ be merged into the output files of eventnet, they _can_ also be entered before starting the processing. In this tutorial we will only apply and illustrate this second, more general, approach.
+
+## Model specification in eventnet
+
+In the **files tab** of the eventnet GUI browse to the input file `gulf_events.csv` (described and linked above; the CSV file has to be extracted from the ZIP file before opening it with eventnet). Further, select an output directory and set the **csv settings** as shown in the image below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_file_tab.png" width="600px" alt="file tab" />
+
+In the **events tab** map the various event components to the respective column names. Before clicking the button **learn event types from file** type `0` into the text field to the right. This ensures that the whole file is read to detect all event types (some come relatively late in the file). The tab should then look as in the image below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_event_tab.png" width="600px" alt="event tab" />
+
+In the **time tab** set the **time format** to `DATE_TIME` and the **interval type** to `TIME` (events with the same time stamp, that is, happening on the same day are considered simultaneous). Set the **time unit** to `1` and the **calendar time unit** to `DAY` - this will later make it more intuitive to set the decay of attributes. The appropriate **date format pattern** is `yyMMdd`: two digits for the year, two digits for the month, and two digits for the day.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_time_tab.png" width="800px" alt="time tab" />
+
