@@ -86,4 +86,4 @@ The node-level attribute named `neg.outdeg` shares many settings with the attrib
 
 The eight dyad-level attributes setting the values of covariates use settings as in the image below (illustrated on the example of the `allies` covariate). In contrast to the attributes recording interaction, these covariate attriutes use the **update type** `SET_VALUE_TO` (since values are set rather than added to previous values) and they have no **decay**. The various covariate attributes just differ by the type of events they respond to (`set.allies` in the example shown below).
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_conflict_attribute_dialog.png" width="500px" alt="create conflict attribute" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_allies_attribute_dialog.png" width="500px" alt="create allies attribute" />
