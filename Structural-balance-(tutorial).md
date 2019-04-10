@@ -68,5 +68,16 @@ In the **events tab** map the various event components to the respective column 
 
 In the **time tab** set the **time format** to `DATE_TIME` and the **interval type** to `TIME` (events with the same time stamp, that is, happening on the same day are considered simultaneous). Set the **time unit** to `1` and the **calendar time unit** to `DAY` - this will later make it more intuitive to set the decay of attributes. The appropriate **date format pattern** is `yyMMdd`: two digits for the year, two digits for the month, and two digits for the day.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_time_tab.png" width="800px" alt="time tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_time_tab.png" width="700px" alt="time tab" />
+
+### Attributes
+
+We define two dyad-level attributes recording positive and negative interaction (`conflict` and `cooperation`), four node-level attributes recording the out-going/in-coming positive/negative events, and eight dyad-level attributes holding the values of the externally given covariates. 
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_attribute_tab.png" width="700px" alt="attribute tab" />
+
+Specification of the dyadic attributes recording events is exemplified in the image below. The attribute named `conflict` (recording past conflictive interaction on the dyad) has **update type** set to `INCREMENT_VALUE_BY` so that weights of events are added to previous attribute values. We specify a **decay** with a **halflife** of `30 TIME_UNITS` (that is, days) and round values down to zero if they drop below `0.01`. Thus, influence of past events on this attribute gets halved whenever time increases by 30 days. The attribute responds to one **event type** (named ``conflict``, it uses the `WEIGHT` of events of that type and applies the function `ABS` (absolute value) before adding these weights to previous attribute values. Indeed, weights of conflictive events are negative and we want the attribute to attain higher values (more positive) if more, or more serious, conflictive events recently happened on that dyad. The attribute named `cooperation` is defined similarly with the difference that it responds to events of type `cooperation` and taking the absolute value is not necessary.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_conflict_attribute_dialog.png" width="700px" alt="create conflict attribute" />
+
 
