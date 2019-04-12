@@ -97,3 +97,32 @@ This study uses a relatively large number of 26 different statistics that serve 
 The image below illustrates settings to create the statistic `enemy.of.friend`. This statistic characterizes, for a focal dyad `(A,B)`, to what extent `B` is connected by past conflictive events to a third actor who, in turn, is connected by past cooperative events with `A`. The statistic has **type** `TRIANGLE_STATSTIC`. The first dyad (that is, the one connecting the source actor `A` with any third actor `C`) takes values of the attribute `cooperation` in both directions (**direction** is equal to `SYM`). That is, values of the attribute `cooperation` on the dyads `(A,C)` and `(C,A)` are added. Accordingly, the second dyad (that is, the one connecting the target actor `B` to the third actor `C`) takes values of the attribute `conflict` in both directions. Values on these two dyads are combined by the **function** `MIN`, that is, the minimum of the two values are taken. If `A` and `B` are indirectly connected via more than one third actor, the values of these typed parallel two-paths are added. The statistics `friend.of.friend`, `friend.of.enemy`, and `enemy.of.enemy` are defined accordingly, by switching the attributes of the two dyads.  
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_statistic_e_of_f.png" width="400px" alt="create enemy of friend statistic" />
+
+### Observations
+
+We specify three observations, two of which (`COOPERATE` and `CONFLICT`) are used to model the **rate** of cooperative (or conflictive, respectively) dyadic events, the third (`CONDITIONAL_WEIGHT`) is used to model the **conditional probability** to engage in cooperation, rather than conflict, **given that there is interaction**. 
+
+The image below displays settings to create an observation named `CONFLICT` used to model the rate of conflictive events. The observation considers only events of type `conflict`, it **excludes loops** from the risk set, and it applies case-control sampling from the non-event dyads, where we sample two non-events per event. The observation named `COOPERATE` is very similar with the only difference that it considers only events of type `cooperation`.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_observation_conflict.png" width="500px" alt="create observation conflict" />
+
+The image below displays settings to create an observation named `CONDITIONAL_WEIGHT`. In contrast to the other two observations it considers events of two different types, `cooperation` or `conflict`, and - most crucially - it **conditions** on the source and on the target of observed events. This means, only dyads on which an event is observed are returned (there are no non-events at all). Thus, the sources and targets of events are not considered as random, but are conditioned upon. In fact, the only random components are the event type (which could be either `cooperation` or `conflict`) and the event weight, a numeric value ranging from -10 (for the most conflictive events) to +10 (for the most cooperative events). Case-control sampling is not necessary for this observation since there are no non-events in the risk set. We will illustrate below how effects explaining the conditional type, or weight, are estimated.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/ir_create_observation_conditional.png" width="500px" alt="create observation conditional weight" />
+
+With these settings, the computation of explanatory variables can be started by clicking on the **process** button in the left-hand panel of the eventnet GUI, or by calling `java -jar eventnet-x.y.jar gulf.config.xml` (assuming that the configuration has been saved in the file `gulf.config.xml`).
+
+## Marginal vs. conditional probability of conflict
+
+To explain the difference between the approach to model the rate of cooperative or conflictive events and the conditional proabability of cooperation, we note the following (symbolic) decomposition of the probability of conflictive interaction; also see [Lerner (2016)](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)#background-literature) for more background
+```
+P(conflict event) = P(event) x P(conflict | event)
+```
+and similarly for the probability of cooperative events
+```
+P(cooperation event) = P(event) x P(cooperation | event)
+```
+The first equation decomposes the probability of a conflictive event on a dyad `(A,B)` into the probability of an event (of any type, conflictive or cooperative) on `(A,B)` times the conditional proabaility that `A` engages in conflictive (rather than cooperative) interaction towards `B`, given that there is an interaction event on `(A,B)`. The observations  
+(`COOPERATE` and `CONFLICT`) can be applied to estimate models for the left-hand side of these equations (marginal rate of cooperative or conflictive events) and the observation `CONDITIONAL_WEIGHT` can be used to estimate the second factor on the right-hand side (conditional probabilities of cooperation or conflict).
+
+Balance theory predicts, among others, that _the enemy of an enemy is a friend_. That is, we would expect that is `A` and `B` have many common enemies, then the rate of conflictive events on `(A,B)` should decrease, the rate of cooperative events on `(A,B)` should increase, and the conditional probability that `A` engages in conflictive, rather than cooperative, interaction towards `B` should decrease. Thus, it seems that analyzing the effect of having common enemies on `P(conflict event)` should yield the same result as analyzing the effect of this variable on `P(conflict | event)`. However, this ignores that having a common enemy might also have an effect on `P(event)`, that is, on the rate of interaction of any kind (cooperative or conflictive); in particular, this effect might be positive due to triadic closure and thus, might work against the hypothetical conflict-decreasing effect of having a common enemy.
