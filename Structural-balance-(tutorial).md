@@ -126,3 +126,11 @@ The first equation decomposes the probability of a conflictive event on a dyad `
 `COOPERATE` and `CONFLICT` can be applied to estimate models for the left-hand side of these equations (marginal rate of cooperative or conflictive events) and the observation `CONDITIONAL_WEIGHT` can be used to estimate the second factor on the right-hand side (conditional probabilities of cooperation or conflict).
 
 Balance theory predicts, among others, that _the enemy of an enemy is a friend_. That is, we would expect that if `A` and `B` have many common enemies, then the rate of conflictive events on `(A,B)` should decrease, the rate of cooperative events on `(A,B)` should increase, and the conditional probability that `A` engages in conflictive, rather than cooperative, interaction towards `B` should decrease. Thus, it seems that analyzing the effect of having common enemies on `P(conflict event)` should yield the same result as analyzing the effect of this variable on `P(conflict | event)`. However, this ignores that having a common enemy might also have an effect on `P(event)`, that is, on the rate of interaction of any kind (cooperative or conflictive); in particular, this effect might be positive due to triadic closure and thus, might work against the hypothetical conflict-decreasing effect of having a common enemy.
+
+## Model estimation in R
+
+We illustrate how to analyze the output files produced by eventnet with the [R software for statistical computing](https://www.r-project.org/). We fit different types of models: Cox proportional hazard models are estimated to explain the marginal rate of cooperative or conflictive events. Logistic regression models are used to explain the conditional probability to engage in cooperative (rather than conflictive) interaction, given that actors do interact. Linear regression models are estimated to explain the conditional weight of interaction (indicating the level of cooperativeness or hostility), given that actors do interact.
+
+### Modeling the marginal rate of cooperative or conflictive interaction
+
+Models for the marginal rate of conflictive or cooperative events can be estimated with the [survival package](https://cran.r-project.org/web/packages/survival/index.html) in R.
