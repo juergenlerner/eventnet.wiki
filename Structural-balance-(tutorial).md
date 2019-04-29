@@ -133,4 +133,41 @@ We illustrate how to analyze the output files produced by eventnet with the [R s
 
 ### Modeling the marginal rate of cooperative or conflictive interaction
 
-Models for the marginal rate of conflictive or cooperative events can be estimated with the [survival package](https://cran.r-project.org/web/packages/survival/index.html) in R.
+Models for the marginal rate of conflictive or cooperative events can be estimated with the [survival package](https://cran.r-project.org/web/packages/survival/index.html) in R, as illustrated in the following code snippets.
+
+First, install necessary packages, load the data, and standardize some variables.
+
+``` R
+## install the R package 'survival' if necessary (uncomment the following line)
+#install.packages("survival")
+# attach the library
+library(survival)
+
+# set the working directory
+setwd("<eventnet output directory>")
+
+# read observations for cooperative events events
+coop.events <- read.csv("gulf_events_COOPERATE.csv", sep = ";")
+
+# functions to standardize to mean zero and standard deviation equal to one
+standardize <- function(x){
+  x <- (x-mean(x, na.rm = TRUE))/sd(x, na.rm = TRUE)
+  return(x)
+}
+# standardize after logarithmic transformation
+standardize.log1p <- function(x){
+  x <- (log1p(x)-mean(log1p(x), na.rm = TRUE))/sd(log1p(x), na.rm = TRUE)
+  return(x)
+}
+for(i in c(12:27,36,37)){
+  coop.events[,i] <- standardize.log1p(coop.events[,i])
+}
+for(i in c(28,29,32,33,34)){
+  coop.events[,i] <- standardize(coop.events[,i])
+}
+```
+
+``` R
+## specify and estimate a Cox proportional hazard model
+coop.surv <- Surv(time = rep(1,dim(coop.events)[1]), event = coop.events$IS_OBSERVED)
+```
