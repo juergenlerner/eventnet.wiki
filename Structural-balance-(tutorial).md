@@ -187,7 +187,7 @@ coop.model <- coxph(coop.surv ~ pos.repetition + neg.repetition
 summary(coop.model)
 ```
 Relevant output includes the following.
-```
+```R
   n= 236784, number of events= 97557 
                        coef exp(coef)  se(coef)       z Pr(>|z|)    
 pos.repetition    -0.134397  0.874243  0.009693 -13.865  < 2e-16 ***
@@ -222,7 +222,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Discussing the findings related with the structural balance effects, we find that actors that are friends of friends and actors that are enemies of enemies have an increased rate of interacting via cooperative events. Conversely, we find that actors have a decreased rate of positive interaction with the friends of their enemies and with the enemies of their friends. The findings on these four effects support balance theory.
 
 Estimating models for the marginal rate of conflictive (negative) events is quite similar. The only difference is that we load observations from another output file of eventnet.
-```
+``` R
 conf.events <- read.csv("gulf_events_CONFLICT.csv", sep = ";")
 for(i in c(12:27,36,37)){
   conf.events[,i] <- standardize.log1p(conf.events[,i])
@@ -233,7 +233,7 @@ for(i in c(28,29,32,33,34)){
 
 ## specify and estimate a Cox proportional hazard model
 conf.surv <- Surv(time = rep(1,dim(conf.events)[1]), event = conf.events$IS_OBSERVED)
-conf.model.4 <- coxph(conf.surv ~ pos.repetition + neg.repetition
+conf.model <- coxph(conf.surv ~ pos.repetition + neg.repetition
                       + pos.reciprocation + neg.reciprocation
                       + pos.outdeg.source + neg.outdeg.source
                       + pos.indeg.source + neg.indeg.source
@@ -246,12 +246,11 @@ conf.model.4 <- coxph(conf.surv ~ pos.repetition + neg.repetition
                       + logTrade + polityWeakLink + logJointIGO + allies
                       + strata(TIME)
                       , data = conf.events)
-summary(conf.model.4)
+summary(conf.model)
 ```
 Relevant output includes the following.
-```
+``` R
   n= 260060, number of events= 119922 
-
                        coef exp(coef)  se(coef)       z Pr(>|z|)    
 pos.repetition    -0.216963  0.804960  0.010590 -20.487  < 2e-16 ***
 neg.repetition    -0.091944  0.912156  0.012766  -7.202 5.93e-13 ***
@@ -284,4 +283,127 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ```
 From this analysis we find that actors have an increased rate to initiate conflictive events towards the friends of their friends and towards the enemies of their enemies. We also find that actors have a decreased rate of conflictive interaction with the friends of their enemies and with the enemies of their friends. The findings on these four effects explaining conflictive interaction contradict the predictions of balance theory. 
 
-It seems that signed indirect ties rather have a consistent effect on the rate of any interaction (cooperative or conflictive) but that predictions of balance theory on increase or decrease of the rate of positive or negative events are often rejected.
+It seems that signed indirect ties rather have a consistent effect on the rate of any interaction (cooperative or conflictive) but the predictions of balance theory on increase or decrease of the rate of positive or negative events are often rejected.
+
+### Modeling the conditional event type (conditional probability of cooperation)
+
+Conditional type models for the conditional probability of cooperative interaction, given that there is interaction, can be estimated with logistic regression as illustrated in the following.
+
+``` R
+# read output from the observation "CONDITIONAL_WEIGHT" 
+cond.events <- read.csv("gulf_events_CONDITIONAL_WEIGHT.csv", sep = ";")
+for(i in c(12:27,36,37,28,29,32,33,34)){
+  cond.events[,i] <- standardize(cond.events[,i])
+}
+# define a binary variable indicating whether the interaction event is cooperative
+cond.events$IS_COOP <- 1
+cond.events[cond.events$TYPE == "conflict","IS_COOP"] <- 0
+## specify and estimate logit model for the probability that the event is positive
+cond.t.model <- glm(IS_COOP ~ pos.repetition + neg.repetition
+                     + pos.reciprocation + neg.reciprocation
+                     + pos.outdeg.source + neg.outdeg.source
+                     + pos.indeg.source + neg.indeg.source
+                     + pos.outdeg.target + neg.outdeg.target
+                     + pos.indeg.target + neg.indeg.target
+                     + friend.of.friend + friend.of.enemy
+                     + enemy.of.friend + enemy.of.enemy
+                     + enemy.of.ally + ally.of.enemy
+                     + logDistance + logCapRat + majorPower + contiguity
+                     + logTrade + polityWeakLink + logJointIGO + allies
+                     , family = "binomial"
+                     , data = cond.events)
+summary(cond.t.model)
+```
+Relevant output includes the following.
+```R
+                   Estimate Std. Error z value Pr(>|z|)    
+(Intercept)       -0.036394   0.011642  -3.126  0.00177 ** 
+pos.repetition     0.159822   0.018070   8.845  < 2e-16 ***
+neg.repetition    -0.222616   0.020424 -10.900  < 2e-16 ***
+pos.reciprocation  0.026295   0.014338   1.834  0.06666 .  
+neg.reciprocation -0.195850   0.016517 -11.857  < 2e-16 ***
+pos.outdeg.source  0.144170   0.018594   7.754 8.92e-15 ***
+neg.outdeg.source -0.153088   0.019136  -8.000 1.24e-15 ***
+pos.indeg.source   0.043822   0.021016   2.085  0.03705 *  
+neg.indeg.source  -0.004536   0.018020  -0.252  0.80127    
+pos.outdeg.target  0.006474   0.015278   0.424  0.67175    
+neg.outdeg.target -0.018276   0.017228  -1.061  0.28879    
+pos.indeg.target   0.002784   0.022547   0.123  0.90175    
+neg.indeg.target  -0.103141   0.021909  -4.708 2.51e-06 ***
+friend.of.friend   0.417984   0.026522  15.760  < 2e-16 ***
+friend.of.enemy   -0.317827   0.023037 -13.797  < 2e-16 ***
+enemy.of.friend   -0.449498   0.023610 -19.039  < 2e-16 ***
+enemy.of.enemy     0.358995   0.022037  16.291  < 2e-16 ***
+enemy.of.ally      0.016538   0.006722   2.460  0.01389 *  
+ally.of.enemy      0.016076   0.006571   2.447  0.01442 *  
+logDistance        0.012184   0.009413   1.294  0.19555    
+logCapRat          0.030994   0.005609   5.526 3.28e-08 ***
+majorPower        -0.373244   0.016132 -23.138  < 2e-16 ***
+contiguity        -0.324754   0.015436 -21.039  < 2e-16 ***
+logTrade           0.257234   0.007085  36.309  < 2e-16 ***
+polityWeakLink    -0.012670   0.005396  -2.348  0.01887 *  
+logJointIGO       -0.091696   0.005967 -15.367  < 2e-16 ***
+allies             0.422419   0.012244  34.501  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+We find that, given that actors do interact with the friends of their friends, they have an increased probability to do so via cooperative events, rather than conflictive events. Likewise, the conditional probability of cooperative events is higher for enemies of enemies. Conversely, given that actors initiate an event towards an enemy of a friend there is a decreased probability that this event is cooperative (hence, necessarily there is an increased probability that this event is conflictive). We make qualitatively the same finding for the conditional probability of cooperative events towards friends of enemies. 
+
+Thus, the conditional type models consistently support the predictions of balance theory.
+
+### Modeling the conditional event weight
+
+Rather than modeling the conditional probability that a given event is cooperative, we can also model the conditional distribution of the weight of given events. This approach even seems to be preferable since it distinguishes, for instance, between mildly conflictive and strongly conflictive events. The estimation is done on the same data as for the conditional event type models.
+
+```R
+# estimate a linear regression model for the weight of events
+cond.w.model <- lm(WEIGHT ~ pos.repetition + neg.repetition
+                   + pos.reciprocation + neg.reciprocation
+                   + pos.outdeg.source + neg.outdeg.source
+                   + pos.indeg.source + neg.indeg.source
+                   + pos.outdeg.target + neg.outdeg.target
+                   + pos.indeg.target + neg.indeg.target
+                   + friend.of.friend + friend.of.enemy
+                   + enemy.of.friend + enemy.of.enemy
+                   + enemy.of.ally + ally.of.enemy
+                   + logDistance + logCapRat + majorPower + contiguity
+                   + logTrade + polityWeakLink + logJointIGO + allies
+                   , data = cond.events)
+summary(cond.w.model)
+```
+Relevant output includes the following.
+```R 
+                   Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       -0.779632   0.025558 -30.504  < 2e-16 ***
+pos.repetition     0.512482   0.038174  13.425  < 2e-16 ***
+neg.repetition    -0.848337   0.041433 -20.475  < 2e-16 ***
+pos.reciprocation  0.076830   0.030022   2.559 0.010493 *  
+neg.reciprocation -0.423465   0.032515 -13.024  < 2e-16 ***
+pos.outdeg.source  0.126982   0.040045   3.171 0.001520 ** 
+neg.outdeg.source -0.146761   0.041271  -3.556 0.000377 ***
+pos.indeg.source   0.169977   0.044732   3.800 0.000145 ***
+neg.indeg.source  -0.223439   0.037408  -5.973 2.33e-09 ***
+pos.outdeg.target -0.108000   0.033063  -3.266 0.001089 ** 
+neg.outdeg.target  0.224541   0.037050   6.061 1.36e-09 ***
+pos.indeg.target   0.104439   0.048160   2.169 0.030116 *  
+neg.indeg.target  -0.284671   0.045934  -6.197 5.75e-10 ***
+friend.of.friend   1.294443   0.053867  24.030  < 2e-16 ***
+friend.of.enemy   -0.894442   0.046087 -19.408  < 2e-16 ***
+enemy.of.friend   -1.182790   0.047570 -24.864  < 2e-16 ***
+enemy.of.enemy     0.874123   0.043548  20.073  < 2e-16 ***
+enemy.of.ally     -0.075829   0.014256  -5.319 1.04e-07 ***
+ally.of.enemy     -0.031757   0.014287  -2.223 0.026230 *  
+logDistance        0.336988   0.020636  16.330  < 2e-16 ***
+logCapRat          0.006868   0.012340   0.557 0.577847    
+majorPower        -0.632944   0.035578 -17.790  < 2e-16 ***
+contiguity        -0.529672   0.033799 -15.671  < 2e-16 ***
+logTrade           0.569090   0.015361  37.047  < 2e-16 ***
+polityWeakLink    -0.159944   0.011846 -13.502  < 2e-16 ***
+logJointIGO       -0.129348   0.013200  -9.799  < 2e-16 ***
+allies             0.942758   0.026893  35.056  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+We find that the event weight is higher (that is, more cooperative) among friends of friends and among enemies of enemies. Conversely, actors tend to initiate events of lower weight (more conflictive) towards the enemies of their friends and towards the friends of their enemies. 
+
+Again, these findings on the conditional event weight consistently support the predictions of balance theory.
