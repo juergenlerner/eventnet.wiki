@@ -166,8 +166,122 @@ for(i in c(28,29,32,33,34)){
   coop.events[,i] <- standardize(coop.events[,i])
 }
 ```
-
+Specify and estimate models. Below we illustrate how to estimate a model using all computed statistics. Of course, model specifications can also use subsets of all available variables.
 ``` R
 ## specify and estimate a Cox proportional hazard model
 coop.surv <- Surv(time = rep(1,dim(coop.events)[1]), event = coop.events$IS_OBSERVED)
+coop.model <- coxph(coop.surv ~ pos.repetition + neg.repetition
+                      + pos.reciprocation + neg.reciprocation
+                      + pos.outdeg.source + neg.outdeg.source
+                      + pos.indeg.source + neg.indeg.source
+                      + pos.outdeg.target + neg.outdeg.target
+                      + pos.indeg.target + neg.indeg.target
+                      + friend.of.friend + friend.of.enemy
+                      + enemy.of.friend + enemy.of.enemy
+                      + enemy.of.ally + ally.of.enemy
+                      + logDistance + logCapRat + majorPower + contiguity
+                      + logTrade + polityWeakLink + logJointIGO + allies
+                      + strata(TIME)
+                      , data = coop.events)
+# print out estimated parameters, standard errors, and more
+summary(coop.model)
 ```
+Relevant output includes the following.
+```
+  n= 236784, number of events= 97557 
+                       coef exp(coef)  se(coef)       z Pr(>|z|)    
+pos.repetition    -0.134397  0.874243  0.009693 -13.865  < 2e-16 ***
+neg.repetition    -0.134803  0.873888  0.009847 -13.690  < 2e-16 ***
+pos.reciprocation -0.122240  0.884936  0.009035 -13.529  < 2e-16 ***
+neg.reciprocation -0.088418  0.915378  0.009253  -9.556  < 2e-16 ***
+pos.outdeg.source  0.659849  1.934500  0.020078  32.864  < 2e-16 ***
+neg.outdeg.source  0.207492  1.230588  0.020434  10.154  < 2e-16 ***
+pos.indeg.source   0.399055  1.490415  0.021061  18.947  < 2e-16 ***
+neg.indeg.source   0.064069  1.066166  0.018989   3.374 0.000741 ***
+pos.outdeg.target  0.416100  1.516037  0.018699  22.253  < 2e-16 ***
+neg.outdeg.target  0.102980  1.108469  0.019037   5.409 6.32e-08 ***
+pos.indeg.target   0.628247  1.874321  0.020851  30.130  < 2e-16 ***
+neg.indeg.target   0.120887  1.128498  0.018875   6.405 1.51e-10 ***
+friend.of.friend   0.504998  1.656983  0.026285  19.212  < 2e-16 ***
+friend.of.enemy   -0.471047  0.624348  0.024322 -19.367  < 2e-16 ***
+enemy.of.friend   -0.445339  0.640607  0.024665 -18.055  < 2e-16 ***
+enemy.of.enemy     0.338675  1.403087  0.024293  13.941  < 2e-16 ***
+enemy.of.ally     -0.015697  0.984426  0.004598  -3.414 0.000641 ***
+ally.of.enemy     -0.009774  0.990274  0.004402  -2.221 0.026382 *  
+logDistance       -0.295838  0.743908  0.006469 -45.733  < 2e-16 ***
+logCapRat         -0.105711  0.899685  0.005221 -20.246  < 2e-16 ***
+majorPower         0.238397  1.269213  0.013315  17.905  < 2e-16 ***
+contiguity         0.073775  1.076565  0.012352   5.973 2.33e-09 ***
+logTrade           0.160429  1.174015  0.005657  28.362  < 2e-16 ***
+polityWeakLink    -0.035350  0.965268  0.004353  -8.121 4.63e-16 ***
+logJointIGO       -0.142875  0.866863  0.007999 -17.863  < 2e-16 ***
+allies             0.177362  1.194063  0.010450  16.972  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+``` 
+Discussing the findings related with the structural balance effects, we find that actors that are friends of friends and actors that are enemies of enemies have an increased rate of interacting via cooperative events. Conversely, we find that actors have a decreased rate of positive interaction with the friends of their enemies and with the enemies of their friends. The findings on these four effects support balance theory.
+
+Estimating models for the marginal rate of conflictive (negative) events is quite similar. The only difference is that we load observations from another output file of eventnet.
+```
+conf.events <- read.csv("gulf_events_CONFLICT.csv", sep = ";")
+for(i in c(12:27,36,37)){
+  conf.events[,i] <- standardize.log1p(conf.events[,i])
+}
+for(i in c(28,29,32,33,34)){
+  conf.events[,i] <- standardize(conf.events[,i])
+}
+
+## specify and estimate a Cox proportional hazard model
+conf.surv <- Surv(time = rep(1,dim(conf.events)[1]), event = conf.events$IS_OBSERVED)
+conf.model.4 <- coxph(conf.surv ~ pos.repetition + neg.repetition
+                      + pos.reciprocation + neg.reciprocation
+                      + pos.outdeg.source + neg.outdeg.source
+                      + pos.indeg.source + neg.indeg.source
+                      + pos.outdeg.target + neg.outdeg.target
+                      + pos.indeg.target + neg.indeg.target
+                      + friend.of.friend + friend.of.enemy
+                      + enemy.of.friend + enemy.of.enemy
+                      + enemy.of.ally + ally.of.enemy
+                      + logDistance + logCapRat + majorPower + contiguity
+                      + logTrade + polityWeakLink + logJointIGO + allies
+                      + strata(TIME)
+                      , data = conf.events)
+summary(conf.model.4)
+```
+Relevant output includes the following.
+```
+  n= 260060, number of events= 119922 
+
+                       coef exp(coef)  se(coef)       z Pr(>|z|)    
+pos.repetition    -0.216963  0.804960  0.010590 -20.487  < 2e-16 ***
+neg.repetition    -0.091944  0.912156  0.012766  -7.202 5.93e-13 ***
+pos.reciprocation -0.178862  0.836222  0.009963 -17.953  < 2e-16 ***
+neg.reciprocation -0.134526  0.874130  0.011879 -11.325  < 2e-16 ***
+pos.outdeg.source  0.478273  1.613286  0.020066  23.835  < 2e-16 ***
+neg.outdeg.source  0.401647  1.494284  0.022160  18.125  < 2e-16 ***
+pos.indeg.source   0.420691  1.523014  0.021861  19.244  < 2e-16 ***
+neg.indeg.source   0.150377  1.162273  0.020838   7.216 5.34e-13 ***
+pos.outdeg.target  0.402139  1.495019  0.019216  20.928  < 2e-16 ***
+neg.outdeg.target  0.219078  1.244929  0.021127  10.370  < 2e-16 ***
+pos.indeg.target   0.508737  1.663188  0.022249  22.865  < 2e-16 ***
+neg.indeg.target   0.336267  1.399713  0.021526  15.621  < 2e-16 ***
+friend.of.friend   0.167382  1.182205  0.029471   5.679 1.35e-08 ***
+friend.of.enemy   -0.344542  0.708545  0.027023 -12.750  < 2e-16 ***
+enemy.of.friend   -0.329288  0.719436  0.027685 -11.894  < 2e-16 ***
+enemy.of.enemy     0.332441  1.394368  0.026732  12.436  < 2e-16 ***
+enemy.of.ally     -0.002047  0.997955  0.004341  -0.472  0.63720    
+ally.of.enemy     -0.001478  0.998523  0.004234  -0.349  0.72703    
+logDistance       -0.316873  0.728424  0.006785 -46.699  < 2e-16 ***
+logCapRat         -0.072439  0.930123  0.004948 -14.639  < 2e-16 ***
+majorPower         0.356406  1.428187  0.013350  26.697  < 2e-16 ***
+contiguity         0.174466  1.190611  0.012082  14.440  < 2e-16 ***
+logTrade           0.150497  1.162412  0.004917  30.608  < 2e-16 ***
+polityWeakLink    -0.011944  0.988127  0.004169  -2.865  0.00417 ** 
+logJointIGO       -0.121083  0.885960  0.008074 -14.997  < 2e-16 ***
+allies             0.121215  1.128867  0.010573  11.464  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+From this analysis we find that actors have an increased rate to initiate conflictive events towards the friends of their friends and towards the enemies of their enemies. We also find that actors have a decreased rate of conflictive interaction with the friends of their enemies and with the enemies of their friends. The findings on these four effects explaining conflictive interaction contradict the predictions of balance theory. 
+
+It seems that signed indirect ties rather have a consistent effect on the rate of any interaction (cooperative or conflictive) but that predictions of balance theory on increase or decrease of the rate of positive or negative events are often rejected.
