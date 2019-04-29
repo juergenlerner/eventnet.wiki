@@ -10,6 +10,8 @@ A first introduction to eventnet is provided in the [first-steps tutorial](First
 
 More details can be found in the [basic tutorial](Basic-tutorial).
 
+The [tutorial on structural balance](Structural-balance-(tutorial)) specifically demonstrates how to test the predictions of balance theory in networks of positive and negative interaction events. Adding to more basic tutorials, it illustrates two main issues: (1) how to assess the effect of exogenously given covariates (that is, externally defined properties of nodes or dyads) on dyadic interaction and (2) the different possibilities to model interaction events that are typed and/or weighted. 
+
 We further illustrate how to [analyze large event networks](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)), comprising millions of nodes and hundreds of millions of events.
 
 ## Training
