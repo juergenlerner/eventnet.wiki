@@ -1,5 +1,11 @@
 In this tutorial we illustrate how large networks of relational events, comprising millions of nodes and hundreds of millions of relational events can be analyzed with eventnet. Analyzing such large networks requires the application of two sampling techniques: (1) case-control sampling where non-events (controls) are sampled from the risk set (already described in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/basic-tutorial)) and (2) sampling from the observed events, that is, from the sequence of input events. This tutorial assumes that you are familiar with the [first-steps tutorial](https://github.com/juergenlerner/eventnet/wiki/first-steps-(tutorial)) and with the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/basic-tutorial).
 
+## Reference
+
+Details on this study are in the preprint
+
+Lerner and Lomi (2019). **Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.** [arXiv:1905.00630 [cs.SI]](https://arxiv.org/abs/1905.00630).
+
 ## Study overview
 In this study we analyze network effects that drive attention of contributing Wikipedia users to Wikipedia articles. From this aspect, the study is similar to the one described in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial). However, on this page we describe the analysis of all edit events in the English-language edition of Wikipedia, giving rise to an event network comprising more than 6 million Wikipedia users and more than 5 million Wikipedia articles, connected by more than 360 million relational events. We further describe how the reliability of estimates under sampling can be experimentally assessed by repeated sampling. Results also yield guidelines for choosing the sample size.
 
@@ -81,4 +87,4 @@ In general, some tens of thousands of events (sampled from the 360 million input
 
 In general, it seems to be preferable to sample more events and less controls if the total budget of sampled dyads is limited. Thus, the number of controls per event (that is, the parameter `number.of.non.events` in the observation definitions) should be set to a small number, for instance, in the interval from two to ten. 
 
-These results will be discussed in more detail in future versions of this tutorial.
+For more details see the preprint [Lerner and Lomi (2019). arXiv:1905.00630 [cs.SI]](https://arxiv.org/abs/1905.00630).
