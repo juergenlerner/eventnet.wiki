@@ -25,3 +25,9 @@ We further illustrate how to [analyze large event networks](https://github.com/j
 ## Citation 
 
 Lerner and Lomi (2019): ["Let's talk about refugees: Network effects drive contributor attention to Wikipedia articles about migration-related topics."](https://link.springer.com/chapter/10.1007/978-3-030-05414-4_17) In: Proc. Complex Networks 2018, pages 211-222. © Springer International Publishing, 2019. ([link to the accepted manuscript](https://www.inf.uni-konstanz.de/exalgo/publications/ll-ltar-19.pdf))
+
+## Contact
+[J&uuml;rgen Lerner](https://github.com/juergenlerner)
+
+## Funding
+We acknowledge financial support from [Deutsche Forschungsgemeinschaft (DFG)](http://www.dfg.de/en/) under Grant No. **LE 2237/2-1**.
