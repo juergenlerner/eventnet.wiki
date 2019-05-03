@@ -21,3 +21,7 @@ We further illustrate how to [analyze large event networks](https://github.com/j
 * [Relational event models for the analysis of social networks,](http://business-school.exeter.ac.uk/research/centres/rmc/events/relationaleventmodels/) University of Exeter, Business School. June 3-4, 2019.
 * [Sunbelt Social Networks Conference](http://sunbelt2019.ca), Montreal, Canada. June 19, 2019.
 * [European Conference on Social Networks](https://www.eusn2019.ethz.ch/), Zurich, Switzerland. September 12, 2019.
+
+## Citation 
+
+Lerner and Lomi (2019): ["Let's talk about refugees: Network effects drive contributor attention to Wikipedia articles about migration-related topics."](https://link.springer.com/chapter/10.1007/978-3-030-05414-4_17) In: Proc. Complex Networks 2018, pages 211-222. © Springer International Publishing, 2019. ([link to the accepted manuscript](https://www.inf.uni-konstanz.de/exalgo/publications/ll-ltar-19.pdf))
