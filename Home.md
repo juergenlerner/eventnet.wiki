@@ -24,7 +24,7 @@ We further illustrate how to [analyze large event networks](https://github.com/j
 
 ## Citation 
 
-Lerner and Lomi (2019). **Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.** to appear in _Network Science_. Preprint available at [arXiv:1905.00630 [cs.SI]](https://arxiv.org/abs/1905.00630).
+Lerner and Lomi (2019). [**Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.**](https://doi.org/10.1017/nws.2019.57) To appear in _Network Science_. ([DOI: https://doi.org/10.1017/nws.2019.57](https://doi.org/10.1017/nws.2019.57))
 
 ## Contact
 [J&uuml;rgen Lerner](https://github.com/juergenlerner)
