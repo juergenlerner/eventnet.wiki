@@ -1,6 +1,6 @@
 Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
 
-To use eventnet, download the file [eventnet-0.5.2.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.2.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.2.jar`.
+To use eventnet, download the file [eventnet-0.5.3.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.3.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.3.jar`.
 
 Eventnet is written in java and should run on any computer on which the [java runtime environment (JRE)](http://www.oracle.com/technetwork/java/javase/downloads/index.html), Java 8 or higher, is installed.
 
