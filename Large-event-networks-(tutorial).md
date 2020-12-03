@@ -87,4 +87,4 @@ In general, some tens of thousands of events (sampled from the 360 million input
 
 In general, it seems to be preferable to sample more events and less controls if the total budget of sampled dyads is limited. Thus, the number of controls per event (that is, the parameter `number.of.non.events` in the observation definitions) should be set to a small number, for instance, in the interval from two to ten. 
 
-For more details see the preprint [Lerner and Lomi (2019). arXiv:1905.00630 [cs.SI]](https://arxiv.org/abs/1905.00630).
+For more details see the paper: Lerner and Lomi (2020). [**Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.**](https://doi.org/10.1017/nws.2019.57) _Network Science_, 8(1):97-135. ([DOI: https://doi.org/10.1017/nws.2019.57](https://doi.org/10.1017/nws.2019.57))
