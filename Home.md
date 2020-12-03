@@ -27,7 +27,7 @@ We further illustrate how to [analyze large event networks](https://github.com/j
 Lerner and Lomi (2020). [**Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.**](https://doi.org/10.1017/nws.2019.57) _Network Science_, 8(1):97-135. ([DOI: https://doi.org/10.1017/nws.2019.57](https://doi.org/10.1017/nws.2019.57))
 
 ## Contact
-[J&uuml;rgen Lerner](https://github.com/juergenlerner) (juergen.lerner@gmail.com)
+[J&uuml;rgen Lerner](https://github.com/juergenlerner) [(juergen.lerner@gmail.com)](mailto:juergen.lerner@gmail.com)
 
 ## Funding
 We acknowledge financial support from [Deutsche Forschungsgemeinschaft (DFG)](http://www.dfg.de/en/) under Project No. **321869138**. From 2017 to 2020: "_Statistical analysis of structural balance in signed social networks_" (LE 2237/2-1) and from 2021 to 2024: "_Statistical analysis of time-stamped multi-actor events in social networks_" (LE 2237/2-2).
