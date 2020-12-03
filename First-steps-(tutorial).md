@@ -14,6 +14,8 @@ To use eventnet, download the [JAR file of the latest version](https://github.co
 
 A graphical user interface (GUI) opens in which you can specify the input data and what eventnet should do with it. All of these specifications can be saved in a **configuration file**, which can be opened in eventnet on the same or a different computer. A saved configuration, thus, ensures reproducibility and can save a lot of work.
 
+(**Known bug on macOS:** at least on some computers running macOS, the file browser opened from eventnet does not let you create a new file. A workaround is to save the configuration to an already existing file, for instance, the example configuration file [human_migration_configuration.xml](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/human_migration/human_migration_configuration.xml). **Be sure to save configurations only to files that you don't need anymore. Of course, the old content will be overwritten.**)
+
 ## Eventnet configurations
 
 A configuration, together with the input data determines the result. This ensures reproducibility. It is also possible to create or modify the configuration file (which is in XML format) "by hand"; or otherwise and let eventnet execute the computations. Configurations can be saved, loaded, renamed, or executed via the `file` menu and/or in the area on the left-hand side of the eventnet GUI. The content of a configuration is specified in the six tabs in the larger right-hand side of the eventnet GUI. The content of these tabs should be filled in order, from (i) to (vi), since options for latter settings might depend on previous ones.
