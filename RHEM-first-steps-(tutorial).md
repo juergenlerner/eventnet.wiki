@@ -153,7 +153,7 @@ The dyad-level attribute `prior.events.dyadic` records for each pair of actors, 
 ``` XML
 ...
   <attribute name="prior.events.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_UNDIR_HYPEREVENT" 
-                                        description="number of previous events of dyad">
+                                        description="number of previous events of the dyad">
     <attr.update type="INCREMENT_VALUE_BY"/>
     <event.response event.type="event">
       <function type="CONSTANT" parameter="1.0"/>
@@ -161,3 +161,34 @@ The dyad-level attribute `prior.events.dyadic` records for each pair of actors, 
   </attribute>
 ```
 This attribute may seem unnecessary since the information on past events is already recorded in the hyperedge attribute `prior.events`. (It is even the case that `prior.events.dyadic` entails an information loss since in some cases it cannot be reconstructed which hyperevents led to given values of the dyadic attribute.) Moreover, the dyadic representation uses more memory than the hyperedge representation. The purpose of `prior.events.dyadic` is purely for computational efficiency, as some hyperedge statistics (mostly the "closure" statistics) can be more efficiently computed, given the dyadic information. 
+
+## RHEM configurations (statistics)
+
+Hyperedge statistics assign values to hyperedges and are the explanatory variables that may explain why the next event more likely happens on one hyperedge than on another. Hyperedge statistics can be functions of attributes (which might be, depending on the type of the statistic, node-level, dyad-level, hyperedge-level, or network-level attributes) and therefore they can be functions of past events. The values of hyperedge statistics are computed for all hyperedges of observed events - but also for all (possibly: sampled) non-event hyperedges from the risk set. In the example configuration for the DGG data, there are five hyperedge statistics: event size, closure, and subset repetition of order one, two, and three.
+
+The hyperedge statistic `event.size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified as follows.
+``` XML
+  <statistic name="event.size" type="UNDIR_HYPEREDGE_SIZE_STATISTIC"/>
+```
+This statistic is relevant if the event hyperedge and the matched non-event hyperedges not all have the same size ("unconstrained risk set"; see below), since typically the size of a set of actors (i.e., the number of its members) has a large impact on the probability that this set constitutes the participant list of an event.
+
+The `closure` statistic computes to what extent the members of a hyperedge have prior events with common third actors. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of this statistic.
+``` XML
+  <statistic name="closure" type="UNDIR_HYPEREDGE_CLOSURE111_FROM_DYAD_ATTR_STATISTIC" 
+             dyad.attr.name.1="prior.events.dyadic">
+    <function.combine.parallel type="SUM"/>
+    <function.combine.serial type="MIN"/>
+  </statistic>
+```
+
+Finally, subset repetition is a family of statistics measuring to what extent subsets of actors have previous joint events. These statistics can model whether there is a tendency for partial repetition of participant lists. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of these statistics. In the example configuration there are three subset repetition statistics.
+``` XML
+  <statistic name="sub.rep.1" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+             hyperedge.attr.name.1="prior.events" sub.hyperedge.size="1"/>
+  <statistic name="sub.rep.2" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+             hyperedge.attr.name.1="prior.events" sub.hyperedge.size="2"/>
+  <statistic name="sub.rep.3" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+             hyperedge.attr.name.1="prior.events" sub.hyperedge.size="3"/>
+```
+
+There are yet other statistics for hyperevents than those listed above. Of particular relevance is the repetition statistic (exact repetition of the participant list of hyperevents) as well as various statistics based on actor covariates which will be presented in other tutorials.
