@@ -216,4 +216,8 @@ Remarkably, none of the two observations applies sampling from the risk set. We 
     <consider.event.type name="event"/>
   </observation>
 ```
-which would randomly sample 100 non-events for each observed event. Yet, the example configuration for the DGG data does not apply sampling.
+which would randomly sample 100 non-events for each observed event. Yet, the example configuration for the DGG data does not apply sampling. Due to the millions of non-events, the computation will take a few minutes - but not much more.
+
+Once a configuration for eventnet.hyper has been created, it can be executed as described [above ("Getting started")](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#getting-started). This will produce two CSV tables in the output directory that can be analyzed with standard statistical software for event data, as described in the remaining section with the R package **survival**.
+
+** Fitting RHEM with R
