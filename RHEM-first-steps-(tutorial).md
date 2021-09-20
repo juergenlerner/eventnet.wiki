@@ -220,4 +220,4 @@ which would randomly sample 100 non-events for each observed event. Yet, the exa
 
 Once a configuration for eventnet.hyper has been created, it can be executed as described [above ("Getting started")](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#getting-started). This will produce two CSV tables in the output directory that can be analyzed with standard statistical software for event data, as described in the remaining section with the R package **survival**.
 
-** Fitting RHEM with R
+## Fitting RHEM with R
