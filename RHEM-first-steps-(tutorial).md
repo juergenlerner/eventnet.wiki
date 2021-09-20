@@ -57,3 +57,46 @@ event_index_chronologic,event_index_dgg,time,participant,event_type
 ...
 ```
 The snipped above shows a "dummy hyperevent" (index `0`) with 18 participants (five of which are shown above). The time stamp of this dummy event has to be before the first actual event, since all 18 actors could participate in events throughout the observation period. (In a more general setting with a time-varying risk set, some actors could join or leave at different times.) The dummy event is labeled with a different event type (`add_actor`) than the actual meeting events (`event`) that we want to model. (The value of the event type is not interpreted in any way; instead of "add_actor" we could also have used "dummy" or "X" or any other string.) The last two rows in the example list the first two participants of the first event. 
+
+## RHEM configurations (general)
+
+Eventnet configurations specify what the software should do with the input data. Configurations for RHEM, processed with eventnet.hyper, are in the first three parts ("files", "events", and "time") almost identical with the configurations for eventnet for dyadic events. The only crucial distinction is that in the "events" part, configurations for hyperevents necessarily have to map the event component `EVENT_INTERVAL_ID` to a column in the input file. As explained above, this values in this component specify which rows "belong" to the same event and when does a new event start. The three remaining parts of the configuration ("attributes", "statistics", and "observations") are very different for RHEM than for dyadic events. All parts of the configuration are explained in more detail in the following, giving emphasis on aspects that are different for hyperevents. We assume familiarity with eventnet configurations for dyadic events (see for instance the [first-steps tutorial](First-steps-(tutorial)) or [basic tutorial](Basic-tutorial)).
+
+## RHEM configurations (files, events, and time)
+
+The first part specifies one or several input **files** and their formatting. The snippet from `dgg.config.txt` below specifies the location of the single input file `DGG.csv` in the current directory and declares that the output of eventnet should also be written to the current directory.
+``` XML
+...
+  <input.files accept=".csv" has.header="true" delimiter="COMMA" quote.char="DOUBLEQUOTE">
+    <input.directory name="."/>
+    <file name="DGG.csv"/>
+  </input.files>
+  <output.directory name="."/>
+...
+```
+The values of the input/output directory, file name(s), cell delimiters, or quote characters can be updated if needed. 
+
+The structure of the **events** is specified as in the following snippet.
+``` XML
+...
+  <event.components>
+    <component name="SOURCE" column.name="participant"/>
+    <component name="TARGET" column.name="participant"/>
+    <component name="TIME" column.name="time"/>
+    <component name="TYPE" column.name="event_type"/>
+    <component name="EVENT_INTERVAL_ID" column.name="event_index_chronologic"/>
+  </event.components>
+  <network.mode is.multimode="false"/>
+  <event.types>
+    <type name="event" implied="false" admits.loops="true"/>
+    <type name="add_actor" implied="false" admits.loops="true"/>
+  </event.types>
+...
+```
+As indicated above, the only aspect of this part of the configuration that is different for hyperevents, than for dyadic events, is that the component `EVENT_INTERVAL_ID` has to be mapped to the column specifying which rows belong to the same event (in our example it is the column `event_index_chronologic` - but `time` would do as well since in this example, event times are unique). The event participants (the identifiers of the nodes that are part of the event's hyperedge) are given in the column `participant` to which we map the components `SOURCE` and `TARGET`. It may seem counterintuitive that undirected hyperevents should have sources or targets (actually they don't; all participants of one hyperevent are treated equally). This somewhat unfortunate naming just appears because the same software can also be used for directed hyperevents (or directed dyadic events) in which there is a distinction between sources and targets. So, for specifying undirected hyperevents just map the `SOURCE` and `TARGET` to the same column. The setting `<network.mode is.multimode="false"/>` declares that we analyze a one-mode network. (Actually, only directed hyperevents can be multi-mode where sources and targets are from different sets.) As explained above in our file we have two event types (`event` and `add_actor`), both of which have to admit loops (since sources and targets are identical). Another event component that is in frequent use (but not used in this example) is `WEIGHT`. As for dyadic events, an event weight is a numeric value associated with a given event. An example of an event weight for meeting events would be "duration"; for co-authoring events (i.e., published papers) the number of citations of the paper would be another example for the weight component.
+
+Finally, the settings regarding **time** are specified in the following XML element.
+``` XML
+  <time time.format.type="DATE_TIME" interval.type="TIME" time.unit="1" calendar.time.unit="DAY" date.format.pattern="yyyy/MM/dd"/>
+```
+The element declares that time is given in date strings following the pattern `yyyy/MM/dd` (four digits for the year, followed by a slash, followed by up to two digits for the month, followed by a slash, followed by up to two digits for the day). See [https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for an exhaustive explanation of date format patterns. The value of the field `interval.type` declares which events are considered as simultaneous. In this case events with the same event time (i.e., events that happen on the same day) are considered simultaneous. Note, however, that in this example data there are no different events happening on the same day, so that `interval.type="EVENT_INTERVAL"` would specify the identical model.
