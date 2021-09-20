@@ -1,8 +1,8 @@
 Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
 
-To use eventnet, download the file [eventnet-0.5.3.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.3.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.3.jar`.
+To use eventnet, download the file [eventnet-0.5.3.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.3.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.3.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
 
-Eventnet is written in java and should run on any computer on which the [java runtime environment (JRE)](http://www.oracle.com/technetwork/java/javase/downloads/index.html), Java 8 or higher, is installed.
+Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.2.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.2.jar). 
 
 ## First steps and tutorials.
 
@@ -14,9 +14,15 @@ The [tutorial on structural balance](Structural-balance-(tutorial)) specifically
 
 We further illustrate how to [analyze large event networks](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)), comprising millions of nodes and hundreds of millions of events.
 
+Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. A first introduction of RHEM with eventnet.hyper is provided in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)).
+
 ## Training
 
 **Training workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
+* [International "Winter Course," _Personal Networks: Theory, Methods and Applications_](https://grupsderecerca.uab.cat/egolab/node/354), Barcelona, Spain. February 7-11, 2022.
+
+**Past training events** 
+
 * [Polnet Summer-Academy](https://www.polver.uni-konstanz.de/materiellestaatstheorie/polnet/programm/sommerakademie-2019/), Konstanz, Germany. May 24, 2019.
 * [Relational event models for the analysis of social networks,](http://business-school.exeter.ac.uk/research/centres/rmc/events/relationaleventmodels/) University of Exeter, Business School. June 3-4, 2019.
 * [Sunbelt Social Networks Conference](http://sunbelt2019.ca), Montreal, Canada. June 19, 2019.
@@ -24,7 +30,9 @@ We further illustrate how to [analyze large event networks](https://github.com/j
 
 ## Citation 
 
-Lerner and Lomi (2020). [**Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.**](https://doi.org/10.1017/nws.2019.57) _Network Science_, 8(1):97-135. ([DOI: https://doi.org/10.1017/nws.2019.57](https://doi.org/10.1017/nws.2019.57))
+For eventnet in general please cite: Lerner and Lomi (2020). [**Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events.**](https://doi.org/10.1017/nws.2019.57) _Network Science_, 8(1):97-135. ([DOI: https://doi.org/10.1017/nws.2019.57](https://doi.org/10.1017/nws.2019.57))
+
+For relational hyperevent models please cite: Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
 
 ## Contact
 [J&uuml;rgen Lerner](https://github.com/juergenlerner) [(juergen.lerner@gmail.com)](mailto:juergen.lerner@gmail.com)
