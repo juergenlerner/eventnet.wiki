@@ -99,7 +99,8 @@ As indicated above, the only aspect of this part of the configuration that is di
 
 Finally, the settings regarding **time** are specified in the following XML element.
 ``` XML
-  <time time.format.type="DATE_TIME" interval.type="TIME" time.unit="1" calendar.time.unit="DAY" date.format.pattern="yyyy/MM/dd"/>
+  <time time.format.type="DATE_TIME" interval.type="TIME" time.unit="1" 
+        calendar.time.unit="DAY" date.format.pattern="yyyy/MM/dd"/>
 ```
 The element declares that time is given in date strings following the pattern `yyyy/MM/dd` (four digits for the year, followed by a slash, followed by up to two digits for the month, followed by a slash, followed by up to two digits for the day). See [https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for an exhaustive explanation of date format patterns. The value of the field `interval.type` declares which events are considered as simultaneous. In this case events with the same event time (i.e., events that happen on the same day) are considered simultaneous. Note, however, that in this example data there are no different events happening on the same day, so that `interval.type="EVENT_INTERVAL"` would specify the identical model.
 
