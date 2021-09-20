@@ -1,12 +1,14 @@
-Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. While relational event models (REM) are for events involving exactly two nodes (for instance, one person making a phone call to another person), RHEM can model events that involve a varying and unrestricted number of nodes. Examples of such relational hyperevents include the following.
+Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. While relational event models (REM) are for events involving exactly two nodes (for instance, one person making a phone call to another person), RHEM can model events that involve a varying and unrestricted number of nodes. 
+
+Dyadic events are associated with the edges of a graph, where every edge connects exactly two nodes. Generalizing graphs, a **hypergraph** contains **hyperedges** which are sets of nodes of any size. (If all hyperedges have size two, the hypergraph is a graph.) Thus, relational hyperevents are events associated with hyperedges. Examples of such relational hyperevents include the following.
 * Meetings among any number of participants;
 * scientific papers written by any number of authors (co-author networks) or, more generally, teams of any size tackling given tasks or projects;
-* persons sending emails to any number of recipients or, more generally, any form of multicast communication
+* persons sending emails to any number of recipients or, more generally, multicast communication
 * scientific papers citing any number of other papers; similarly: patents citing other patents
 * infected persons transmitting a virus to any number of other persons
-* any number of countries signing an agreement.
+* international treaties signed by varying numbers of countries; similarly: militarized disputes among any number of countries
 
-Note that the examples given above include undirected hyperevents (meetings, co-authoring, team work) and directed hyperevents (multicast communication, citation networks, transmission networks) in which there is a distinction between senders (sources of the event) and receivers (targets of the event). This tutorial illustrates the use of eventnet.hyper to analyze a network of meeting events with undirected RHEM. It assumes basic knowledge about eventnet for dyadic events; see for instance [this tutorial](https://github.com/juergenlerner/eventnet/wiki/First-steps-(tutorial)).
+Note that the examples given above include undirected hyperevents (meetings, co-authoring, team work, treaties) and directed hyperevents (multicast communication, citation networks, transmission networks) in which there is a distinction between senders (sources of the event) and receivers (targets of the event). This tutorial illustrates the use of eventnet.hyper to analyze a network of meeting events with **undirected RHEM**. (A tutorial for directed RHEM will follow.) It assumes basic knowledge about eventnet for dyadic events; see for instance the [first-steps tutorial](First-steps-(tutorial)) or [basic tutorial](Basic-tutorial).
 
 ## References
 
@@ -60,7 +62,7 @@ The snipped above shows a "dummy hyperevent" (index `0`) with 18 participants (f
 
 ## RHEM configurations (general)
 
-Eventnet configurations specify what the software should do with the input data. Configurations for RHEM, processed with eventnet.hyper, are in the first three parts ("files", "events", and "time") almost identical with the configurations for eventnet for dyadic events. The only crucial distinction is that in the "events" part, configurations for hyperevents necessarily have to map the event component `EVENT_INTERVAL_ID` to a column in the input file. As explained above, this values in this component specify which rows "belong" to the same event and when does a new event start. The three remaining parts of the configuration ("attributes", "statistics", and "observations") are very different for RHEM than for dyadic events. All parts of the configuration are explained in more detail in the following, giving emphasis on aspects that are different for hyperevents. We assume familiarity with eventnet configurations for dyadic events (see for instance the [first-steps tutorial](First-steps-(tutorial)) or [basic tutorial](Basic-tutorial)).
+Eventnet configurations specify what the software should do with the input data. Configurations for RHEM, processed with eventnet.hyper, are in the first three parts ("files", "events", and "time") almost identical with the configurations for eventnet for dyadic events. The only crucial distinction is that in the "events" part, configurations for hyperevents necessarily have to map the event component `EVENT_INTERVAL_ID` to a column in the input file. As explained above, this values in this component specify which rows "belong" to the same event and when does a new event start. The three remaining parts of the configuration ("attributes", "statistics", and "observations") are very different for RHEM than for dyadic events. All parts of the configuration are explained in more detail in the following based on the example configuration `dgg.config.txt`, giving emphasis on aspects that are different for hyperevents. We assume familiarity with eventnet configurations for dyadic events (see for instance the [first-steps tutorial](First-steps-(tutorial)) or [basic tutorial](Basic-tutorial)).
 
 ## RHEM configurations (files, events, and time)
 
@@ -100,3 +102,61 @@ Finally, the settings regarding **time** are specified in the following XML elem
   <time time.format.type="DATE_TIME" interval.type="TIME" time.unit="1" calendar.time.unit="DAY" date.format.pattern="yyyy/MM/dd"/>
 ```
 The element declares that time is given in date strings following the pattern `yyyy/MM/dd` (four digits for the year, followed by a slash, followed by up to two digits for the month, followed by a slash, followed by up to two digits for the day). See [https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for an exhaustive explanation of date format patterns. The value of the field `interval.type` declares which events are considered as simultaneous. In this case events with the same event time (i.e., events that happen on the same day) are considered simultaneous. Note, however, that in this example data there are no different events happening on the same day, so that `interval.type="EVENT_INTERVAL"` would specify the identical model.
+
+## RHEM configurations (attributes)
+
+Attributes record essential information of past events. The set of all attributes represent the state of the network at any time and future events are distributed conditionally on this state. In eventnet for dyadic events and in eventnet.hyper, attributes can be specified for nodes, dyads (pairs of nodes), and for the entire network. Additionally, eventnet.hyper can specify attributes assigning values to hyperedges (i.e., sets of nodes) of any size. For instance, a hyperedge attribute can assign a different value to the set `{Nora, Helen, Olivia}` than to `{Nora, Helen, Olivia, Flora}`. (Attributes for directed hyperedges are not explained here, but in a later tutorial.)
+
+In the example configuration we have three different attributes: one binary node-level attribute, one hyperedge attribute, and one dyadic attribute (see below).
+
+The node-level attribute `at_risk` is defined as a function of events of type `add_actor` by the snippet below. This attribute indicates when an actor can potentially participate in an event - information that is later used in the definition of the risk set when specifying observations. (In our example, all 18 actors can participate from the beginning to the end of the observation.)
+``` XMX
+...
+  <attribute name="at.risk" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" 
+                            description="binary attribute; one if node can participate">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="add_actor" direction="OUT">
+      <function type="CONSTANT" parameter="1.0"/>
+    </event.response>
+  </attribute>
+...
+```
+
+The attribute `prior.events` assigns values to undirected hyperedges (attribute class is `UNDIR_HYPER_LEVEL`). For each hyperedge _h_ and each point in time _t_, the attribute counts the number of past events (that is, events that happend strictly before _t_) and whose set of participants are exactly the members of _h_.  
+``` XML
+...
+  <attribute name="prior.events" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" 
+                                 description="number of previous events of the hyperedge">
+    <attr.update type="INCREMENT_VALUE_BY"/>
+    <event.response event.type="event">
+      <function type="CONSTANT" parameter="1.0"/>
+    </event.response>
+  </attribute>
+...
+```
+To provide an examples, right after the first event
+```
+1,11,1936/2/23,Nora,event
+1,11,1936/2/23,Helen,event
+1,11,1936/2/23,Olivia,event
+1,11,1936/2/23,Flora,event
+```
+that is on February 23, 1936 at midnight (24:00), the value of `prior.events` on the hyperedge `{Nora, Helen, Olivia, Flora}` jumps from zero to one - and stays there since this event is never exactly repeated (the number of repeated events on the same hyperedge would be added up). Hyperedge attributes can also have a time decay - similar to all other classes of attributes, compare [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)) - which could be used to let events that happened in the more distant past have a weaker influence on current new events. For instance, a decay with a half-life of seven days could be specified as follows.
+``` XML
+...
+    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="7.0"/>
+...
+```
+
+The dyad-level attribute `prior.events.dyadic` records for each pair of actors, the number of previous events in which both jointly participated (possibly together with further members).
+``` XML
+...
+  <attribute name="prior.events.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_UNDIR_HYPEREVENT" 
+                                        description="number of previous events of dyad">
+    <attr.update type="INCREMENT_VALUE_BY"/>
+    <event.response event.type="event">
+      <function type="CONSTANT" parameter="1.0"/>
+    </event.response>
+  </attribute>
+```
+This attribute may seem unnecessary since the information on past events is already recorded in the hyperedge attribute `prior.events`. (It is even the case that `prior.events.dyadic` entails an information loss since in some cases it cannot be reconstructed which hyperevents led to given values of the dyadic attribute.) Moreover, the dyadic representation uses more memory than the hyperedge representation. The purpose of `prior.events.dyadic` is purely for computational efficiency, as some hyperedge statistics (mostly the "closure" statistics) can be more efficiently computed, given the dyadic information. 
