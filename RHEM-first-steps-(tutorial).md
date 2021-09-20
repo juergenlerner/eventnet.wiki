@@ -192,3 +192,28 @@ Finally, subset repetition is a family of statistics measuring to what extent su
 ```
 
 There are yet other statistics for hyperevents than those listed above. Of particular relevance is the repetition statistic (exact repetition of the participant list of hyperevents) as well as various statistics based on actor covariates which will be presented in other tutorials.
+
+## RHEM configurations (observations)
+
+Finally, observations specify which hyperedges are considered in the analysis by imposing conditions on events and by specifying the risk set, that is the set of hyperedges that could potentially constitute the participant lists of events. The example configuration for the DGG data specifies two observations, the first conditioning on the size of observed events, the second considering the unconstrained risk set.
+``` XML
+  <observation name="EVENTS_CONDITIONAL_SIZE" type="CONDITIONAL_SIZE_UNDIR_HYPEREDGE_OBSERVATION" 
+               node.is.non.zero.on.attr="at.risk">
+    <consider.event.type name="event"/>
+  </observation>
+  <observation name="EVENTS_UNCONSTRAINED_SIZE" type="DEFAULT_UNDIR_HYPEREDGE_OBSERVATION" 
+               node.is.non.zero.on.attr="at.risk">
+    <consider.event.type name="event"/>
+  </observation>
+```
+Both observations require that events can only include actors that are non zero on the node-level attribute `at.risk` (see its definition above). Moreover, both observations seek to explain events of type `event` (recall that the other event type in the input data is `add_actor` which does not label meeting events but dummy events used to put the actors into the risk set). The only difference between the two observations is that the first compares every observed hyperevent with all non-event hyperedges of the same size, while the second observation compares every observed hyperevent with all hyperedges (of any size). See See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for a more detailed discussion on conditional-size RHEM. 
+
+Remarkably, none of the two observations applies sampling from the risk set. We emphasize that is is an absolute exception for RHEM and it is only possible to specify RHEm without sampling since the example data is so small (18 actors connected by 14 events). In general, the size of the risk set grows exponentially in the number of actors. For 18 actors we get about a quarter of a million different hyperedges, which is still manageable. For 20 actors we would get already more than a million different hyperedges and for 30 actors the size of the risk set would exceed one billion. Besides computational inefficiency there is also no point considering so many non-events for each event. The typical approach for all but the smallest networks is to compare observed events with only a sample of non-events from the risk set, an approach called case-control sampling (see [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)) for more on this approach). A RHEM observation with case-control sampling could be specified as follows
+``` XML
+  <observation name="EVENTS_CONDITIONAL_SIZE" type="CONDITIONAL_SIZE_UNDIR_HYPEREDGE_OBSERVATION" 
+               node.is.non.zero.on.attr="at.risk" apply.case.control.sampling="true" 
+               number.of.non.events="100" non.events.are.per.observed.event="true" >
+    <consider.event.type name="event"/>
+  </observation>
+```
+which would randomly sample 100 non-events for each observed event. Yet, the example configuration for the DGG data does not apply sampling.
