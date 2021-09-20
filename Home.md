@@ -14,7 +14,7 @@ The [tutorial on structural balance](Structural-balance-(tutorial)) specifically
 
 We further illustrate how to [analyze large event networks](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)), comprising millions of nodes and hundreds of millions of events.
 
-Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. A first introduction of RHEM with eventnet.hyper is provided in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)).
+Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. A first introduction of RHEM with eventnet.hyper is provided in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), which illustrates the analysis of meeting events in the famous "Southern Women Data" from Davis, Gardner, and Gardner.
 
 ## Training
 
