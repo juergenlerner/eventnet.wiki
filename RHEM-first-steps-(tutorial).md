@@ -181,17 +181,17 @@ The `closure` statistic computes to what extent the members of a hyperedge have 
   </statistic>
 ```
 
-Finally, subset repetition is a family of statistics measuring to what extent subsets of actors have previous joint events. These statistics can model whether there is a tendency for partial repetition of participant lists. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of these statistics. In the example configuration there are three subset repetition statistics.
+Finally, subset repetition is a family of statistics measuring to what extent subsets of actors have previous joint events. These statistics can model whether there is a tendency for partial repetition of participant lists. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of these statistics. In the example configuration there are three statistics for subset repetition of order one, two, and three.
 ``` XML
-  <statistic name="sub.rep.1" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+  <statistic name="individual.activity" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
              hyperedge.attr.name.1="prior.events" sub.hyperedge.size="1"/>
-  <statistic name="sub.rep.2" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+  <statistic name="dyadic.shared.activity" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
              hyperedge.attr.name.1="prior.events" sub.hyperedge.size="2"/>
-  <statistic name="sub.rep.3" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
+  <statistic name="triadic.shared.activity" type="UNDIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" 
              hyperedge.attr.name.1="prior.events" sub.hyperedge.size="3"/>
 ```
 
-There are yet other statistics for hyperevents than those listed above. Of particular relevance is the repetition statistic (exact repetition of the participant list of hyperevents) as well as various statistics based on actor covariates which will be presented in other tutorials.
+Eventnet.hyper implements yet other statistics for hyperevents than those listed above. Of particular relevance is the repetition statistic (exact repetition of the participant list of hyperevents) as well as various statistics based on actor covariates and statistics for directed hyperevents which will be presented in other tutorials.
 
 ## RHEM configurations (observations)
 
