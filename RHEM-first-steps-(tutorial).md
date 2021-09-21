@@ -222,3 +222,18 @@ which would randomly sample 100 non-events for each observed event. Yet, the exa
 Once a configuration for eventnet.hyper has been created, it can be executed as described [above ("Getting started")](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#getting-started). This will produce two CSV tables in the output directory that can be analyzed with standard statistical software for event data, as described in the remaining section with the R package **survival**.
 
 ## Fitting RHEM with R
+
+Once the statistics table/s has/have been computed by eventnet, RHEM parameters can be estimated with standard statistical software for event data. In the following we use the **survival** package in the [R software for statistical computing](https://cran.r-project.org/).
+
+First we attach the library `survival` which contains the function `coxph` to fit Cox Proportional Hazard models (the library has to be installed first which has to be done only once for a given R installation). The library `texreg` is not necessary - but provides functions to display parameter tables conveniently.
+``` R
+## uncomment if packages have to be installed
+#install.packages("survival")
+#install.packages("texreg")
+
+## package for survial analysis
+library(survival)
+
+## package for nice formatting of parameter tables
+library(texreg)
+```
