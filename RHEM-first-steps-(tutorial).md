@@ -1,5 +1,11 @@
 Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. While relational event models (REM) are for events involving exactly two nodes (for instance, one person making a phone call to another person), RHEM can model events that involve a varying and unrestricted number of nodes. 
 
+As an example, using the illustrating data from this tutorial (see the detailed data description below), the image below displays the participants of meeting event number seven in red (circles represent actors, square nodes represent past meeting events). 
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_2mode_07.png" width="800px" alt="files tab" />
+
+RHEM seek to estimate patterns in such multi-actor event data that might explain, for instance, why is Event 7 co-attended by Evelyn, Theresa, Laura, Frances, Brenda, and Charlotte - rather than by any other combination of actors. A possible explanation is that event attendees of Event 7 partially repeat the participant list of a previous event (Event 2). Thus, these actors already have co-attended an event and might be more likely to do so again. Indeed, RHEM models estimated in this tutorial will rank the probability of the observed participant list of Event 7 far above most alternative participant lists that potentially could have co-attended an event, but did not.
+
 Dyadic events are associated with the edges of a graph, where every edge connects exactly two nodes. Generalizing graphs, a **hypergraph** contains **hyperedges** which are sets of nodes of any size. (If all hyperedges have size two, the hypergraph is a graph.) Thus, relational hyperevents are events associated with hyperedges. Examples of such relational hyperevents include the following.
 * Meetings among any number of participants;
 * scientific papers written by any number of authors (co-author networks) or, more generally, teams of any size tackling given tasks or projects;
