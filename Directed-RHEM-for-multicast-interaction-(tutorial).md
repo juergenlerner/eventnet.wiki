@@ -8,9 +8,9 @@ As illustrating data we use the _Enron email data_, which is a collection of ema
 
 The input data for eventnet is in the single CSV file [`enron_events.csv`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_events.csv). The data comprises 21,635 email messages among 156 employees, along with the actor-level attributes _gender_, _senior_, and _department_.
 
-## Data format for directed RHEM
+## Structure of the input data for directed RHEM
 
-The format to specify directed hyperevents is similar to that for undirected hyperevents. Since events can have varying numbers of sources and/or targets, a single event has to be coded in several rows in the input table, one for each source/target. For instance, consider the following excerpt from the file `enron_events.csv`
+The format to specify directed hyperevents is similar to that for undirected hyperevents; see [here](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#structure-of-the-input-data-for-rhem) for the respective explanation. The difference is that directed hyperevents have sources and targets. Since events can have varying numbers of sources and/or targets, a single event has to be coded in several rows in the input table, one for each source/target. For instance, consider the following excerpt from the file `enron_events.csv`
 ``` CSV
 "message.id","sender.id","receiver.id","time","type","weight"
 ...
@@ -28,6 +28,21 @@ The format to specify directed hyperevents is similar to that for undirected hyp
 From that data snippet we see that email message number `16` has been sent by employee `138` to the four receivers `58`, `26`, `45`, and `53`. This is followed by email message number `17`, sent by `45` to the three receivers `138`, `113`, and `53`. The next email in the list has the message id `18` and has been sent by `138` to the single receiver `53`; followed by email number `19` sent by `138` to the single receiver `59`. Thus, for representing a hyperevent with one source and _k_ target nodes, we need _k_ different rows in the table. An "event id" (in our example given in the column `message.id`) clarifies which rows belong together to form one single hyperevent.
 
 The fourth column in the table gives the event time (the numbers represent seconds - but the time granularity is nevertheless given by the minute). This is followed by the column `type` which does not vary for the email events (the type of email events is always equal to `email`; however, the `type` column is used to distinguish email events from dummy events used to set actor attributes, as explained below) and by the the column `weight` (the weight does not vary for emails in our data; however, the `weight` column is used to set the values of some actor-level covariates).
+
+Besides the rows of the input data table that define the actual events, we create a number of "dummy events" to define the set of actors (who could potentially send or receive emails) and to define various actor-level attributes. Since in our data neither the set of actors, nor their attributes, change over time, all dummy events are listed before the first email event and have as time stamp a value smaller than all the time stamps of the emails (for instance, the minimum time minus one). 
+
+The `add.actor` events to define the set of actors have the same structure as for undirected RHEM, see [here](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#structure-of-the-input-data-for-rhem). To provide an example, consider the following snippet from the file `enron_email.csv`.
+```
+"message.id","sender.id","receiver.id","time","type","weight"
+...
+0,154,154,910930019,"add.actor",1
+0,155,155,910930019,"add.actor",1
+0,156,156,910930019,"add.actor",1
+1,138,59,910930020,"email",1
+2,138,15,911459940,"email",1
+...
+```
+In that example, we see three `add.actor` events, adding the actors number `154`, `155`, and `156`. (Note that, in general, node ids can be arbitrary text, not necessarily numbers.) The respective actors are given as the source and the target of the dummy event. The event id given in the first column of all dummy events has been set to `0` (this id won't be used; any value different from that of the email events will do) and the time of the dummy events is smaller than that of all the email events. The three dummy events are followed by two email events, each of which has a single receiver.
 
 ## Further references
 
