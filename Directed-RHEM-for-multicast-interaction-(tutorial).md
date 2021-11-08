@@ -61,6 +61,8 @@ Besides the `add.actor` events we list several dummy events that set the values 
 ```
 We see that actors number `149`, `153`, `154`, `155`, and `156` are senior employees (it is implied that `150`, `151`, and `152` are junior employees), that employees `1`, `2`, and `3` work in the trading department (department coded by the value `2`), and that employee `4` works in the legal department (coded by the value `1`).
 
+The R code file [`enron_preprocess.R`](https://github.com/juergenlerner/eventnet/blob/master/data/enron/enron_preprocess.R) illustrates how to create the input file for RHEM (`enron_events.csv`) from differently structured data.
+
 ## Further references
 
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
