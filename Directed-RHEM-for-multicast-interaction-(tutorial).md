@@ -4,7 +4,7 @@ As a reference for directed RHEM we point to Lerner, Tranmer, Mowbray, and Hance
 
 ## Empirical data and replication material
 
-As illustrating data we use the _Enron email data_, which is a collection of email messages among employees of Enron Corporation that has been published after the company filed for bankruptcy in 2001. More precisely we use that part of the data, cleaned and processed by *Zhou et al. (2007)*, which has also been used by *Perry and Wolfe (2013)*
+As illustrating data we use the _Enron email data_, which is a collection of email messages among employees of Enron Corporation that has been published after the company filed for bankruptcy in 2001. More precisely we use that part of the data, cleaned and processed by [Zhou et al. (2007)](#further-references), which has also been used by [Perry and Wolfe (2013)](#further-references). The replication data along with further pointers to its sources is available at
 
 ## Further references
 
