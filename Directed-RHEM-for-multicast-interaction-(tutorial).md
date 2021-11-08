@@ -44,6 +44,23 @@ The `add.actor` events to define the set of actors have the same structure as fo
 ```
 In that example, we see three `add.actor` events, adding the actors number `154`, `155`, and `156`. (Note that, in general, node ids can be arbitrary text, not necessarily numbers.) The respective actors are given as the source and the target of the dummy event. The event id given in the first column of all dummy events has been set to `0` (this id won't be used; any value different from that of the email events will do) and the time of the dummy events is smaller than that of all the email events. The three dummy events are followed by two email events, each of which has a single receiver.
 
+Besides the `add.actor` events we list several dummy events that set the values of actor-level attributes. These attribute-setting dummy events have a similar structure as the `add.actor` events. In our data we define four binary attributes by the following types of dummy events: `is.female`, `is.senior`, `is.in.Trading`, and `is.in.Legal` (the latter two define whether the respective employee works in the trading department, or in the legal department, respectively). In general, we only have to specify those actors that have a non-zero value in a given attribute - zero is implied by not specifying any value. Moreover, we (redundantly) code the department in which the employee works by dummy events of type `department` taking integer values: `2` for the trading department, `1` for the legal department, and `0` for employees working in any other department. The values in the `weight` column always have to be numbers (integers or decimal). However, the `department` attribute will be understood as a categorical variable: we just use the information whether two employees work in the same or in a different department. The following snippet from `enron_events.csv` illustrates some of the attribute-setting dummy events.
+``` CSV
+"message.id","sender.id","receiver.id","time","type","weight"
+...
+0,149,149,910930019,"is.senior",1
+0,153,153,910930019,"is.senior",1
+0,154,154,910930019,"is.senior",1
+0,155,155,910930019,"is.senior",1
+0,156,156,910930019,"is.senior",1
+0,1,1,910930019,"department",2
+0,2,2,910930019,"department",2
+0,3,3,910930019,"department",2
+0,4,4,910930019,"department",1
+...
+```
+We see that actors number `149`, `153`, `154`, `155`, and `156` are senior employees (it is implied that `150`, `151`, and `152` are junior employees), that employees `1`, `2`, and `3` work in the trading department (department coded by the value `2`), and that employee `4` works in the legal department (coded by the value `1`).
+
 ## Further references
 
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
