@@ -72,7 +72,7 @@ In the **statistics tab** click on the **create statistic** button. In the **cre
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_repetition.png" width="350px" alt="create statistic repetition" />
 
-Create a third statistic named "outdegree_sender" by the settings shown below. Create a similar (forth) statistic "indegree_target" by changing the **dyad direction** from `OUT` to `IN` and the **endpoint** from `SOURCE` to `TARGET`. 
+Create a third statistic named "outdegree_sender" by the settings shown below. Create a similar (forth) statistic "indegree_receiver" by changing the **dyad direction** from `OUT` to `IN` and the **endpoint** from `SOURCE` to `TARGET`. 
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_create_statistic_outdegree_sender.png" width="350px" alt="create statistic outdegree sender" />
 
