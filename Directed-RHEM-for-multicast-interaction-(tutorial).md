@@ -82,9 +82,71 @@ In a configuration for the Enron email data, we map the event component `SOURCE`
     <component name="EVENT_INTERVAL_ID" column.name="message.id"/>
   </event.components>
 ```
+The email communication network is a one-mode network (senders and receivers belong to the same set of nodes) and all event types except `email` admit loops. 
+``` XML
+  <network.mode is.multimode="false"/>
+  <event.types>
+    <type name="is.senior" implied="false" admits.loops="true"/>
+    <type name="is.in.Trading" implied="false" admits.loops="true"/>
+    <type name="is.female" implied="false" admits.loops="true"/>
+    <type name="is.in.Legal" implied="false" admits.loops="true"/>
+    <type name="department" implied="false" admits.loops="true"/>
+    <type name="email" implied="false" admits.loops="false"/>
+    <type name="add.actor" implied="false" admits.loops="true"/>
+  </event.types>
+```
+In the Enron email data, time is given as integers (representing seconds). However, since time resolution is by the minute, we define a time unit to be 60 (seconds).
+``` XML
+  <time time.format.type="INTEGER" interval.type="EVENT_INTERVAL" time.unit="60"/>
+```
 
-The other major differences are in the definition of (hyperedge) attributes, statistics, and observations. 
+## RHEM configurations (attributes)
 
+In the configuration for the Enron email data, there are different types of attributes. First there is a series of five node-level attributes recording the given actor attributes (see above):
+``` XML
+  <attribute name="is.female" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="is.female" direction="OUT"/>
+  </attribute>
+  <attribute name="is.senior" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="is.senior" direction="OUT"/>
+  </attribute>
+  <attribute name="is.in.trading" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="is.in.Trading" direction="OUT"/>
+  </attribute>
+  <attribute name="is.in.legal" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="is.in.Legal" direction="OUT"/>
+  </attribute>
+  <attribute name="department" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="department" direction="OUT"/>
+  </attribute>
+```
+Then we have one node-level attribute `at.risk` giving the information which actors can send or receive. (This attribute is not really needed in for this data since the set of actors does not change over time. But in general, this attribute demonstrates the mechanism how varying actor sets could be specified.)
+``` XML
+  <attribute name="at.risk" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
+    <attr.update type="SET_VALUE_TO"/>
+    <event.response event.type="add.actor" direction="OUT"/>
+  </attribute>
+```
+Finally, there are three attributes storing information on past events in different ways. The attribute `èmails` records for each directed hyperedge the past events.
+``` XML
+  <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DIR_HYPEREDGE_ATTRIBUTE" description="">
+    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
+    <event.response event.type="email"/>
+  </attribute>
+  <attribute name="emails.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_DIR_HYPEREVENT" description="">
+    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
+    <event.response event.type="email"/>
+  </attribute>
+  <attribute name="emails.undirected" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" description="">
+    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
+    <event.response event.type="email"/>
+  </attribute>
+```
 ## Further references
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
