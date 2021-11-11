@@ -1,6 +1,6 @@
 This tutorial illustrates how to specify and estimate relational hyperevent models (RHEM) for directed multicast interaction networks, such as email communication, citation networks, or virus transmission networks. In general, a directed hyperevent has a set of source nodes and a set of target nodes. (This marks a difference to undirected hyperevents that have a single set of participants without any distinction of source and target.) In many empirical applications - though not necessarily - directed hyperevents have a single source node and a set of target nodes of any size. For instance, an email message has a single sender (the source of the hyperevent) and any number of receivers (the set of targets of the hyperevent). This tutorial illustrates directed RHEM mostly for the single-source, multiple-target case. We assume familiarity with basic RHEM (see, for instance, the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial))) and indirectly with the use of eventnet in general (see, for instance, the [first-steps tutorial](First-steps-(tutorial)) or [basic tutorial](Basic-tutorial)).
 
-As a reference for directed RHEM we point to Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403). That preprint defines RHEM for undirected and directed hyperevents, although its empirical applications are only about the undirected case. A more elaborate paper on directed RHEM is in preparation.
+As a reference for directed RHEM we point to Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403). That preprint defines RHEM for undirected and directed hyperevents, although its empirical applications are only about the undirected case. 
 
 ## Replication data
 
@@ -63,8 +63,31 @@ We see that actors number `149`, `153`, `154`, `155`, and `156` are senior emplo
 
 The R code file [`enron_preprocess.R`](https://github.com/juergenlerner/eventnet/blob/master/data/enron/enron_preprocess.R) illustrates how to create the input file for RHEM (`enron_events.csv`) from differently structured data.
 
+## Differences to configurations for undirected RHEM
+
+In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). The only notable is that dor directed RHEM the event components `SOURCE` and `TARGET` map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
+
+## RHEM configurations (files, events, and time)
+
+The parts in the configuration giving the location of the input file(s) and the output directory can be set as usual for [dyadic REM](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial) or for [undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). 
+
+In a configuration for the Enron email data, we map the event component `SOURCE` to the column `sender.id` (giving the id of the employee that sends the message) and we map `TARGET` to the column `receiver.id` in which the ids of the receivers are listed. The `EVENT_INTERVAL_ID` is mapped to the column giving the message ids, which serve to identify which rows in the input file belong together to define one hyperevent (see above).
+``` XML
+  <event.components>
+    <component name="SOURCE" column.name="sender.id"/>
+    <component name="TARGET" column.name="receiver.id"/>
+    <component name="TIME" column.name="time"/>
+    <component name="TYPE" column.name="type"/>
+    <component name="WEIGHT" column.name="weight"/>
+    <component name="EVENT_INTERVAL_ID" column.name="message.id"/>
+  </event.components>
+```
+
+The other major differences are in the definition of (hyperedge) attributes, statistics, and observations. 
+
 ## Further references
 
+* Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
 * Zhou, Goldberg, Magdon-Ismail, & Wallace (2007). **Strategies for cleaning organizational emails with an application to enron email dataset**. In _5th Conf. of North American Association for Computational Social and Organizational Science_.
 * Perry & Wolfe (2013). **Point process modelling for directed interaction networks**. _Journal of the Royal Statistical Society: Series B_, 75(5), 821-849.
