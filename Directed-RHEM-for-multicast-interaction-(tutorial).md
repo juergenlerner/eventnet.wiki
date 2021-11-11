@@ -132,7 +132,7 @@ Then we have one node-level attribute `at.risk` giving the information which act
     <event.response event.type="add.actor" direction="OUT"/>
   </attribute>
 ```
-Finally, there are three attributes storing information on past events in different ways. The attribute `èmails` records for each directed hyperedge the past events.
+Finally, there are three attributes storing information on past events in different ways. 
 ``` XML
   <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DIR_HYPEREDGE_ATTRIBUTE" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
