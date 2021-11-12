@@ -132,16 +132,22 @@ Then we have one node-level attribute `at.risk` giving the information which act
     <event.response event.type="add.actor" direction="OUT"/>
   </attribute>
 ```
-Finally, there are three attributes storing information on past events in different ways. 
+Finally, there are three attributes storing information on past events in different ways. The directed hyperedge attribute `emails` records for each directed hyperedge all past events on that hyperedge. For instance, for a hyperedge `h=(A,{B,C,D})` the value of the attribute `emails` on `h` at a given time `t` is a function of all emails sent by `A` to the receiver set `{B,C,D}` before `t`. Note that the receiver set has to be exactly the set `{B,C,D}`; if an email has been sent by `A` to, say, `{B,C,D,E}`, then this past email has no influence on the value on the hyperedge `h`. We let the influence of past events decay over time with a half life period of one week (note that 10,080 minutes are one week). See [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)) for general information on specifying decay in eventnet.
 ``` XML
   <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DIR_HYPEREDGE_ATTRIBUTE" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
     <event.response event.type="email"/>
   </attribute>
+```
+Strictly speaking, the attribute `emails` captures all information about past events that is needed to define hyperedge statistics (i.e., explanatory variables in RHEM). However, for speeding up the computation of some statistics we define two more attributes, `èmails.dyadic` and `emails.undirected`, that redundantly store information about past email events in different ways. Specifically, `emails.dyadic` is a dyad-level attribute, dependent on past events. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the values of the attribute `emails.dyadic` on three dyads: `(A,B)`, `(A,C)`, and `(A,D)`. This attribute is later used to compute the various triadic closure statistics (see below).
+``` XML
   <attribute name="emails.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_DIR_HYPEREVENT" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
     <event.response event.type="email"/>
   </attribute>
+```
+Finally, the attribute `emails.undirected` stores information of past email events on undirected hyperedges. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the value of the attribute `emails.undirected` on the undirected hyperedge `{A,B,C,D}` (disregarding who is the sender of the email). This attribute is later used to compute the statistic `undirected.repetition`, which recognizes patters of repeated communication within a fixed group with turn-taking among the senders. This pattern arises for instance from the reply-to-all functionality typically offered by email clients: a receiver of a past message replies to the sender and to all other receivers.
+``` XML
   <attribute name="emails.undirected" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
     <event.response event.type="email"/>
