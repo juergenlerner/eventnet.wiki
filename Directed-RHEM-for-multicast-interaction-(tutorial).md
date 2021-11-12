@@ -235,19 +235,23 @@ Yet another structural pattern in directed hyperevent networks arises if events 
 
 Finally, we add a list of statistics capturing four variants of triadic closure in directed hyperevent networks: transitive closure, cyclic closure, shared sender, and shared receiver. The definition of these statistics is nearly identical. The only difference is in the arguments `direction.1` and `direction.2`. For instance, if we have two past events on the hyperedges `(A,{B,C})` and `(C,{D,E,F})`, then the two-path from `A` over `C` to `D` would be transitively closed by a future event on the hyperedge `h=(A,{D,G})`. In the definition of `transitive.closure` we set `direction.1=OUT` (meaning that past events "out" of the source `A` of `h` are considered) and we set `direction.2=IN` (meaning that past events "into" the targets `D` and `G` of `h` are considered). 
 ``` XML
-  <statistic name="transitive.closure" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="OUT" dyad.attr.name.2="emails.dyadic" direction.2="IN">
+  <statistic name="transitive.closure" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="OUT"
+             dyad.attr.name.2="emails.dyadic" direction.2="IN">
     <function.combine.parallel type="SUM"/>
     <function.combine.serial type="MIN"/>
   </statistic>
-  <statistic name="cyclic.closure" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="IN" dyad.attr.name.2="emails.dyadic" direction.2="OUT">
+  <statistic name="cyclic.closure" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="IN"
+             dyad.attr.name.2="emails.dyadic" direction.2="OUT">
     <function.combine.parallel type="SUM"/>
     <function.combine.serial type="MIN"/>
   </statistic>
-  <statistic name="shared.sender" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="IN" dyad.attr.name.2="emails.dyadic" direction.2="IN">
+  <statistic name="shared.sender" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="IN"
+             dyad.attr.name.2="emails.dyadic" direction.2="IN">
     <function.combine.parallel type="SUM"/>
     <function.combine.serial type="MIN"/>
   </statistic>
-  <statistic name="shared.receiver" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="OUT" dyad.attr.name.2="emails.dyadic" direction.2="OUT">
+  <statistic name="shared.receiver" type="DIR_HYPEREDGE_CLOSURE_STATISTIC" dyad.attr.name.1="emails.dyadic" direction.1="OUT"
+             dyad.attr.name.2="emails.dyadic" direction.2="OUT">
     <function.combine.parallel type="SUM"/>
     <function.combine.serial type="MIN"/>
   </statistic>
@@ -255,13 +259,20 @@ Finally, we add a list of statistics capturing four variants of triadic closure 
 ## Observation generators for directed hyperevents
 Finally we define two observation generators for directed hyperevents. Both specify conditional-size RHEM, that is, an observed hyperevent is only compared with non-event hyperedges that have the same number of receivers. Both observations apply case-control sampling where we sample 100 non-event hyperedges associated with each observed event. The difference between the two observations is that the second (`EMAILS_COND_SENDER`) conditions on the sender of events, while the first (`EMAILS`) considers also varying senders. For example, in the conditional-sender observation, an observed email event `(A,{B,C,D})` is compared only with non-event hyperedges of the form `(A,{E,F,G})`. That is, the sender of all associated non-event hyperedges matches the sender `A` of the observed event. Thus, the second observation conditions on the observation that `A` is the sender of the next email and models the probability of the different possible receiver sets. In the first observation (not conditioning on the sender, an observed email event `(A,{B,C,D})` is also compared with non-event hyperedges of the form `(H,{E,F,G})`. That is, the sender of the alternatives can be different from the sender of the observed event. 
 ``` XML
-  <observation name="EMAILS" type="CONDITIONAL_SIZE_DIR_HYPEREDGE_OBSERVATION" exclude.loops="true" apply.case.control.sampling="true" number.of.non.events="100" non.events.are.per.observed.event="true" source.is.non.zero.on.attr="at.risk" target.is.non.zero.on.attr="at.risk">
+  <observation name="EMAILS" type="CONDITIONAL_SIZE_DIR_HYPEREDGE_OBSERVATION" exclude.loops="true" apply.case.control.sampling="true"
+ number.of.non.events="100" non.events.are.per.observed.event="true" source.is.non.zero.on.attr="at.risk" target.is.non.zero.on.attr="at.risk">
     <consider.event.type name="email"/>
   </observation>
-  <observation name="EMAILS_COND_SENDER" type="CONDITIONAL_SIZE_DIR_HYPEREDGE_OBSERVATION" exclude.loops="true" apply.case.control.sampling="true" number.of.non.events="100" non.events.are.per.observed.event="true" target.is.non.zero.on.attr="at.risk" condition.on.source="true">
+  <observation name="EMAILS_COND_SENDER" type="CONDITIONAL_SIZE_DIR_HYPEREDGE_OBSERVATION" exclude.loops="true" apply.case.control.sampling="true"
+ number.of.non.events="100" non.events.are.per.observed.event="true" target.is.non.zero.on.attr="at.risk" condition.on.source="true">
     <consider.event.type name="email"/>
   </observation>
 ```
+This configuration can be executed from within the eventnet GUI or from a command line; see for instance the [tutorial for undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). Executing the configuration will produce two output files, one for each observation. In these output files are all statistics for the observed events and the sampled non-event hyperedges. These tables serve as input for subsequent estimation of RHEM parameters.
+
+## Fitting RHEM in R 
+
+Once the statistics of all observed events and sampled non-events have been computed, estimating parameters of directed RHEM is nearly identical with estimation of undirected RHEM; see the [tutorial for undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). 
 
 ## Further references
 
