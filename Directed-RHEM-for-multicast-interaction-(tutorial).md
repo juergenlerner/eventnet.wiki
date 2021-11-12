@@ -159,12 +159,12 @@ Finally, the attribute `emails.undirected` stores information of past email even
 
 We compute a series of hyperedge statistics which later serve as the explanatory variables in RHEM. We have statistics of different types: statistics dependent on the size of the receiver set, statistics that are functions of the actor-level attributes _gender_, _seniority_, and _department_, and statistics dependent on past events, capturing "network effects". Among the latter there are again several different types representing different structural patterns in email communication.
 
-### Statistics (hyperedge size)
+### Statistics: hyperedge size
 The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. The hyperedge statistic `DIR_HYPEREDGE_TARGETSIZE_STATISTIC` has a counterpart `DIR_HYPEREDGE_SOURCESIZE_STATISTIC`, giving the number of sources of directed hyperedges. However, this statistic is not needed for the email data since each email has exactly one sender, so that the source size does not vary.
 ``` XML
   <statistic name="num.receivers" type="DIR_HYPEREDGE_TARGETSIZE_STATISTIC"/>
 ```
-### Statistics (actor-level attributes)
+### Statistics: actor-level attributes
 For each of the two actor-level attributes `is.female` and `is.senior`, we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the `is.female` attribute are done by changing the node attribute name.
 ``` XML
   <statistic name="sender.seniority" type="DIR_HYPEREDGE_SRC_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
@@ -183,7 +183,7 @@ The two statistics giving the attribute value of the sender and the average valu
 ```
 The first of these statistics computes the fraction of sender-receiver pairs such that the sender works in a different department than the receiver. The second computes the fraction of receiver pairs working in different departments. Again, negative parameter values would point to homophily with respect to the employees' department.
 
-### Statistics (exact repetition)
+### Statistics for network effects: exact repetition
 
 The tendency to repeat email communication with exactly the same sender and the same set of receivers is captured by the statistic `repetition`, defined below. The tendency to repeat email communication within a fixed group of actors, but with turn-taking among the senders, is captured by the statistic `undirected.repetition`.
 ``` XML
@@ -192,6 +192,16 @@ The tendency to repeat email communication with exactly the same sender and the 
 ```
 To illustrate the difference, if an email from actor `A` to receivers `{B,C,D}` is eventually repeated by another email from the same sender (`A`) to the same set of receivers (`{B,C,D}`), then this pattern is captured by `repetition`. In contrast, if an email from actor `A` to receivers `{B,C,D}` is eventually followed by another email from the sender `B` to the set of receivers `{A,C,D}`, then this pattern is captured by `undirected.repetition`. In the second example, a receiver of the first email (`B`) sends a message to the previous sender (`A`) and to all other receivers (`C` and `D`). This pattern is frequent in email communication due to the reply-to-all functionality.
 
+### Statistics for network effects: partial receiver set repetition
+
+Besides exact repetition, multicast communication often gives rise to interaction events that partially, but not exactly, repeat receiver lists. Such patterns can point to a clustering in the set of actors. This effect is related with subset repetition in [undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)): sets of actors that jointly participate in the same event are often more likely to co-participate in future events - possibly together with varying other participants. In the case of directed single-source, multiple-receiver events, we have two versions of subset repetition: partial receiver set repetition that is independent of the sender and sender-specific partial receiver set repetition.
+
+In the example configuration for the Enron email data we define a list of statistics capturing receiver subset repetition of varying order, ranging from one to ten (the first three of these statistics are shown below). The argument `source.size=0` implies that this form of subset repetition is independent of the sender. For instance, if an email sent by actor `A` to receiver set `{B,C,D}` is eventually followed by an email sent by actor `E` to receiver set `{B,C,F,G}`, then this could point to receiver subset repetition of order two (note that the two actors `B` and `C` jointly receive both messages). The argument `target.size` ranges from 1 to 10 in the example configuration and captures repeated sets of receivers of varying size. (Even though we compute subset repetition of order up to ten it will later turn out that the statistic for high values of the target size is too sparse in the Enron email data to be included in a model. Models in general can be specified by a subset of the statistics computed by eventnet.)
+``` XML
+  <statistic name="r.sub.rep.1" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="1"/>
+  <statistic name="r.sub.rep.2" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="2"/>
+  <statistic name="r.sub.rep.3" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="3"/>
+```
 ## Further references
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
