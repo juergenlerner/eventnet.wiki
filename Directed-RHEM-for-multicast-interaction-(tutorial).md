@@ -67,6 +67,8 @@ The R code file [`enron_preprocess.R`](https://github.com/juergenlerner/eventnet
 
 In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). The only notable is that dor directed RHEM the event components `SOURCE` and `TARGET` map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
 
+In the following we provide details on the configuration for the Enron email data, serving as an example for directed RHEM.
+
 ## RHEM configurations (files, events, and time)
 
 The parts in the configuration giving the location of the input file(s) and the output directory can be set as usual for [dyadic REM](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial) or for [undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). 
@@ -153,6 +155,27 @@ Finally, the attribute `emails.undirected` stores information of past email even
     <event.response event.type="email"/>
   </attribute>
 ```
+## RHEM configurations (statistics)
+
+We compute a series of hyperedge statistics which later serve as the explanatory variables in RHEM. We have statistics of different types: statistics dependent on the size of the receiver set, statistics that are functions of the actor-level attributes _gender_, _seniority_, and _department_, and statistics dependent on past events, capturing "network effects". Among the latter there are again several different types representing different structural patterns in email communication.
+
+### Statistics (hyperedge size)
+The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. The hyperedge statistic `DIR_HYPEREDGE_TARGETSIZE_STATISTIC` has a counterpart `DIR_HYPEREDGE_SOURCESIZE_STATISTIC`, giving the number of sources of directed hyperedges. However, this statistic is not needed for the email data since each email has exactly one sender, so that the source size does not vary.
+``` XML
+  <statistic name="num.receivers" type="DIR_HYPEREDGE_TARGETSIZE_STATISTIC"/>
+```
+### Statistics (actor-level attributes)
+For each of the four binary actor-level attributes (`is.female`, `is.senior`, `is.in.legal`, and `is.in.trading`; see above) we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the other three attributes are done by changing the node attribute name.
+``` XML
+  <statistic name="sender.seniority" type="DIR_HYPEREDGE_SRC_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
+  <statistic name="receiver.avg.seniority" type="DIR_HYPEREDGE_TRG_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
+  <statistic name="sender.receiver.abs.diff.seniority" type="DIR_HYPEREDGE_SRC_TRG_COVAR_DIFF_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
+  <statistic name="receiver.pair.abs.diff.seniority" type="DIR_HYPEREDGE_TRG_PAIR_COVAR_DIFF_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
+```
+The effect of the statistic `sender.seniority` can reveal whether senior employees are more or less likely to send emails, while `receiver.avg.seniority` measures whether senior employees are more or less likely to receive emails. The effect of the statistic `sender.receiver.abs.diff.seniority` can reveal whether employees have a tendency to send emails to other employees of the same or different seniority. Note that the statistic captures the difference in seniority; that is, a **negative**  parameter would reveal **homophily** with respect to seniority. Finally, the statistic `receiver.pair.abs.diff.seniority` can assess whether employees have a tendency to send emails to homogeneous receiver sets (mostly composed of senior employees or mostly composed of junior employees), regardless of the sender's own seniority. Again, receiver-set homophily would be revealed by a negative parameter.
+
+The parameter `na.value` in the definitions above has no importance in our empirical example since none of the actor-level attributes has any missing value (so we just set `na.value` to an arbitrary value that does not appear in our data). However, given data with missing values (represented by `-1` in the example above), the statistics would compute averages only over nodes (senders or receivers) with non-missing values. In such a situation one would have to additionally include related statistics of type `DIR_HYPEREDGE_TRG_COVAR_FRAC_NON_NA_STATISTIC`, etc, to control for the fraction of non-missing values (or, potentially, to remove all observations with any missing value).
+
 ## Further references
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
