@@ -165,7 +165,7 @@ The statistic `num.receivers` gives the size of the target set of the directed h
   <statistic name="num.receivers" type="DIR_HYPEREDGE_TARGETSIZE_STATISTIC"/>
 ```
 ### Statistics (actor-level attributes)
-For each of the four binary actor-level attributes (`is.female`, `is.senior`, `is.in.legal`, and `is.in.trading`; see above) we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the other three attributes are done by changing the node attribute name.
+For each of the two actor-level attributes `is.female` and `is.senior`, we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the `is.female` attribute are done by changing the node attribute name.
 ``` XML
   <statistic name="sender.seniority" type="DIR_HYPEREDGE_SRC_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
   <statistic name="receiver.avg.seniority" type="DIR_HYPEREDGE_TRG_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
@@ -175,6 +175,22 @@ For each of the four binary actor-level attributes (`is.female`, `is.senior`, `i
 The effect of the statistic `sender.seniority` can reveal whether senior employees are more or less likely to send emails, while `receiver.avg.seniority` measures whether senior employees are more or less likely to receive emails. The effect of the statistic `sender.receiver.abs.diff.seniority` can reveal whether employees have a tendency to send emails to other employees of the same or different seniority. Note that the statistic captures the difference in seniority; that is, a **negative**  parameter would reveal **homophily** with respect to seniority. Finally, the statistic `receiver.pair.abs.diff.seniority` can assess whether employees have a tendency to send emails to homogeneous receiver sets (mostly composed of senior employees or mostly composed of junior employees), regardless of the sender's own seniority. Again, receiver-set homophily would be revealed by a negative parameter.
 
 The parameter `na.value` in the definitions above has no importance in our empirical example since none of the actor-level attributes has any missing value (so we just set `na.value` to an arbitrary value that does not appear in our data). However, given data with missing values (represented by `-1` in the example above), the statistics would compute averages only over nodes (senders or receivers) with non-missing values. In such a situation one would have to additionally include related statistics of type `DIR_HYPEREDGE_TRG_COVAR_FRAC_NON_NA_STATISTIC`, etc, to control for the fraction of non-missing values (or, potentially, to remove all observations with any missing value).
+
+The two statistics giving the attribute value of the sender and the average value over the receivers are also specified for the two binary attribute `is.in.legal` and `is.in.trading` (see the example configuration). However, the respective homophily statistics (measuring differences between sender and receiver, or among the receivers) are defined on the categorical attribute `department`. Recall that `department` takes integer values: `2` for the trading department, `1` for the legal department, and `0` for employees working in any other department (see above). However, these values are not interpreted numerically but as categorical values that just reveal whether employees work in the same or in different departments. Specifically, we define the following two hyperedge statistics.
+``` XML
+  <statistic name="sender.receiver.frac.diff.department" type="DIR_HYPEREDGE_SRC_TRG_CAT_COVAR_DIFF_STATISTIC" node.attr.name.1="department" na.value="-1.0"/>
+  <statistic name="receiver.pair.frac.diff.department" type="DIR_HYPEREDGE_TRG_PAIR_CAT_COVAR_DIFF_STATISTIC" node.attr.name.1="department" na.value="-1.0"/>
+```
+The first of these statistics computes the fraction of sender-receiver pairs such that the sender works in a different department than the receiver. The second computes the fraction of receiver pairs working in different departments. Again, negative parameter values would point to homophily with respect to the employees' department.
+
+### Statistics (exact repetition)
+
+The tendency to repeat email communication with exactly the same sender and the same set of receivers is captured by the statistic `repetition`, defined below. The tendency to repeat email communication within a fixed group of actors, but with turn-taking among the senders, is captured by the statistic `undirected.repetition`.
+``` XML
+  <statistic name="repetition" type="DIR_HYPEREDGE_REPETITION_STATISTIC" hyperedge.attr.name.1="emails"/>
+  <statistic name="undirected.repetition" type="DIR_HYPEREDGE_UNDIRECTED_REPETITION_STATISTIC" hyperedge.attr.name.1="emails.undirected"/>
+```
+To illustrate the difference, if an email from actor `A` to receivers `{B,C,D}` is eventually repeated by another email from the same sender (`A`) to the same set of receivers (`{B,C,D}`), then this pattern is captured by `repetition`. In contrast, if an email from actor `A` to receivers `{B,C,D}` is eventually followed by another email from the sender `B` to the set of receivers `{A,C,D}`, then this pattern is captured by `undirected.repetition`. In the second example, a receiver of the first email (`B`) sends a message to the previous sender (`A`) and to all other receivers (`C` and `D`). This pattern is frequent in email communication due to the reply-to-all functionality.
 
 ## Further references
 
