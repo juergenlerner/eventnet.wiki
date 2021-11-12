@@ -201,7 +201,17 @@ In the example configuration for the Enron email data we define a list of statis
   <statistic name="r.sub.rep.1" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="1"/>
   <statistic name="r.sub.rep.2" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="2"/>
   <statistic name="r.sub.rep.3" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="0" target.size="3"/>
+   ...
 ```
+The statistics for sender-specific partial receiver set repetition are rather similar. The only difference is that we set the argument `source.size` to one, requiring that the sender of events is repeated together with subsets of receivers of varying size. For instance, if an email sent by actor `A` to receiver set `{B,C,D}` is eventually followed by an email by the same sender (`A`) to receiver set `{B,C,F,G}`, then this could point to sender-specific receiver subset repetition of order two (note that the two actors `B` and `C` jointly receive both messages and both messages have been sent by `A`). If the second message has been sent by another actor `E`, instead of `A`, the two emails would not point to sender-specific receiver set repetition. Below we list the first four of these statistics that are included in the example configuration. Note that here the argument `target.size` ranges from zero to ten. Indeed sender-specific partial receiver set repetition of order zero captures an "sender outdegree" effect: the more emails have been sent by an actor `A` (towards any receiver set) the higher the rate of future events sent by the same actor `A` towards any, potentially different, receiver set.
+``` XML
+  <statistic name="s.r.sub.rep.0" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="1" target.size="0"/>
+  <statistic name="s.r.sub.rep.1" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="1" target.size="1"/>
+  <statistic name="s.r.sub.rep.2" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="1" target.size="2"/>
+  <statistic name="s.r.sub.rep.3" type="DIR_HYPEREDGE_SUB_REPETITION_STATISTIC_AVG" hyperedge.attr.name.1="emails" source.size="1" target.size="3"/>
+   ...
+```
+
 ## Further references
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
