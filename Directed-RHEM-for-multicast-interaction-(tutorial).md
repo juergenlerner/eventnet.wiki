@@ -355,7 +355,7 @@ All effects on (sender-specific) partial repetition of receiver sets, interactio
 
 Estimation of the RHEM that does not condition on the sender of observed events can be done by very similar code. However, since in that RHEM the sender is also varying, we can include additional effects that are only functions of the sender. In the given example configuration, these are the effects `sender.female`, `sender.seniority`, `sender.in.legal`, `sender.in.trading`, `s.r.sub.rep.0` ("sender-specific partial receiver set repetition of order zero", that is, the outdegree of the sender), and `sender.indeg`.
 
-## Further references
+## References
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
