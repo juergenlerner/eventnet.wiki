@@ -182,14 +182,7 @@ summary(edit.events)
 It can be helpful to standardize explanatory variables (that is, transform them linearly to zero mean and standard deviation equal to one) as this makes the sizes of estimated parameters more comparable.
 
 ``` R
-standardize <- function(x){
-  x <- (x-mean(x))/sd(x)
-  return(x)
-}
-var.names <- names(edit.events)
-for(i in 10:length(var.names)){
-  edit.events[,i] <- standardize(edit.events[,i])
-}
+edit.events[,c(10:ncol(edit.events))] <- scale(edit.events[,c(10:ncol(edit.events))])
 summary(edit.events)
 ```
 
@@ -245,10 +238,7 @@ Specifying and estimating a relational event model for talk events is very simil
 talk.events <- read.csv2("human_migration_events_TALK.csv", dec = '.')
 summary(talk.events)
 ## standardize variables
-var.names <- names(talk.events)
-for(i in 10:length(var.names)){
-  talk.events[,i] <- standardize(talk.events[,i])
-}
+talk.events[,c(10:ncol(talk.events))] <- scale(talk.events[,c(10:ncol(talk.events))])
 summary(talk.events)
 ## specify and estimate Cox proportional hazard model
 talk.surv <- Surv(time = talk.events$TIME, event = talk.events$IS_OBSERVED)
