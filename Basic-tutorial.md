@@ -20,6 +20,8 @@ To load that configuration into eventnet, use the `file` menu, choose **merge in
 
 You can save a modified configuration via the **file** menu (or by typing _Control-s_). This allows you to continue after closing and restarting eventnet, to send the configuration to others for reproducibility, etc. Remember that the input data together with the configuration determines the output (up to potential random sampling).
 
+Note that any completed configuration can be executed by clicking on the `process` button in the GUI or - without opening the GUI - via the command `java -Xmx8g -jar eventnet-x.y.jar configuration_filename.xml`. (The latter option is preferable, at least when analyzing large files or when searching for errors in the configuration file. The parameter `-Xmx8g` increases the memory size - in this case to 8GB.)
+
 ## File tab
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
      
