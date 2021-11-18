@@ -190,7 +190,7 @@ These observations are analyzed with the Cox proportional hazard model. This mod
 
 ``` R
 ## specify and estimate a Cox proportional hazard model
-edit.surv <- Surv(time = edit.events$TIME, event = edit.events$IS_OBSERVED)
+edit.surv <- Surv(time = rep(1,nrow(edit.events)), event = edit.events$IS_OBSERVED)
 edit.model <- coxph(edit.surv ~ repetition_edit 
                   + repetition_talk 
                   + edit_popularity 
@@ -241,7 +241,7 @@ summary(talk.events)
 talk.events[,c(10:ncol(talk.events))] <- scale(talk.events[,c(10:ncol(talk.events))])
 summary(talk.events)
 ## specify and estimate Cox proportional hazard model
-talk.surv <- Surv(time = talk.events$TIME, event = talk.events$IS_OBSERVED)
+talk.surv <- Surv(time = rep(1,nrow(talk.events)), event = talk.events$IS_OBSERVED)
 talk.model <- coxph(talk.surv ~ repetition_edit 
                     + repetition_talk 
                     + edit_popularity 
