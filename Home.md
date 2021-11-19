@@ -1,6 +1,6 @@
 Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
 
-To use eventnet, download the file [eventnet-0.5.3.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.3.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.3.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
+To use eventnet, download the file [eventnet-0.5.4.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.4.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.4.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
 
 Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.3.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.3.jar). 
 
@@ -14,7 +14,9 @@ The [tutorial on structural balance](Structural-balance-(tutorial)) specifically
 
 We further illustrate how to [analyze large event networks](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial)), comprising millions of nodes and hundreds of millions of events.
 
-Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. A first introduction of RHEM with eventnet.hyper is provided in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), which illustrates the analysis of meeting events in the famous "Southern Women Data" from Davis, Gardner, and Gardner.
+Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. A first introduction of RHEM with eventnet.hyper is provided in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), which illustrates the analysis of meeting events in the "Southern Women Data" from Davis, Gardner, and Gardner.
+
+RHEM for directed hyperevents are explained in the [tutorial on RHEM for multicast interaction networks](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). That second RHEM tutorial also explains how to specify effects based on actor-level (node-level) attributes. It uses example data from the Enron email corpus.
 
 ## Training
 
