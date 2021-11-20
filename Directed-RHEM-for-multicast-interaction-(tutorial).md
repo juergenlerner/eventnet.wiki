@@ -65,7 +65,7 @@ The R code file [`enron_preprocess.R`](https://github.com/juergenlerner/eventnet
 
 ## Differences to configurations for undirected RHEM
 
-In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). The only notable is that dor directed RHEM the event components `SOURCE` and `TARGET` map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
+In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). One notable difference is that for directed RHEM the event components `SOURCE` and `TARGET` map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
 
 In the following we provide details on the configuration for the Enron email data, serving as an example for directed RHEM.
 
@@ -73,7 +73,7 @@ In the following we provide details on the configuration for the Enron email dat
 
 The parts in the configuration giving the location of the input file(s) and the output directory can be set as usual for [dyadic REM](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial) or for [undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). 
 
-In a configuration for the Enron email data, we map the event component `SOURCE` to the column `sender.id` (giving the id of the employee that sends the message) and we map `TARGET` to the column `receiver.id` in which the ids of the receivers are listed. The `EVENT_INTERVAL_ID` is mapped to the column giving the message ids, which serve to identify which rows in the input file belong together to define one hyperevent (see above).
+In a configuration for the Enron email data, we map the event component `SOURCE` to the column `sender.id` (giving the id of the employee that sends the message) and we map `TARGET` to the column `receiver.id` in which the ids of the receivers are listed. The `EVENT_INTERVAL_ID` is mapped to the column giving the message ids, which serve to identify which rows in the input file belong together to define one hyperevent (see the discussion on the input format given above).
 ``` XML
   <event.components>
     <component name="SOURCE" column.name="sender.id"/>
