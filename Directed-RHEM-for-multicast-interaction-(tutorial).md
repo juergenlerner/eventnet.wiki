@@ -6,7 +6,7 @@ RHEM (undirected and directed) have first been defined in the preprint: Lerner, 
 
 ## Replication data
 
-As illustrating data we use the _Enron email data_, which is a collection of email messages among employees of Enron Corporation that has been published after the company filed for bankruptcy. More precisely we use that part of the data, compiled by [Zhou et al. (2007)](#further-references), which has also been used by [Perry and Wolfe (2013)](#further-references). The replication data along with further pointers to its sources is available at [https://github.com/juergenlerner/eventnet/tree/master/data/enron](https://github.com/juergenlerner/eventnet/tree/master/data/enron). 
+As illustrating data we use the _Enron email data_, which is a collection of email messages among employees of Enron Corporation that has been published after the company filed for bankruptcy. More precisely we use that part of the data, compiled by [Zhou et al. (2007)](#references), which has also been used by [Perry and Wolfe (2013)](#references). The replication data along with further pointers to its sources is available at [https://github.com/juergenlerner/eventnet/tree/master/data/enron](https://github.com/juergenlerner/eventnet/tree/master/data/enron). 
 
 The input data for eventnet is in the single CSV file [`enron_events.csv`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_events.csv). The data comprises 21,635 email messages among 156 employees, along with the actor-level attributes _gender_, _senior_, and _department_. An illustrating configuration for the analysis described in this tutorial is in the file [`enron_config.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config.txt), which can be processed with the eventnet extension for hyperevents, available in the JAR files `eventnet.hyper-x.y.jar`, see the [wiki](https://github.com/juergenlerner/eventnet/wiki) for further information. To process this configuration with eventnet call, for instance, the command
 ```
@@ -364,6 +364,7 @@ Estimation of the RHEM that does not condition on the sender of observed events 
 ## References
 
 * Lerner, Lomi, Mowbray, Rollings, and Tranmer (2021). [**Dynamic network analysis of contact diaries.**](https://doi.org/10.1016/j.socnet.2021.04.001) _Social Networks_, 66:224-236. ([DOI: 10.1016/j.socnet.2021.04.001](https://doi.org/10.1016/j.socnet.2021.04.001))
+* Lerner and Lomi (2021). [**Relational hyperevent models for polyadic interaction networks**](https://arxiv.org/abs/2112.10552). arXiv preprint [arXiv:2112.10552](https://arxiv.org/abs/2112.10552)
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
 * Zhou, Goldberg, Magdon-Ismail, & Wallace (2007). **Strategies for cleaning organizational emails with an application to enron email dataset**. In _5th Conf. of North American Association for Computational Social and Organizational Science_.
 * Perry & Wolfe (2013). **Point process modelling for directed interaction networks**. _Journal of the Royal Statistical Society: Series B_, 75(5), 821-849.
