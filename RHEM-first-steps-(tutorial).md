@@ -27,6 +27,8 @@ A more general view of RHEM, including undirected and directed hyperevents, is g
 An application of directed RHEM to the analysis of virus transmission networks is published in
 * Hâncean, Lerner, Perc, Ghita, Bunaciu, Stoica, and Mihaila (2021). [**The role of age in the spreading of COVID-19 across a social network in Bucharest**](https://doi.org/10.1093/comnet/cnab026). _Journal of Complex Networks_, 9(4). [https://doi.org/10.1093/comnet/cnab026](https://doi.org/10.1093/comnet/cnab026)
 
+The PDF [manuscript_lerner_and_lomi.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/manuscript_lerner_and_lomi.pdf) is the accepted manuscript of a paper drawing on a RHEM analysis of the DGG data (the same data that is used in this tutorial); [lerner_and_lomi_SI.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/lerner_and_lomi_SI.pdf) is the associated Supporting Information Document.
+
 ## Getting started
 
 To follow the steps in this tutorial, download the latest version (i.e., the file with the highest version number) of `eventnet.hyper-x.y.jar` from the [list of JAR files](https://github.com/juergenlerner/eventnet/tree/master/jars). (Note that the files `eventnet.hyper-x.y-src.jar` contain source files which are only relevant if you want to see or modify the java code; to apply eventnet.hyper you need the executable JAR file, without "src" in its filename.) Moreover, the **replication data** ("Southern Women Data" from Davis, Gardner, and Gardner, 1941) is in the file "DGG.csv" [linked from here](https://github.com/juergenlerner/eventnet/tree/master/data/dgg) and the configuration for eventnet.hyper is in "dgg.config.txt" linked from the same page.
