@@ -24,10 +24,8 @@ RHEM for meeting events from contact diaries are proposed in
 A more general view of RHEM, including undirected and directed hyperevents, is given in the non peer-reviewed paper
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
 
-An application of directed RHEM to the analysis of virus transmission networks is published in
-* Hâncean, Lerner, Perc, Ghita, Bunaciu, Stoica, and Mihaila (2021). [**The role of age in the spreading of COVID-19 across a social network in Bucharest**](https://doi.org/10.1093/comnet/cnab026). _Journal of Complex Networks_, 9(4). [https://doi.org/10.1093/comnet/cnab026](https://doi.org/10.1093/comnet/cnab026)
-
-The PDF [manuscript_lerner_and_lomi.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/manuscript_lerner_and_lomi.pdf) is the accepted manuscript of a paper drawing on a RHEM analysis of the DGG data (the same data that is used in this tutorial); [lerner_and_lomi_SI.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/lerner_and_lomi_SI.pdf) is the associated Supporting Information Document.
+Most related with the illustrating analysis of this tutorial is the following paper.
+* The PDF [manuscript_lerner_and_lomi.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/manuscript_lerner_and_lomi.pdf) is the accepted manuscript of a paper drawing on a RHEM analysis of the DGG data (the same data that is used in this tutorial); [lerner_and_lomi_SI.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/lerner_and_lomi_SI.pdf) is the associated Supporting Information Document.
 
 ## Getting started
 
