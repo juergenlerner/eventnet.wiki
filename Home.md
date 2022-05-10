@@ -19,13 +19,13 @@ Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper whic
 RHEM for directed hyperevents are explained in the [tutorial on RHEM for multicast interaction networks](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). That second RHEM tutorial also explains how to specify effects based on actor-level (node-level) attributes. It uses example data from the Enron email corpus.
 
 ## Training
-
 **Training workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
-* [International "Winter Course," Theory, Methods and Applications of Personal Networks](https://sway.office.com/1TpXMhGqKa7fTsAC), Barcelona, Spain. February 7-11, 2022.
+* **Relational Event Models (REMs) for the Analysis of Social Networks: A Hands-on Introduction**, part of the [NUSC Summer School in Network and Data Science](https://www.gre.ac.uk/bus/events/nusc), Greenwich, UK. Mon 20th - Sat 25th June 2022 (the REM course is on June 24, 25).
+* **REM beyond dyads: relational hyperevent modeling with eventnet**, within the [European Conference on Social Networks (EUSN 2022)](https://eusn2022.org/), Greenwich, UK. 12-16 September 2022 (the RHEM workshop is on September 12, afternoon).
 
 **Past training events** 
 
-* _Polnet Summer-Academy_, Konstanz, Germany. May 24, 2019.
+* [International "Winter Course," Theory, Methods and Applications of Personal Networks](https://sway.office.com/1TpXMhGqKa7fTsAC), Barcelona, Spain. February 7-11, 2022.
 * _Relational event models for the analysis of social networks_, University of Exeter, Business School. June 3-4, 2019.
 * _Sunbelt Social Networks Conference_, Montreal, Canada. June 19, 2019.
 * _European Conference on Social Networks_, Zurich, Switzerland. September 12, 2019.
