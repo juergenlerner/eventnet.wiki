@@ -50,7 +50,7 @@ A,C
 A,D
 A,C
 ```
-If you want to replicate this example you could copy and paste these events into a file `tiny_example.csv`.
+If you want to replicate this example you could copy and paste these events into a file `tiny_example.csv`, or simply download the file [`tiny_example.csv`](https://github.com/juergenlerner/eventnet/raw/master/data/tiny/tiny_example.csv).
 
 Open the eventnet GUI. In the **files tab** browse to the input event file (`tiny_example.csv`), set the delimiter to `COMMA`, and browse to an output base directory to which you want to write the results. These settings are shown in the screenshot below.
 
