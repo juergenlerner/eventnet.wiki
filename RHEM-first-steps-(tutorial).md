@@ -25,7 +25,7 @@ A more general view of RHEM, including undirected and directed hyperevents, is g
 * Lerner, Tranmer, Mowbray, and Hancean (2019). [**REM beyond dyads: relational hyperevent models for multi-actor interaction networks**](https://arxiv.org/abs/1912.07403). arXiv preprint [arXiv:1912.07403](https://arxiv.org/abs/1912.07403).
 
 Most related with the illustrating analysis of this tutorial is the following paper.
-* The PDF [manuscript_lerner_and_lomi.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/manuscript_lerner_and_lomi.pdf) is the accepted manuscript of a paper drawing on a RHEM analysis of the DGG data (the same data that is used in this tutorial); [lerner_and_lomi_SI.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/lerner_and_lomi_SI.pdf) is the associated Supporting Information Document.
+* Jürgen Lerner and Alessandro Lomi: [A dynamic model for the mutual constitution of individuals and events](https://doi.org/10.1093/comnet/cnac004). Journal of Complex Networks, 10(2):cnac004, 2022. [https://doi.org/10.1093/comnet/cnac004](https://doi.org/10.1093/comnet/cnac004). The Supporting Information can be found in [lerner_and_lomi_SI.pdf](https://github.com/juergenlerner/eventnet/raw/master/data/dgg/lerner_and_lomi_SI.pdf).
 
 ## Getting started
 
