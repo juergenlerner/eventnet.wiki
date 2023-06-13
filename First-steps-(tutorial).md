@@ -12,6 +12,8 @@ The **event network analyzer** software tackles this by taking one or several in
 
 To use eventnet, download the [JAR file of the latest version](https://github.com/juergenlerner/eventnet/wiki) and start the program by double-clicking or via the command `java -jar eventnet-x.y.jar`. (The latter option is even preferable since you will get more detailed error messages, if any, and you can increase the memory size. For instance, the command `java -jar -Xmx4g eventnet-x.y.jar` starts eventnet with 4GB memory, etc.)
 
+Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher. You may also search for "`download java runtime environment <my operating system>`" for other possibilities to get the JRE.
+
 A graphical user interface (GUI) opens in which you can specify the input data and what eventnet should do with it. All of these specifications can be saved in a **configuration file**, which can be opened in eventnet on the same or a different computer. A saved configuration, thus, ensures reproducibility and can save a lot of work.
 
 (**Known bug on macOS:** at least on some computers running macOS, the file browser opened from eventnet does not let you create a new file. A workaround is to save the configuration to an already existing file, for instance, the example configuration file [human_migration_configuration.xml](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/human_migration/human_migration_configuration.xml). **Be sure to save configurations only to files that you don't need anymore. Of course, the old content will be overwritten.**)
@@ -32,7 +34,7 @@ You can specify dyad-level attributes (for instance, recording the number of eve
 
 A completed configuration can be executed by clicking on the `process` button in the GUI or - without opening the GUI - via the command `java -jar eventnet-x.y.jar configuration_filename.xml`. (The latter option is preferable, at least when analyzing large files or when searching for errors in the configuration file.)
 
-The results are written to the output directory (or sub-directories thereof). The output files can be conveniently analyzed with standard software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/). 
+The results are written to the output directory (or sub-directories thereof). The output files can be conveniently analyzed with standard software for time-to-event data, such as provided by the package **survival** in the [R software for statistical computing](https://cran.r-project.org/), as illustrated below. 
 
 ## A tiny example
 
