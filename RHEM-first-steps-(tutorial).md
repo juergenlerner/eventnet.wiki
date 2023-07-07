@@ -1,4 +1,4 @@
-Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. While relational event models (REM) are for events involving exactly two nodes (for instance, one person making a phone call to another person), RHEM can model events that involve a varying and unrestricted number of nodes. 
+Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes, such as meetings, co-authoring, multi-cast communication (e.g., email), or citation networks. While relational event models (REM) are mostly for events involving exactly two nodes (for instance, one person making a phone call to another person), RHEM can model events that involve a varying and unrestricted number of nodes. 
 
 As an example, using the illustrating data from this tutorial (see the detailed data description below), the image below displays the participants of meeting event number seven in red (circles represent actors, square nodes represent past meeting events). 
 
@@ -376,3 +376,37 @@ Note that the distributions for the first event show no variation at all. Indeed
 The plots show, among others, that the model succeeds fairly well in explaining most of the events. Indeed the predicted event rate of most observed events is far in the top of the distribution over all associated alternative participant lists. However, two events (Event 4 and Event 12) have a predicted rate that is below the average over all alternatives. Thus, these two events are outliers that are not well explained by the model. An inspection of the respective network visualizations show that these two events are atypical since they involve many participants from both of the emerging dense groups.
 
 The use of eventnet for directed RHEM (for instance, applied to email communication, citation networks, or virus spreading) is illustrated in the [tutorial for directed multicast interaction networks](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)), where we also explain how to specify hyperedge statistics dependent on actor-level attributes.
+
+## Exercises
+
+We mention some exercises at the end of this tutorial to provide inspiration, or hints, for users interested in applying eventnet in different but related studies.
+
+### Miss vs. Mrs
+
+The first exercise is structured around the methodological question how we can test for (or control for) homophily with respect to exogenous actor-level covariates in RHEM. Seemingly, the DGG data does not come with such covariates: apparently, all of the 18 actors are female and we don't know their age or other demographic variables. However, looking at the [full actor names](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/dgg_actor_names.txt), repeated below, we see that there are two honorifics in use: [_Miss_ and _Mrs._](https://en.wikipedia.org/wiki/Miss) 
+```
+Mrs. Evelyn Jefferson
+Miss Laura Mandeville
+Miss Theresa Anderson
+Miss Brenda Rogers
+Miss Charlotte McDowd
+Miss Frances Anderson
+Miss Eleanor Nye
+Miss Pearl Oglethorpe
+Miss Ruth DeSand
+Miss Verne Sanderson
+Miss Myra Liddell
+Miss Katherine Rogers
+Mrs. Sylvia Avondale
+Mrs. Nora Fayette
+Mrs. Helen Lloyd
+Mrs. Dorothy Murchison
+Mrs. Olivia Carleton
+Mrs. Flora Price
+```
+We might speculate that these honorifics are a proxy for age and/or family status and that, possibly, those with the same honorifics are more likely to co-attend the same events. What might give further support to this speculation is that the list above gives actor names in the order chosen by Davis, Gardner, and Gardner _to highlight the clustering into two groups_. We see that actors with the same honorific are mostly consecutive, with Mrs. Mrs. Evelyn Jefferson being an exception.
+
+We therefore formulate, for illustrative purposes, the following two research questions.
+* RQ1: is there homophily with respect to the honorific in the DGG data?
+* RQ2: do the other network effects found above (a tendency for repeated co-attendance and the negative closure effect) still hold if we control for this homophily?
+Empirically answering these questions is the objective of this exercise.
