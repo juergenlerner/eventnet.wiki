@@ -413,9 +413,12 @@ We therefore formulate, for illustrative purposes, the following two research qu
 Empirically answering these questions is the objective of this exercise.
 
 We give the following **hints**.
-* First, we have to provide the additional information (who is Miss and who is Mrs.) in the input data [DGG.csv](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/DGG.csv). To do so, we have to provide additional dummy events, giving the information who is "Mrs." For instance, we might define additional dummy events of type `is_mrs`, similar to the dummy events of type `add_actor`; this will add seven additional lines to the input file. 
-* Second, we need to extend the [configuration file](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/dgg.config.txt) by adding the new event type and by creating a new binary node-level attribute `is.mrs` that stores this actor covariate (similar to the attribute `at.risk`).
-* The configuration has to be further extended by adding a statistic capturing homophily. A possibility is to use a statistic of the following type:
+
+First, we have to provide the additional information (who is Miss and who is Mrs.) in the input data [DGG.csv](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/DGG.csv). To do so, we have to provide additional dummy events, giving the information who is "Mrs." For instance, we might define additional dummy events of type `is_mrs`, similar to the dummy events of type `add_actor`; this will add seven additional lines to the input file. 
+
+Second, we need to extend the [configuration file](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/dgg.config.txt) by adding the new event type and by creating a new binary node-level attribute `is.mrs` that stores this actor covariate (similar to the attribute `at.risk`).
+
+The configuration has to be further extended by adding a statistic capturing homophily. A possibility is to use a statistic of the following type:
 ```
   <statistic name="mrs_miss.difference" type="UNDIR_HYPEREDGE_PARTICIPANT_COVAR_DIFF_STATISTIC" node.attr.name.1="is.mrs" na.value="-1.0"/>
 ```
@@ -424,4 +427,5 @@ Since homophily might be found spuriously if one of the two classes attends even
 ```
   <statistic name="ratio.mrs" type="UNDIR_HYPEREDGE_PARTICIPANT_COVAR_AVG_STATISTIC" node.attr.name.1="is.mrs" na.value="-1.0"/>
 ```
-* Finally, the R code has to be extended to specify and fit models with the new statistics.
+
+Finally, the R code has to be extended to specify and fit models with the new statistics.
