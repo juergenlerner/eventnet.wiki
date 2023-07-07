@@ -409,4 +409,5 @@ We might speculate that these honorifics are a proxy for age and/or family statu
 We therefore formulate, for illustrative purposes, the following two research questions.
 * RQ1: is there homophily with respect to the honorific in the DGG data?
 * RQ2: do the other network effects found above (a tendency for repeated co-attendance and the negative closure effect) still hold if we control for this homophily?
+
 Empirically answering these questions is the objective of this exercise.
