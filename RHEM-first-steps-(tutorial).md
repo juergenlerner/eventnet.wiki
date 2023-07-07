@@ -404,10 +404,14 @@ Mrs. Dorothy Murchison
 Mrs. Olivia Carleton
 Mrs. Flora Price
 ```
-We might speculate that these honorifics are a proxy for age and/or family status and that, possibly, those with the same honorifics are more likely to co-attend the same events. What might give further support to this speculation is that the list above gives actor names in the order chosen by Davis, Gardner, and Gardner _to highlight the clustering into two groups_. We see that actors with the same honorific are mostly consecutive, with Mrs. Mrs. Evelyn Jefferson being an exception.
+We might speculate that these honorifics are a proxy for age and/or family status and that, possibly, those with the same honorifics are more likely to co-attend the same events. What might give further support to this speculation is that the list above gives actor names in the order chosen by Davis, Gardner, and Gardner _to highlight the clustering into two groups_. We see that actors with the same honorific are mostly consecutive, with Mrs. Evelyn Jefferson being an exception.
 
 We therefore formulate, for illustrative purposes, the following two research questions.
 * RQ1: is there homophily with respect to the honorific in the DGG data?
 * RQ2: do the other network effects found above (a tendency for repeated co-attendance and the negative closure effect) still hold if we control for this homophily?
 
 Empirically answering these questions is the objective of this exercise.
+
+We give the following hints.
+* First, we have to provide the additional information (who is Miss and who is Mrs.) in the input data [DGG.csv](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/DGG.csv). To do so, we have to provide additional dummy events, giving the information who is "Mrs." For instance, we might define additional dummy events of type `is_mrs`, similar to the dummy events of type `add_actor`; this will add seven additional lines to the input file. 
+* Second, we need to extend the [configuration file](https://raw.githubusercontent.com/juergenlerner/eventnet/master/data/dgg/dgg.config.txt) by adding the new event type and by creating a new binary node-level attribute `is.mrs` that stores this actor covariate (similar to the attribute `at.risk`).
