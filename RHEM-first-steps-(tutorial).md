@@ -407,7 +407,7 @@ Mrs. Flora Price
 We might speculate that these honorifics are a proxy for age and/or family status and that, possibly, those with the same honorifics are more likely to co-attend the same events. What might give further support to this speculation is that the list above gives actor names in the order chosen by Davis, Gardner, and Gardner _to highlight the clustering into two groups_. We see that actors with the same honorific are mostly consecutive, with Mrs. Evelyn Jefferson being an exception.
 
 We therefore formulate, for illustrative purposes, the following two research questions.
-* RQ1: is there homophily with respect to the honorific in the DGG data?
+* RQ1: is there homophily with respect to the honorific (Miss vs. Mrs.) in the DGG data?
 * RQ2: do the other network effects found above (a tendency for repeated co-attendance and the negative closure effect) still hold if we control for this homophily?
 
 Empirically answering these questions is the objective of this exercise.
