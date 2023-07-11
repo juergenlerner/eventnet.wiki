@@ -429,3 +429,7 @@ Since homophily might be found spuriously if one of the two classes attends even
 ```
 
 Finally, the R code has to be extended to specify and fit models with the new statistics.
+
+## Next tutorial
+
+Recall that the use of eventnet for directed RHEM (for instance, applied to email communication, citation networks, or virus spreading) is illustrated in the [tutorial for directed multicast interaction networks](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)), where we also explain how to specify hyperedge statistics dependent on actor-level attributes.
