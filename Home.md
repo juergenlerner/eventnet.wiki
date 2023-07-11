@@ -1,8 +1,8 @@
 Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
 
-To use eventnet, download the file [eventnet-0.5.5.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.5.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.5.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
+To use eventnet, download the file [eventnet-0.5.6.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.6.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.6.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
 
-Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.4.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.4.jar). 
+Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.5.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.5.jar). 
 
 ## First steps and tutorials.
 
