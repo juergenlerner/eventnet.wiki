@@ -30,9 +30,9 @@ Once the points above have been solved, it should be possible that you start eve
 
 ## Processing an eventnet configuration
 
-We assume now that you can open the eventnet GUI. Processing a configuration can be started either by loading a configuration file in the GUI and clicking on the **process** button, or from a command line with a command like `java -jar eventnet-x.y.jar <configuration file name>`. These two ways are essentially equivalent (please still start the GUI from a command line with `java -jar eventnet-x.y.jar` to get more detailed error messages, as discussed above).
+We assume now that you can open the eventnet GUI. Processing a configuration can be started either by loading a configuration file in the GUI (or putting together the configuration in the GUI from scratch) and clicking on the **process** button, or from a command line with a command like `java -jar eventnet-x.y.jar <configuration_filename>`. These two ways are essentially equivalent (please still start the GUI from a command line with `java -jar eventnet-x.y.jar` to get more detailed error messages, as discussed above). The problems discussed below may appear when processing an example configuration from the tutorials, or when processing your own configuration.
 
-We discuss the following symptoms in that order:
+The following symptoms may indicate that something does not work properly.
 * (1) The processing did not produce any output file, or just an empty output file, or an output file that has a header (column labels) but nothing else.
 * (2) The processing resulted in some output - but then it crashed or it gets seemingly stuck before processing the entire input. 
 
@@ -44,3 +44,13 @@ NUMBER OF PROCESSED ITEMS:
 ```
 followed by some additional lines giving the number of files, time units, rows of any type, rows containing events of specific types, etc. If no `DONE` appears, then the processing has not ended properly.
 * (3) The processing ended properly (the `DONE` appears) but the output does not make sense. For instance, a computed statistic is constantly zero even though a simple argument demonstrates that it has to be non-zero on some instances, or there are no non-events (but there should be), or ...
+
+In the following we go through some possible sources of errors that might lead to these symptoms.
+
+## Directories and files
+
+It might be that the directory of the input (CSV) files (or their filenames), or the output directory is misspecified. In the configuration files from the eventnet tutorials, the input directory is most often specified as a single dot (`.`) which represents the current working directory, which is the working directory of the console in which you typed `java -jar eventnet-x.y.jar`. It is also possible to specify a directory via a so-called "absolute path", such as `C:\Users\my_username\my_data_directory`. The given filenames (or input sub-directory names) are then appended to this "input base directory". A similar remark applies to the "output base directory". When processing a configuration, the first few lines in the progress report give the output base directory, as an "absolute path", and the directory and name of the first input file (CSV file), again as an absolute path. You may check whether these directories and filenames, as reported by eventnet, are correct. If not, update them in the configuration, change the working directory, or move the files - whatever seems most appropriate.
+
+Even if the directory names and filenames are correct, it might be that eventnet has no permission to read (the input files) or to create and write (the output files). This is a tricky issue that is dependent on the specific computer, operating system, and settings. In most operating systems there is a user home directory, or user document directory, or download directory, which might be the most prone to be readable and writable.
+
+You can check whether eventnet can read at least the first input file in the "files" tab in the eventnet GUI. If a small excerpt of a table is displayed under **csv settings** and above **output base directory**, it can read the first input file. If no table appears, then either it cannot read the first input file, or the csv settings are misspecified (see below). You can check whether eventnet can create and write to the output file(s) after clicking on the **process** button and then looking with a file browser in the output directory. Even if the processing crashes or gets stuck, it should still create a number of output files equal to the number of eventnet "observation generators" (see the tutorials) in the configuration.
