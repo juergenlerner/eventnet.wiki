@@ -18,6 +18,8 @@ Relational hyperevent models **(RHEM)** can be analyzed with eventnet.hyper whic
 
 RHEM for directed hyperevents are explained in the [tutorial on RHEM for multicast interaction networks](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). That second RHEM tutorial also explains how to specify effects based on actor-level (node-level) attributes. It uses example data from the Enron email corpus.
 
+A different type of information is provided in the [**Troubleshooting help page**](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)). You would look into this page if you have read one or few tutorials but you could not reproduce the examples there - or you could not adapt them to your own project. The help page goes through a list of common or less common errors and tries to suggest solutions.
+
 ## Training
 Moreover, training **workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
 * [**REM beyond dyads: relational hyperevent modeling with eventnet (beginners and advanced)**](https://eusn2023.org/), within the _European Conference on Social Networks (EUSN 2023)_, Ljubljana, Slovenia. 4-8 September 2023 (the RHEM workshop is on Sept 4, afternoon and Sept 5, morning).
