@@ -33,8 +33,9 @@ Once the points above have been solved, it should be possible that you start eve
 We assume now that you can open the eventnet GUI. Processing a configuration can be started either by loading a configuration file in the GUI (or putting together the configuration in the GUI from scratch) and clicking on the **process** button, or from a command line with a command like `java -jar eventnet-x.y.jar <configuration_filename>`. These two ways are essentially equivalent (please still start the GUI from a command line with `java -jar eventnet-x.y.jar` to get more detailed error messages, as discussed above). The problems discussed below may appear when processing an example configuration from the tutorials, or when processing your own configuration.
 
 The following symptoms may indicate that something does not work properly.
-* (1) The processing did not produce any output file, or just an empty output file, or an output file that has a header (column labels) but nothing else.
-* (2) The processing resulted in some output - but then it crashed or it gets seemingly stuck before processing the entire input. 
+* (1) The configuration file cannot be loaded into the GUI.
+* (2) The processing did not produce any output file, or just an empty output file, or an output file that has a header (column labels) but nothing else.
+* (3) The processing resulted in some output - but then it crashed or it gets seemingly stuck before processing the entire input. 
 
 If eventnet has processed the entire input, then the progress report (in the console from which you started eventnet and/or in the small window that opened when you clicked the **process** button in the GUI) ends with 
 ```
@@ -43,9 +44,17 @@ NUMBER OF PROCESSED ITEMS:
 ...
 ```
 followed by some additional lines giving the number of files, time units, rows of any type, rows containing events of specific types, etc. If no `DONE` appears, then the processing has not ended properly.
-* (3) The processing ended properly (the `DONE` appears) but the output does not make sense. For instance, a computed statistic is constantly zero even though a simple argument demonstrates that it has to be non-zero on some instances, or there are no non-events (but there should be), or ...
+* (4) The processing ended properly (the `DONE` appears) but the output does not make sense. For instance, a computed statistic is constantly zero even though a simple argument demonstrates that it has to be non-zero on some instances, or there are no non-events (but there should be), or ...
 
 In the following we go through some possible sources of errors that might lead to these symptoms.
+
+## The configuration file cannot be loaded into the GUI
+
+An eventnet configuration is written in XML, however, the filename suffix does not matter for eventnet. A usual suffix for XML files is `.xml`, but some email servers seem to block such files, which makes it more inconvenient to share them. Moreover, word processing software (such as MS Word, Open Office Writer, Libre Office Writer) often tries to interpret XML files, or search for layout information. Such problems can be avoided by using the filename suffix for plain text files: `.txt`. 
+
+Such a configuration file (with the suffix `.txt`) can be opened and edited with word processing software. However, it must not be saved in a formatted document format (such as `.docx`, `.odt`, etc) but it must be saved as plain text file (`.txt`). I'm using a text editor called [Emacs](https://www.gnu.org/software/emacs/) (available for all common operating systems) to open, read, edit, and save eventnet configuration files, which works fine and can even recognize and highlight formatting errors in XML files (provided that the filename suffix is `.xml`).
+
+XML has a specific syntax which is too complex to be discussed here. If the configuration file is not wellformed, it cannot be opened or processed in eventnet. This will be revealed in an error message in the console from which you execute the command `java -jar eventnet-x.y.jar <configuration_filename>`.
 
 ## Directories and files
 
