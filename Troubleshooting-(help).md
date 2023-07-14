@@ -97,7 +97,7 @@ A common source of error is that the declaration of some eventnet statistic **re
 
 ### Out-of-memory error
 
-A java application is always run with a strict limit on the memory consumption, which might be exceeded when processing large data files with eventnet. This will result in an error message that you can see in the console from which you start eventnet. You can increase the memory limit with the `-Xmx` argument of the `java` command. For instance,
+A java application always runs with a strict limit on the memory consumption, which might be exceeded when processing large data files with eventnet. This will result in an error message that you can see in the console from which you start eventnet. You can increase the memory limit with the `-Xmx` argument of the `java` command. For instance,
 ```
 java -Xmx1024m -jar eventnet-x.y.jar [<configuration_filename>]
 ```
