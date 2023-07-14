@@ -72,6 +72,8 @@ If directory and file names are correct and files are readable - but still no ex
 
 Assuming now that the input file can be read properly (the preview table is displayed, see above) and eventnet can create and write to the output file(s), there might still be some errors in the configuration. Next we try to find possible sources of errors that could lead to a processing that crashes, gets stuck (the progress report does not advance anymore), or produces an output file with no rows, except perhaps the header.
 
+### Specification of event components
+
 Every event (that is, row in the input table) needs to specify a non-empty **source** and a **target** - even if the row represents a "dummy event" that sets a node level attribute or if the row specifies a participant in an undirected hyperevent. In such cases, the source and the target column contain the same node id, that is, the row specifies a "loop", and the respective event type specification (in the "events" tab) has to **allow loops**. Eventnet removes leading and trailing whitespace characters (e.g., space and tab) from the node ids given in input file. If this results in the empty string for either the source id or the target id, the respective row is ignored. 
 
 If a column for the event **WEIGHT** is specified in the "events" tab (that is, if the weight is not "implied"), then these entries in the input file have to represent decimal numbers. To the best of my knowledge, the decimal separator (if any) always has to be a dot (`.`), and not a comma. Moreover, commas separating thousands from millions from billions should not be used. A decimal number might look like `1234.987`, or `1.0`, or even without a decimal separator, like `12`. It might also use "scientific notation", like `3.7e5` (which means moving the decimal point five digits to the right), or `1.0e-7` (which means moving the decimal point seven digits to the left). But no other sophistication is possible. If an entry in the weight column cannot be interpreted as a decimal number, the respective row is ignored.
@@ -89,4 +91,28 @@ If a column for the event **TYPE** is specified, then all different event types 
 ```
 If the network is a multi mode network, then all event types must declare their source node set and target node set. If an event type is not declared in the configuration, the respective row will be ignored.
 
+### Reference to undeclared attributes
+
 A common source of error is that the declaration of some eventnet statistic **refers to an attribute that does not exist** (that is, is not declared in the configuration). This will result in a transparent error message or it will cause the processing to crash. Note that the name and the class of the attribute must match the declaration in the statistic. For instance, if a statistic refers to a node-level attribute called **activity** then it would not help if there is only a dyad-level attribute of that name. Moreover, two attributes in the same configuration must never have the identical name, even if they are from different classes (e.g., node-level vs dyad-level).
+
+### Out-of-memory error
+
+A java application is always run with a strict limit on the memory consumption, which might be exceeded when processing large data files with eventnet. This will result in an error message that you can see in the console from which you start eventnet. You can increase the memory limit with the `-Xmx` argument of the `java` command. For instance,
+```
+java -Xmx1024m -jar eventnet-x.y.jar [<configuration_filename>]
+```
+starts the java application with 1024 MB, the argument `-Xmx16g` sets it to 16 GB, etc. It is rarely useful to set a limit that is larger than your computer's main memory (RAM).
+
+### Excessive risk set size
+
+In networks with many nodes, the risk set size (e.g., the number of possible events at a given time point) can be so large that processing them all would never finish. For instance, in a dyadic REM with a million nodes, we get a risk set containing about one trillion pairs of nodes. In relational hyperevent models (RHEM), the entire risk set size is excessive already with a much smaller number of nodes. For instance, just 40 nodes already yield more than a trillion subsets of nodes, which are candidates for possible hyperevents.
+
+In most cases (except when analyzing small networks) we do not process the entire risk set, but a sample from it. This is done by checking the **apply case-control sampling** option in the specification of the observation generators. In the XML configuration files, this is done by the option `apply.case.control.sampling="true"` and specifying a `number.of.non.events="1"` per event.
+
+Processing a huge risk set without sampling would never finish, or produce eventually an out-of-memory error.
+
+### No events or no non-events in the output
+
+If processing finishes successfully (the `DONE` appears in the progress report) but the output files contain either no rows at all, or they contain no non-events, it might be that the respective observation generator is specified in a way that no event or no non-event satisfies the given constraints. (For further causes, see the comments above on the specification of the various event components.)
+
+Eventnet offers several possibilities to constrain the risk set (which can also be used to define dynamically changing risk sets). For instance, it can require that sources, targets, nodes, dyads, or hyperedges have to be non-zero on a specified attribute. Then it is good to check whether the respective attribute is indeed set to a non-zero value at the appropriate moment in time (check the specification of that attribute). Recall that events are ignored if their type is not specified in the "events" tab (the `<event.types>` element in the configuration file). Thus, attributes would not be set to any value by events of unknown type. A hyperedge is non-zero on a given hyperedge attribute only if exactly the identical hyperedge is mapped to a non-zero value (not if it overlaps with another hyperedge mapped to a non-zero value). In multi-mode networks it is possible to require that the source, target, or node of events is from a specified set of nodes. It is good to check the event-type specification whether adds the right nodes to the various node sets. Loops can be excluded in the observation specification and it is good to know that a directed hyperevent counts as a loop if the source set and the target set have one or more nodes in common. It is further possible to condition the risk set on the observed source, target, both source and target, or hyperedge. Conditioning on the observed source **and** target will define a risk set of size one, which consequently contains no non-event but only the one observed event. (This setting can still make sense in a model seeking to explain variation of the type or weight of observed events.) Moreover, the analysis can be restricted to a given interval whose borders can be specified via time, event counter, event interval counter, time unit counter, and time point counter. It is good to check whether there are any events in the specified range.
