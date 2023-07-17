@@ -96,6 +96,8 @@ Click on the **process** button in the left-hand side of the eventnet GUI to sta
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/tiny_example_process.png" width="1000px" alt="process" />
 
+If this does not work at all, we recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+
 To **fit a relational event model** on the precomputed statistics with the `coxph` function of the "survival" package in the [R software for statistical computing](https://www.r-project.org/) you can use the following code. Models could be estimated with different explanatory variables (for instance, including interaction effects), different functions, different packages, or different statistical software.
 
 ``` R
