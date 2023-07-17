@@ -141,6 +141,8 @@ The observation generator **CONDITIONAL_TYPE** conditions on the source and the 
 
 A completed configuration can be executed either by clicking on the **process** button in the left-hand side of the eventnet GUI or - without opening the GUI - via the command `java -jar eventnet-x.y.jar configuration_filename.xml` (or, by `java -jar -Xmx4g eventnet-x.y.jar configuration_filename.xml` to increase the memory size to 4GB, etc). Results from different observations are written to different output files.
 
+If this does not work at all, we recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+
 ## Analyzing the output files with R
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial)
 
