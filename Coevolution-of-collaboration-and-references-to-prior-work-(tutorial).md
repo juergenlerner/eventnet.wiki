@@ -12,7 +12,7 @@ This tutorial illustrates modeling with data from the Aminer citation network da
 
 * Jie Tang, Jing Zhang, Limin Yao, Juanzi Li, Li Zhang, and Zhong Su. **ArnetMiner: Extraction and Mining of Academic Social Networks**. In _Proceedings of the Fourteenth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (SIGKDD'2008)_. pp.990-998.
 
-Auxiliary software for preprocessing and an eventnet configuration file and R script to reproduce the analysis described below is linked from the README file of [this directory](https://github.com/juergenlerner/eventnet/tree/master/data/scientific_networks/aminer_2023). The following sections focus on a high-level description of the steps to be done.
+Auxiliary software for preprocessing and an eventnet configuration file ([`aminer.config.joint.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/scientific_networks/aminer_2023/aminer.config.joint.txt)) and R script ([`aminer_model.R`](https://github.com/juergenlerner/eventnet/raw/master/data/scientific_networks/aminer_2023/aminer_model.R)) to reproduce the analysis described below is linked from the README file of [this directory](https://github.com/juergenlerner/eventnet/tree/master/data/scientific_networks/aminer_2023). The following sections focus on a high-level description of the steps to be done.
 
 ## Structure of the input data
 
@@ -31,4 +31,38 @@ Year,EventID,Source,Target,Type
 ```
 These rows result from a paper whose id ends with `05e` (the ids of papers and authors are taken without change from the Aminer data), which has been published in the year `1948`, has two authors whose ids end with `7bb` and `89c`, and cites three papers whose ids end with `e92`, `eda`, and `a5f`. (The authors appear in the column `Source` and the references in the column `Target`.) This publication results in 5 rows for this event type since we first fix the first author and iterate over all the references, then we fix the first reference and iterate over all the authors. The number of rows from one publication is therefore equal to the number of authors plus references. (There would be a slightly more space efficient way to specify the sets of authors and references generating a number of rows equal to the maximum of these two numbers. This would reduce the size of the input file but not the size of the main memory needed during execution of eventnet.) It does not matter that some authors (or references) appear more than once, since duplicate authors (or references) are removed when generating the hyperedges. These five rows have the event type `author.ref.paper` and the "event interval id" (giving the information which rows belong together to define one event) being the id of the published paper (ending with `05e`), concatenated with a colon (`:`), and the event type `author.ref.paper`.
 
-Events of type `author.ref.paper` are the ones whose rate will be estimated by the models described below. However, to define explanatory variables we represent events of three other types in the input file.
+Events of type `author.ref.paper` are the ones whose rate will be estimated by the models described below. However, to define explanatory variables we represent events of three other types in the input file. In a nutshell, events of these three types given the information (1) which set of authors publishes which paper, (2) which paper cites which set of other papers, and (3) which set of authors cite papers of which set of authors while publishing a paper. These event types are illustrated in the following. 
+
+Events of type `author` encode authors-publish-paper hyperedges. These are directed hyperedges with a variable number of source nodes ("authors") and exactly one target node (the published paper). An example illustrating these events (using the same published paper as above) is given as follows.
+```{csv}
+Year,EventID,Source,Target,Type
+...
+1948,53e9aeb1b7602d97038d305e:author,53f43dc9dabfaeecd69967bb,53e9aeb1b7602d97038d305e,author
+1948,53e9aeb1b7602d97038d305e:author,53f45ed9dabfaee2a1d9289c,53e9aeb1b7602d97038d305e,author
+...
+```
+We see that two authors (whose ids end with `7bb` or `89c`, respectively) publish the paper whose id ends with `05e`. The event type (last column) is `author` and the event interval ids are constructed by the same logic as before, with the difference that now the prefix of the event id is the event type `author` instead of `author.ref.paper`. Therefore, eventnet generates a different hyperevent from these `author` events than from the `author.ref.paper` events. In the illustrative configuration we model only hyperevents of type `author.ref.paper` - those of type `author` are used to construct some of the explanatory variables (hyperedge statistics).
+
+Events of type `paper.ref.paper` encode paper-cites-papers hyperedges. These are directed hyperedges with exactly one source node (the published paper) and a variable number of target nodes (the references of the published paper). An example illustrating these events (using the same published paper as above) is given as follows.
+```{csv}
+Year,EventID,Source,Target,Type
+...
+1948,53e9aeb1b7602d97038d305e:paper.ref.paper,53e9aeb1b7602d97038d305e,53e9a472b7602d9702d92e92,paper.ref.paper
+1948,53e9aeb1b7602d97038d305e:paper.ref.paper,53e9aeb1b7602d97038d305e,53e9b188b7602d9703c0eeda,paper.ref.paper
+1948,53e9aeb1b7602d97038d305e:paper.ref.paper,53e9aeb1b7602d97038d305e,53e9adc2b7602d97037c8a5f,paper.ref.paper
+...
+```
+We see that the paper whose id ends with `05e`, published in 1948 cite the three papers whose ids end with `e92`, `eda`, and `a5f`, respectively. The event type and the event interval ids are constructed by the same logic as before.
+
+Events of type `author.ref.author` encode authors-cite-papers-of-authors hyperedges. These are directed hyperedges with a varying number of source nodes (the authors of the published paper) and a variable number of target nodes (the union of the authors of the references of the published paper). An example illustrating these events (using the same published paper as above) is given as follows.
+```{csv}
+Year,EventID,Source,Target,Type
+...
+1948,53e9aeb1b7602d97038d305e:author.ref.author,53f43dc9dabfaeecd69967bb,53f477c4dabfaedf43689e53,author.ref.author
+1948,53e9aeb1b7602d97038d305e:author.ref.author,53f43dc9dabfaeecd69967bb,53f45ed9dabfaee2a1d9289c,author.ref.author
+1948,53e9aeb1b7602d97038d305e:author.ref.author,53f43dc9dabfaeecd69967bb,53f477c4dabfaedf43689e53,author.ref.author
+1948,53e9aeb1b7602d97038d305e:author.ref.author,53f45ed9dabfaee2a1d9289c,53f477c4dabfaedf43689e53,author.ref.author
+...
+```
+We see that the two authors (`...7bb` and `...89c`) of the paper `...05e`, published in 1948 cite papers that jointly have two different authors `...e53` and `89c`. (Implicitly, we know that the three cited papers of `...05e` together have these two authors. The respective publication events are given in other rows in the preprocessed file.) We see that while publishing `...05e`, the author `...89c` cites at least one of her own prior papers. The event type and the event interval ids are constructed by the same logic as before.
+
