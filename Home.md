@@ -22,6 +22,10 @@ Extending the above tutorial, we provide a [tutorial on analyzing the coevolutio
 
 A different type of information is provided in the [**Troubleshooting help page**](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)). You would look into this page if you have read one or few tutorials but you could not reproduce the examples there - or you could not adapt them to your own project. The help page goes through a list of common or less common errors and tries to suggest solutions.
 
+## References
+
+There is a [commented literature list](https://github.com/juergenlerner/eventnet/wiki/References-(list)) of own work on relational event models (REM) or relational hyperevent models (RHEM), using the eventnet software or (published or unpublished) predecessor software in its empirical analysis. The listed papers are expected to complement the eventnet tutorials in providing more formal details, a better embedding into related work, and a more thorough discussion of objectives and contributions. They may also point to further illustrating use cases of REM and RHEM.
+
 ## Training
 Moreover, training **workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
 * [**REM beyond dyads: relational hyperevent modeling with eventnet (beginners and advanced)**](https://eusn2023.org/), within the _European Conference on Social Networks (EUSN 2023)_, Ljubljana, Slovenia. 4-8 September 2023 (the RHEM workshop is on Sept 4, afternoon and Sept 5, morning).
