@@ -64,7 +64,7 @@ Lerner and Hâncean, 2023 apply RHEM for coauthoring networks and propose relati
 
 * Jürgen Lerner and Marian-Gabriel Hâncean (2023). [Micro-level network dynamics of scientific collaboration and impact: relational hyperevent models for the analysis of co-author networks](https://www.doi.org/10.1017/nws.2022.29). _Network Science_, 11(1):5-35.
 
-#### Covid-19 contact-nomination networks
+### Covid-19 contact-nomination networks
 
 The following two papers by Hâncean et al. propose directed RHEM for case-contact networks, applied to data where positively tested persons ("cases") report a list of other persons ("contacts") they have met during the last few days. Such network data can potentially be used to uncover or test hypothetical pathways of infections. RHEM can potentially solve the issue that contact nominations are inherently non-independent and also allow to test for "network effects", such as repeated co-nominations or reciprocated nominations.
 
