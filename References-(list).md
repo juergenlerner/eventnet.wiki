@@ -51,4 +51,11 @@ Relational hyperevents are time-stamped events connecting a varying and potentia
 
 * Jürgen Lerner, Mark Tranmer, John Mowbray, and Marian-Gabriel Hancean (2019). [REM beyond dyads: relational hyperevent models for multi-actor interaction networks](https://arxiv.org/abs/1912.07403). _arXiv preprint arXiv:1912.07403_.
 
+### Undirected RHEM for meeting events
 
+The two papers below specify RHEM for undirected hyperevents (that is, events that may have any number of participants but no distinction into "sources" and "targets") representing meetings or social gatherings. Lerner et al., 2021 illustrates RHEM with the meetings events from former British Prime Minister Margaret Thatcher's contact diaries, which was the initializing application motivating the development of RHEM. Lerner and Lomi, 2022, analyzes the canonical Davis, Gardner, and Gardner "Deep South" data, suggests RHEM as a dynamic model for Breiger's "duality" in the case of time-stamped events, proposes ways for visually linking model results back to the original data, and demonstrates that RHEM do not only scale up to big data - but may also scale down to small event networks. 
+
+* Jürgen Lerner, Alessandro Lomi, John Mowbray, Neil Rollings, and Mark Tranmer (2021). [Dynamic network analysis of contact diaries](https://doi.org/10.1016/j.socnet.2021.04.001). _Social Networks_, 66:224-236.
+* Jürgen Lerner and Alessandro Lomi (2022). [A dynamic model for the mutual constitution of individuals and events](https://doi.org/10.1093/comnet/cnac004). _Journal of Complex Networks_, 10(2):cnac004.
+
+### RHEM and RHOM for coauthoring networks
