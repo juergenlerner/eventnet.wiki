@@ -1,4 +1,4 @@
-This page provides a commented literature list of own work on relational event models (REM) or relational hyperevent models (RHEM), using the eventnet software or (published or unpublished) predecessor software in its empirical analysis. The listed papers are expected to complement information provided in the eventnet tutorials in providing more formal details, a better embedding into related work, and a more thorough discussion of objectives and contributions. They may also point to further illustrating use cases of REM and RHEM.
+This page provides a commented literature list of own work on relational event models (REM) or relational hyperevent models (RHEM), using the eventnet software or (published or unpublished) predecessor software in its empirical analysis. The listed papers are expected to complement the eventnet tutorials in providing more formal details, a better embedding into related work, and a more thorough discussion of objectives and contributions. They may also point to further illustrating use cases of REM and RHEM.
 
 We emphasize that this is not intended to be a general overview of literature on REM - it exclusively lists own work. To get a better overview of the general REM literature, you may have a look at the references of the listed papers, search for indirect citations and for citations to these papers or references, etc. 
 
@@ -16,4 +16,20 @@ The above work is extended in Lerner et al., 2013 by controlling for the effects
 
 * Jürgen Lerner, Margit Bussmann, Tom A.B. Snijders, and Ulrik Brandes (2013). [Modeling frequency and type of interaction in event networks](http://cjssp.uni-corvinus.hu/index.php/cjssp/issue/view/13). _Corvinus Journal of Sociology and Social Policy_, 4(1):3-32.
 
-### Wikipedia edit networks
+### Wikipedia edit networks (undo and redo probabilities)
+
+A series of papers applies REM to interaction networks among contributing users of Wikipedia articles. Users can add new text, can delete the contributions of others ("undo"), or can revert previous deletions ("redo"). Togeher these "edit events" determine the evolution of the article's text. In this work we are interested in who typically makes contributions of whom undone (a "negative interaction" interpreted as disagreement) and who typically defends whose contributions against deletion (a "positive interaction" interpreted as agreement). Explanations range from simple network patterns (e.g., signed degrees of users), global reputation of users, signed repetition or reciprocation, over to the predictions of balance theory. Lerner and Lomi (2020a) apply case-control sampling to sample from the large space of "non-events", that is, user dyads on which undo events could have happened but did not.
+
+* Jürgen Lerner and Alessandro Lomi (2017a). [Dominance, Deference, and Hierarchy Formation in Wikipedia Edit-Networks](http://link.springer.com/chapter/10.1007/978-3-319-50901-3_8). In: Cherifi H., Gaito S., Quattrociocchi W., Sala A. (eds), _Complex Networks & Their Applications V_. Springer-Verlag. (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-ddhfwen-17.pdf) for non-commercial and educational purposes.)
+* Jürgen Lerner and Alessandro Lomi (2017b). [The Third Man: hierarchy formation in Wikipedia](https://doi.org/10.1007/s41109-017-0043-2). _Applied Network Science_, 2(1):24.
+* Jürgen Lerner and Alessandro Lomi (2020a). [The free encyclopedia that anyone can dispute: An analysis of the micro-structural dynamics of positive and negative relations in the production of contentious Wikipedia articles](https://doi.org/10.1016/j.socnet.2018.12.003). _Social Networks_, 60:11-25. (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-feacd-19.pdf).)
+
+
+### Wikipedia edit networks (explaining article quality)
+
+Building on the above articles on the Wikipedia edit network, the following two articles explain the quality of a Wikipedia article by the interaction structure of its team of contributing users, quantified through REM effects in the edit network. A notable finding is that teams adhering more to the predictions of balance theory typically produce articles of lower quality, which may be interpreted as pointing to a "price of polarization" in team work. Seen from a higher level, this work seeks to explain the "outcome" of team work by the structure of team interaction networks.
+
+* Jürgen Lerner and Alessandro Lomi (2019a). [The Network Structure of Successful Collaboration in Wikipedia](http://hdl.handle.net/10125/59700). _Proc. 52nd Hawaii International Conference on System Sciences_, pages 2622-2631.
+* Jürgen Lerner and Alessandro Lomi (2019b). [Team diversity, polarization, and productivity in online peer-production](https://link.springer.com/article/10.1007/s13278-019-0569-7). _Social Network Analysis and Mining_, 9(29). (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-tdppopp-19.pdf).)
+
+
