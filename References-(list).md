@@ -32,17 +32,23 @@ Building on the above articles on the Wikipedia edit network, the following two 
 * Jürgen Lerner and Alessandro Lomi (2019a). [The Network Structure of Successful Collaboration in Wikipedia](http://hdl.handle.net/10125/59700). _Proc. 52nd Hawaii International Conference on System Sciences_, pages 2622-2631.
 * Jürgen Lerner and Alessandro Lomi (2019b). [Team diversity, polarization, and productivity in online peer-production](https://link.springer.com/article/10.1007/s13278-019-0569-7). _Social Network Analysis and Mining_, 9(29). (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-tdppopp-19.pdf).)
 
-## Wikipedia: allocation of attention
+### Wikipedia: allocation of attention
 
 Complementing the above papers on the Wikipedia edit network, which model user interaction separately by article, there are two papers seeking to explain "who contributes when to which article". These papers propose REM for the two-mode network of users and articles, in which relational events indicate that a user edits an article at a given point in time. Lerner and Lomi (2018) assess interdependencies between contributions to editing articles and contributions to the articles' talk pages. Both papers apply case-control sampling. The main contribution of Lerner and Lomi (2020b) is a series of experiments seeking to determine the limits of how small a sample could be used to get sufficiently reliable parameter estimates from a network of dozens of millions of nodes and hundreds of millions of events. (In most empirical applications, analysts would typically choose larger samples, determined by available data and/or computational ressources, since there is no need to reduce the sample size to such small numbers.) 
 
 * Jürgen Lerner and Alessandro Lomi (2018). [Let's talk about refugees: Network effects drive contributor attention to Wikipedia articles about migration-related topics](https://link.springer.com/chapter/10.1007/978-3-030-05414-4_17). _Proc. Complex Networks and Their Applications VII_, pages 211-222. Springer International Publishing. (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-ltar-19.pdf).)
 * Jürgen Lerner and Alessandro Lomi (2020b). [Reliability of relational event model estimates under sampling: how to fit a relational event model to 360 million dyadic events](https://doi.org/10.1017/nws.2019.57). _Network Science_, 8(1):97-135. 
 
-## Self-organizing attention networks
+### Self-organizing attention networks
 
 Being technically related to the two papers above, but much more focused on the theoretical and substantive contribution, Tonellato et al., 2023 theorize that the structure of self-organizing attention networks results from four mechanisms: focusing, reinforcing, mixing, and clustering. This theory is empirically tested by REM fitted to sequences of attention allocation events in an open-source software community.
 
 * Marco Tonellato, Stefano Tasselli, Guido Conaldi, Jürgen Lerner, and Alessandro Lomi (2023). [A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks](https://doi.org/10.1287/orsc.2023.1674). _Organization Science. 
+
+## RHEM
+
+Relational hyperevents are time-stamped events connecting a varying and potentially unbounded number of nodes (actors, items, papers, ...) at a time. RHEM have first been published in the non-peer-reviewed preprint Lerner et al., 2019. This preprint may still serve as a concise document providing the core definition of (undirected and directed) RHEM. Different topics from Lerner et al., 2019 have been elaborated in subsequent publications: Lerner et al., 2021 for the analysis of meeting events from the Thatcher contact diaries, Lerner and Hancean, 2023 for the analysis of coauthoring networks, and Lerner and Lomi, 2023 for directed RHEM.
+
+* Jürgen Lerner, Mark Tranmer, John Mowbray, and Marian-Gabriel Hancean (2019). [REM beyond dyads: relational hyperevent models for multi-actor interaction networks](https://arxiv.org/abs/1912.07403). _arXiv preprint arXiv:1912.07403_.
 
 
