@@ -2,7 +2,7 @@ This page provides a commented literature list of own work on relational event m
 
 We emphasize that this is not intended to be a general overview of literature on REM - it exclusively lists own work. To get a better overview of the general REM literature, you may have a look at the references of the listed papers, search for indirect citations and for citations to these papers or references, etc. 
 
-The list below is divided into two parts, work on dyadic REM and work on RHEM, in each of which papers are roughly listed chronologically from older to more recent and/or classified under further thematic sub-divisions.
+The list below is divided into two parts, work on dyadic REM and work on RHEM, in each of which papers are roughly listed chronologically from older to more recent and/or clustered into further thematic sub-divisions.
 
 ## Dyadic REM
 
@@ -59,3 +59,26 @@ The two papers below specify RHEM for undirected hyperevents (that is, events th
 * Jürgen Lerner and Alessandro Lomi (2022). [A dynamic model for the mutual constitution of individuals and events](https://doi.org/10.1093/comnet/cnac004). _Journal of Complex Networks_, 10(2):cnac004.
 
 ### RHEM and RHOM for coauthoring networks
+
+Lerner and Hâncean, 2023 apply RHEM for coauthoring networks and propose relational hyperevent outcome models (RHOM) to explain the outcome (in this case, scientific impact measured by normalized citation counts as proxies) of publication events. Outcome of past publications may have an influence on future scientific collaboration and, vice versa, the structure and outcome of past publications may explain the outcome of future publications of the same or overlapping coauthor teams. In contrast to the work in Jürgen Lerner and Alessandro Lomi (2019a), listed above, where "outcome" were measured at the network level, in RHOM, outcome varies by event.
+
+* Jürgen Lerner and Marian-Gabriel Hâncean (2023). [Micro-level network dynamics of scientific collaboration and impact: relational hyperevent models for the analysis of co-author networks](https://www.doi.org/10.1017/nws.2022.29). _Network Science_, 11(1):5-35.
+
+#### Covid-19 contact-nomination networks
+
+The following two papers by Hâncean et al. propose directed RHEM for case-contact networks, applied to data where positively tested persons ("cases") report a list of other persons ("contacts") they have met during the last few days. Such network data can potentially be used to uncover or test hypothetical pathways of infections. RHEM can potentially solve the issue that contact nominations are inherently non-independent and also allow to test for "network effects", such as repeated co-nominations or reciprocated nominations.
+
+* Marian-Gabriel Hâncean, Jürgen Lerner, Matjaž Perc, Maria Cristina Ghita, David-Andrei Bunaciu, Adelina Alexandra Stoica, and Bianca-Elena Mihaila (2021). [The role of age in the spreading of COVID-19 across a social network in Bucharest](https://doi.org/10.1093/comnet/cnab026). _Journal of Complex Networks_, 9(4):cnab026.
+* Marian-Gabriel Hâncean, Jürgen Lerner, Matjaž Perc, Iulian Oana, David-Andrei Bunaciu, Adelina Alexandra Stoica, and Maria Cristina Ghita (2022). [Occupations and their impact on the spreading of COVID-19 in urban communities](https://doi.org/10.1038/s41598-022-18392-5). _Scientific Reports_, 12:14115.
+
+### RHEM for multicast communication networks
+
+Lerner and Lomi, 2023 propose directed RHEM for multicast communication events, such as email messages that have one sender and any number of receivers. The paper elaborates the differences between more general "hyperedge covariates" possible in RHEM and "dyadic covariates" proposed in the work of [Perry and Wolfe, 2013](https://doi.org/10.1111/rssb.12013).
+
+* Jürgen Lerner and Alessandro Lomi (2023). [Relational hyperevent models for polyadic interaction networks](https://doi.org/10.1093/jrsssa/qnac012). _Journal of the Royal Statistical Society: Series A_.
+
+### RHEM for co-offending networks
+
+Bright et al., 2023 propose RHEM for co-offending networks, that is sequences of events in which varying number of actors (offenders) jointly commit crimes.
+
+* David Bright, Giovanni Radhitio Putra Sadewo, Jürgen Lerner, Timothy Cubitt, Christopher Dowling, and Anthony Morgan (2023). [Investigating the Dynamics of Outlaw Motorcycle Gang Co-Offending Networks: The Utility of Relational Hyper Event Models](https://doi.org/10.1007/s10940-023-09576-x). _Journal of Quantitative Criminology_.
