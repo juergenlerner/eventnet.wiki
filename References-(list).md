@@ -4,7 +4,7 @@ We emphasize that this is not intended to be a general overview of literature on
 
 The list below is divided into two parts, work on dyadic REM and work on RHEM, in each of which papers are roughly listed chronologically from older to more recent and/or classified under further thematic sub-divisions.
 
-## REM
+## Dyadic REM
 
 ### Conditional event-type models
 
@@ -31,5 +31,9 @@ Building on the above articles on the Wikipedia edit network, the following two 
 
 * Jürgen Lerner and Alessandro Lomi (2019a). [The Network Structure of Successful Collaboration in Wikipedia](http://hdl.handle.net/10125/59700). _Proc. 52nd Hawaii International Conference on System Sciences_, pages 2622-2631.
 * Jürgen Lerner and Alessandro Lomi (2019b). [Team diversity, polarization, and productivity in online peer-production](https://link.springer.com/article/10.1007/s13278-019-0569-7). _Social Network Analysis and Mining_, 9(29). (Access to the [accepted manuscript](https://inf.uni-konstanz.de/exalgo/publications/ll-tdppopp-19.pdf).)
+
+## Wikipedia: allocation of attention
+
+Complementing the above papers on the Wikipedia edit network, which model user interaction separately by article, there are two papers seeking to explain "who contributes when to which article". These papers propose REM for the two-mode network of users and articles, in which relational events indicate that a user edits an article at a given point in time. Lerner and Lomi (2018) assess interdependencies between contributions to editing articles and contributions to the articles' talk pages. Both papers apply case-control sampling. The main contribution of Lerner and Lomi (2020b) is a series of experiments seeking to determine the limits of how small a sample could be used to get sufficiently reliable parameter estimates from a network of dozens of millions of nodes and hundreds of millions of events. (In most empirical applications, analysts would typically choose larger samples, determined by available data and/or computational ressources, since there is no need to reduce the sample size to such small numbers.) 
 
 
