@@ -43,7 +43,7 @@ Complementing the above papers on the Wikipedia edit network, which model user i
 
 Being technically related to the two papers above, but much more focused on the theoretical and substantive contribution, Tonellato et al., 2023 theorize that the structure of self-organizing attention networks results from four mechanisms: focusing, reinforcing, mixing, and clustering. This theory is empirically tested by REM fitted to sequences of attention allocation events in an open-source software community.
 
-* Marco Tonellato, Stefano Tasselli, Guido Conaldi, Jürgen Lerner, and Alessandro Lomi (2023). [A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks](https://doi.org/10.1287/orsc.2023.1674). _Organization Science. 
+* Marco Tonellato, Stefano Tasselli, Guido Conaldi, Jürgen Lerner, and Alessandro Lomi (2023). [A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks](https://doi.org/10.1287/orsc.2023.1674). _Organization Science_. 
 
 ## RHEM
 
