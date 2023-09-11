@@ -45,6 +45,12 @@ Being technically related to the two papers above, but much more focused on the 
 
 * Marco Tonellato, Stefano Tasselli, Guido Conaldi, Jürgen Lerner, and Alessandro Lomi (2023). [A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks](https://doi.org/10.1287/orsc.2023.1674). _Organization Science_. 
 
+### Animal collective behavior
+
+The article below applies REM to analyze data from a feeding experiment with wild jackdaws that have been randomly assigned to two groups. Individuals appearing at specially prepared feeders with a member of their own group get access to high quality food (whereas they get low quality food if they turn to the feeders alone and no food at all if they arrive with a member of the other group). REM have been used to analyze how interaction probabilities change as individuals learn which peers provide the best reward. As a novel methodological contribution, the article designed a variety of permutation procedures to generate controls (i.e., dyads that could have been interacted but did not).
+
+* Michael Kings, Josh J. Arbon, Guillam E. McIvor, Martin Whitaker, Andrew N. Radford, Jürgen Lerner, and Alex Thornton (2023). [Wild jackdaws can selectively adjust their social associations while preserving valuable long-term relationships](https://doi.org/10.1038/s41467-023-40808-7). _Nature Communications_.
+
 ## RHEM
 
 Relational hyperevents are time-stamped events connecting a varying and potentially unbounded number of nodes (actors, items, papers, ...) at a time. RHEM have first been published in the non-peer-reviewed preprint Lerner et al., 2019. This preprint may still serve as a concise document providing the core definition of (undirected and directed) RHEM. Different topics from Lerner et al., 2019 have been elaborated in subsequent publications: Lerner et al., 2021 for the analysis of meeting events from the Thatcher contact diaries, Lerner and Hancean, 2023 for the analysis of coauthoring networks, and Lerner and Lomi, 2023 for directed RHEM.
