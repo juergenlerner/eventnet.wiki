@@ -88,3 +88,9 @@ Lerner and Lomi, 2023 propose directed RHEM for multicast communication events, 
 Bright et al., 2023 propose RHEM for co-offending networks, that is sequences of events in which varying number of actors (offenders) jointly commit crimes.
 
 * David Bright, Giovanni Radhitio Putra Sadewo, Jürgen Lerner, Timothy Cubitt, Christopher Dowling, and Anthony Morgan (2023). [Investigating the Dynamics of Outlaw Motorcycle Gang Co-Offending Networks: The Utility of Relational Hyper Event Models](https://doi.org/10.1007/s10940-023-09576-x). _Journal of Quantitative Criminology_.
+
+### Coevolution of scientific collaboration and references to prior work
+
+Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in the (non peer-reviewed) preprint: 
+
+* Lerner, Hancean, & Lomi (2023). [**Relational hyperevent models for the coevolution of coauthoring and citation networks**](https://arxiv.org/abs/2308.01722). _arXiv preprint arXiv:2308.01722_.
