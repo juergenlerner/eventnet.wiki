@@ -6,6 +6,10 @@ Besides scientific networks, there are several other social settings giving rise
 
 Technically, hypotheses in networks of collaboration and citation networks can be tested with the use of the eventnet software by specifying appropriate hyperedge statistics quantifying how _instances_ (that is, actually observed or possible publications by given teams of coauthors that cite a given list of references) are embedded into the network of past publication events - similar to models explaining multicast communication described in [the tutorial on directed RHEM](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). The difference is that many more structurally different RHEM effects are possible in mixed two-mode networks. This tutorial explains such effects - and how they can be specified with eventnet - using as an illustrative example a public dataset on more than a million scientific papers written by more than a million unique authors.
 
+## Reference
+
+A preliminary reference for the model discussed in this tutorial is the (non peer-reviewed) preprint: Lerner, Hancean, & Lomi (2023). [**Relational hyperevent models for the coevolution of coauthoring and citation networks**](https://arxiv.org/abs/2308.01722). _arXiv preprint arXiv:2308.01722_.
+
 ## Reproducibility (data, preprocessing, modeling)
 
 This tutorial illustrates modeling with data from the Aminer citation network data set ([https://www.aminer.org/citation](https://www.aminer.org/citation), version V14). A reference for the data is the following (also see the Aminer webpage for further references).
