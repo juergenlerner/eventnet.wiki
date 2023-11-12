@@ -89,6 +89,10 @@ Bright et al., 2023 propose RHEM for co-offending networks, that is sequences of
 
 * David Bright, Giovanni Radhitio Putra Sadewo, Jürgen Lerner, Timothy Cubitt, Christopher Dowling, and Anthony Morgan (2023). [Investigating the Dynamics of Outlaw Motorcycle Gang Co-Offending Networks: The Utility of Relational Hyper Event Models](https://doi.org/10.1007/s10940-023-09576-x). _Journal of Quantitative Criminology_.
 
+In Bright et al., 2024, RHEM are applied to explain the offense types (crime categories) of group or solo offenders with the goal to test whether group offenders are more versatile than solo offenders and whether group offenses facilitate social learning in which newcomers "learn" to commit new types of crimes from more experienced group members.
+
+* David Bright, Jürgen Lerner, Giovanni Radhitio Putra Sadewo, and Chad Whelan. [Offence versatility among co-offenders: A dynamic network analysis](https://doi.org/10.1016/j.socnet.2023.10.003). _Social Networks_, 2024. 
+
 ### Coevolution of scientific collaboration and references to prior work
 
 Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in the (non peer-reviewed) preprint: 
