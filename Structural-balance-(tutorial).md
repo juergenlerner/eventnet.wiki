@@ -149,22 +149,13 @@ setwd("<eventnet output directory>")
 # read observations for cooperative events events
 coop.events <- read.csv("gulf_events_COOPERATE.csv", sep = ";")
 
-# functions to standardize to mean zero and standard deviation equal to one
-standardize <- function(x){
-  x <- (x-mean(x, na.rm = TRUE))/sd(x, na.rm = TRUE)
-  return(x)
-}
-# standardize after logarithmic transformation
-standardize.log1p <- function(x){
-  x <- (log1p(x)-mean(log1p(x), na.rm = TRUE))/sd(log1p(x), na.rm = TRUE)
-  return(x)
-}
-for(i in c(12:27,36,37)){
-  coop.events[,i] <- standardize.log1p(coop.events[,i])
-}
-for(i in c(28,29,32,33,34)){
-  coop.events[,i] <- standardize(coop.events[,i])
-}
+# all endogenous statistics (network effects) are first logarithmized and then standardized
+coop.events[,c(12:27,36,37)] <- log1p(coop.events[,c(12:27,36,37)])
+coop.events[,c(12:27,36,37)] <- scale(coop.events[,c(12:27,36,37)])
+
+# the numerical statistics based on exogenous covariates are standardized
+coop.events[,c(28,29,32,33,34)] <- scale(coop.events[,c(28,29,32,33,34)])
+# binary statistics based on exogenous covariates are left unchanged
 ```
 Specify and estimate models. Below we illustrate how to estimate a model using all computed statistics. Of course, model specifications can also use subsets of all available variables.
 ``` R
@@ -224,12 +215,14 @@ Discussing the findings related with the structural balance effects, we find tha
 Estimating models for the marginal rate of conflictive (negative) events is quite similar. The only difference is that we load observations from another output file of eventnet.
 ``` R
 conf.events <- read.csv("gulf_events_CONFLICT.csv", sep = ";")
-for(i in c(12:27,36,37)){
-  conf.events[,i] <- standardize.log1p(conf.events[,i])
-}
-for(i in c(28,29,32,33,34)){
-  conf.events[,i] <- standardize(conf.events[,i])
-}
+
+# all endogenous statistics (network effects) are first logarithmized and then standardized
+conf.events[,c(12:27,36,37)] <- log1p(conf.events[,c(12:27,36,37)])
+conf.events[,c(12:27,36,37)] <- scale(conf.events[,c(12:27,36,37)])
+
+# the numerical statistics based on exogenous covariates are standardized
+conf.events[,c(28,29,32,33,34)] <- scale(conf.events[,c(28,29,32,33,34)])
+# binary statistics based on exogenous covariates are left unchanged
 
 ## specify and estimate a Cox proportional hazard model
 conf.surv <- Surv(time = rep(1,dim(conf.events)[1]), event = conf.events$IS_OBSERVED)
@@ -292,9 +285,10 @@ Conditional type models for the conditional probability of cooperative interacti
 ``` R
 # read output from the observation "CONDITIONAL_WEIGHT" 
 cond.events <- read.csv("gulf_events_CONDITIONAL_WEIGHT.csv", sep = ";")
-for(i in c(12:27,36,37,28,29,32,33,34)){
-  cond.events[,i] <- standardize(cond.events[,i])
-}
+
+# endogenous statistics and the numeric (non-binary) statistics based on exogenous covariates are standardized
+cond.events[,c(12:27,36,37,28,29,32,33,34)] <- scale(cond.events[,c(12:27,36,37,28,29,32,33,34)])
+
 # define a binary variable indicating whether the interaction event is cooperative
 cond.events$IS_COOP <- 1
 cond.events[cond.events$TYPE == "conflict","IS_COOP"] <- 0
