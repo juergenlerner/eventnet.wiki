@@ -35,6 +35,8 @@ In contrast to eventnet for dyadic relational events, **not** all parts of a RHE
 
 Once a RHEM configuration has been prepared, it can be executed from within the GUI of eventnet.hyper or from a command line. For processing from the GUI, open eventnet.hyper by double-clicking on the JAR file; choose `file --> merge into current configuration`; select and open the configuration file; possibly check the options in the first three tabs; and click the `process` button. For executing a configuration in a file `dgg.config.txt` from a command line type, e.g., `java -jar eventnet.hyper-0.2.jar dgg.config.txt` or `java -Xmx16g -jar eventnet.hyper-0.2.jar dgg.config.txt` to execute with increased memory, etc. You can execute the example configuration in `dgg.config.txt` without any changes to that file, if the data file `DGG.csv` is in the same directory from which the JAR file is executed (if it is not, see the explanation below).
 
+Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+
 ## Structure of the input data for RHEM
 
 Relational hyperevents can have a varying and unrestricted number of participants. Therefore, since CSV files are conveniently given with a fixed number of columns, one single hyperevent has to be given in several rows, listing its participants one by one. Consider the following example taken from the file `DGG.csv`
@@ -226,6 +228,9 @@ Remarkably, none of the two observations applies sampling from the risk set. We 
 which would randomly sample 100 non-events for each observed event. Yet, the example configuration for the DGG data does not apply sampling. Due to the millions of non-events, the computation will take a few minutes - but not much more.
 
 Once a configuration for eventnet.hyper has been created, it can be executed as described [above ("Getting started")](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#getting-started). This will produce two CSV tables in the output directory that can be analyzed with standard statistical software for event data, as described in the remaining section with the R package **survival**.
+
+Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+
 
 ## Fitting RHEM with R
 
