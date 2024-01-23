@@ -16,6 +16,8 @@ java -Xmx8g -jar eventnet.hyper-0.3.jar enron_config.txt
 ```
 This requires that the data file `enron_events.csv` is in the same directory from which you execute the command (otherwise update the input directory in the configuration file). As noted in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), not all parts of a configuration for hyperevents can be edited from the eventnet GUI, but have to be edited directly in the configuration file as explained below. While the example configuration [`enron_config.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config.txt) is sufficient for the analysis described below, some variations are illustrated in the larger configuration file [`enron_config_large.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config_large.txt).
 
+Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+
 ## Structure of the input data for directed RHEM
 
 The format to specify directed hyperevents is similar to that for undirected hyperevents; see [here](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)#structure-of-the-input-data-for-rhem) for the respective explanation. The difference is that directed hyperevents have sources and targets. Since events can have varying numbers of sources and/or targets, a single event has to be coded in several rows in the input table, one for each source/target. For instance, consider the following excerpt from the file `enron_events.csv`
@@ -277,6 +279,8 @@ Finally we define two observation generators for directed hyperevents. Both spec
   </observation>
 ```
 This configuration can be executed from within the eventnet GUI or from a command line; see for instance the [tutorial for undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). Executing the configuration will produce two output files, one for each observation. In these output files are all statistics for the observed events and the sampled non-event hyperedges. These tables serve as input for subsequent estimation of RHEM parameters.
+
+Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
 
 ## Fitting RHEM in R 
 
