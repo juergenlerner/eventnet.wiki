@@ -40,27 +40,59 @@ Updating directories or filenames might also be done by editing the configuratio
 
 Many of the settings provided in the [configuration file](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/all_edits/config.test.sampling.reliability.xml) are similar to those described in the [basic tutorial](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial). Differences include that in this study we have no event types (all events are edit events) and that we [set a decay with a halflife of 30 days](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#attributes-tab) to all attributes. The network effects are given by the [statistics](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#statistics-tab) **repetition**, **popularity**, **activity**, **four-cycle**, and the interaction effect of popularity with activity (**assortativity**). The last effect does not have to be computed explicitly by eventnet. 
 
-A crucial difference is in the sampling strategy, defined in all [observations](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#observations-tab). In this study, where we analyze 360 million events, we also sample from the observed events, in addition to case-control sampling. This is described in more detail in the next section.
+A crucial difference is in the sampling strategy, defined in all [observations](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial#observations-tab). In this study, where we analyze hundreds of millions of events, we also sample from the observed events, in addition to case-control sampling. This is described in more detail below.
 
-An example script for how to analyze each of the output files with R is given in the following.
+## Computing and analyzing a single sample
+
+Explanatory variables (the REM statistics repetition, popularity, activity, and four-cycle) can be computed with eventnet using the configuration file [simple.edit.events.config.xml](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/all_edits/simple.edit.events.config.xml). The CSV filename in this configuration is for the 2021 data. Note that you also may have to adapt the input and/or output directory name. This will produce a CSV file containing REM statistics for sampled events and associated controls. Model parameters of a REM can be estimated as illustrated in this R code file: [simple_edit_events_model.R](https://github.com/juergenlerner/eventnet/raw/master/data/wiki/all_edits/simple_edit_events_model.R)
+
 ``` R
+# install.packages("survival") # uncomment if needed
+
 # attach the library
 library(survival)
-# set the working directory; change potentially
-setwd("./output")
-# read explanatory variables from any of the output files, for instance 
-edit.events <- read.csv2("WikiEvent.2018.csv_EDIT.FIX.00.csv", dec = '.')
+
+# set the working directory to the output directory of eventnet; change potentially
+setwd(".")
+
+# read explanatory variables from the eventnet output file 
+edit.events <- read.csv("WikiEvent.2021_EDIT.csv", sep = ";")
+
+sum(edit.events$IS_OBSERVED) # number of events
+
+summary(edit.events)
+
+# check summary statistics separately for events and non-events
+# especially note the big difference in the repetition statistic
+summary(edit.events[edit.events$IS_OBSERVED == 1,])
+summary(edit.events[edit.events$IS_OBSERVED == 0,])
+
 # specify and estimate a Cox proportional hazard model
-edit.surv <- Surv(time = rep(0,dim(edit.events)[1]), event = edit.events$IS_OBSERVED)
-edit.model <- coxph(edit.surv ~ repetition 
-                  + article_popularity 
-                  * user_activity 
-                  + four_cycle
-		  + strata(EVENT) 
-                  , data = edit.events)
+edit.model <- coxph(Surv(time = rep(1,nrow(edit.events)), event = edit.events$IS_OBSERVED) ~ repetition 
+                    + article_popularity 
+                    * user_activity 
+                    + four_cycle
+                    + strata(EVENT) 
+                    , data = edit.events)
+
 # print model parameters
 print(summary(edit.model))
 ```
+The relevant part of the output is as follows:
+``` R
+ n= 9033488, number of events= 4516744 
+
+                                       coef  exp(coef)   se(coef)      z Pr(>|z|)    
+repetition                        4.046e+01  3.711e+17  2.126e+00  19.03   <2e-16 ***
+article_popularity                1.350e+00  3.856e+00  6.469e-03 208.62   <2e-16 ***
+user_activity                     1.666e+00  5.292e+00  6.464e-03 257.75   <2e-16 ***
+four_cycle                        9.130e-01  2.492e+00  2.439e-02  37.43   <2e-16 ***
+article_popularity:user_activity -1.858e-01  8.304e-01  5.518e-03 -33.67   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+From the parameter table, we find that there is a very strong repetition effect and positive effects of article popularity, user activity, and four-cycle closure. The interaction of popularity with activity is negative, pointing to disassortative mixing. That is, the more active users are less drawn to the popular articles than the less active users. Qualitatively, these effects coincide with those reported in Lerner and Lomi 2020 (see above). We note that the parameters above have been estimated from more than 9 million sampled instances (half of which are events), which is far bigger than any of the sample sizes considered in Lerner and Lomi 2020. The objective of that paper was to determine which sample sizes are just enough to get reliable estimates for the different REM effects. This is discussed in the following.
+
 ## Sampling
 [_(top)_](https://github.com/juergenlerner/eventnet/wiki/Large-event-networks-(tutorial))
 
