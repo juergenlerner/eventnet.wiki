@@ -17,3 +17,27 @@ The core types of RHEM effects for directed and undirected hyperevents are simil
 4. **Subset repetition and subset reciprocation statistics**  (typenames: `DHE_SUB_REPETITION_STAT` and `UHE_SUB_REPETITION_STAT`) can test for the tendency to partially repeat the participating nodes. For instance, if a new event has five participating nodes and three of them have co-participated in an event before (possibly together with yet other participants), then the new event could be explained by subset repetition of order three. Subset repetition is a very versatile family of effects which often, empirically, have strong explanatory power in RHEM. For instance, it can represent effects dependent on node attributes, dyad attributes, or attributes on larger subsets of nodes, as well as activity or popularity effects. The many variations of subset repetition are explained in the extended discussion below.
 5. **Triadic closure statistics**  (typenames: `DHE_CLOSURE_STAT` and `UHE_CLOSURE_STAT`) can test whether two actors, who have previously co-participated in events with the same "third" actor, are likely to jointly participate in future events themselves (thereby "closing" a triangle). The many variations of triadic closure are explained in the extended discussion below.
 6. **Network (or "global") statistics**  (typenames: `DHE_NETWORK_STAT` and `UHE_NETWORK_STAT`) give global variables, such as indicators of specific time periods or the number of transpired events in the entire network.
+
+## Event network attributes
+
+### Node-level attributes
+
+### Dyad-level attributes
+
+### Network-level attributes
+
+### Hyperedge attributes
+
+## RHEM statistics
+
+### Hyperedge size
+
+### Node attribute statistics
+
+### Exact repetition (and exact reciprocation)
+
+### Subset repetition (and subset reciprocation)
+
+### Triadic closure
+
+### Network (global) statistics
