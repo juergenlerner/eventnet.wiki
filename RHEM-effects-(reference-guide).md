@@ -1,5 +1,10 @@
 This page provides an exhaustive list and discussion of RHEM effects available in eventnet starting from Version 1.0, currently available as the pre-release [eventnet-1.0-pre.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.0-pre.jar). We recommend that new users should first have a look at least at some of the more basic tutorials linked in the [eventnet wiki](https://github.com/juergenlerner/eventnet/wiki) and only then read this more formal reference guide.
 
+Eventnet one (Version 1.0 or later) comes with three important changes.
+* The functionality for dyadic relational event models (REM) and for relational hyperevent models (RHEM) is now provided in a single JAR file (`eventnet-1.0-pre.jar` or later).
+* RHEM can now also be specified purely in the graphical user interface (GUI).
+* RHEM effects have been completely reorganized. The number of different core types of RHEM statistics could be reduced but a more efficent use of the arguments of statistics actually provides a much larger variation of possible RHEM effects than in prior versions. Note that because of this reorganization, configuration files from versions prior to 1.0 will most likely no longer work with eventnet one. (Note, however, that the JAR files of prior versions are still available at [https://github.com/juergenlerner/eventnet/tree/master/jars](https://github.com/juergenlerner/eventnet/tree/master/jars).)
+
 We recall that RHEM effects are specified via a combination of **event network attributes** (explicitly storing specific information about past events and/or exogenous variables) and **event network statistics** (which are the explanatory variables of RHEM and are defined as functions of attributes). There is only a relatively small number of different core types of attributes and statistics. These core types can give rise to a larger variety of RHEM effects by specifying the arguments of attributes and statistics. We start by giving an informal overview of the different effects and provide a more exhaustive discussion of all arguments further below.
 
 ## Overview of effects
