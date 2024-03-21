@@ -20,6 +20,16 @@ The core types of RHEM effects for directed and undirected hyperevents are simil
 
 ## Event network attributes
 
+Event network attributes represent the state of the network by recording selected, specified information on past events. Later RHEM effects are added to the model through hyperedge statistics that are functions of these attributes. Even though this page only discusses RHEM effects, the corresponding hyperedge statistics can be functions of node-level attributes, dyad-level attributes, network-level attributes, and/or hyperedge attributes. For instance, the probability that a group of actors constitutes the participant list of an event (that is, the nodes of a hyperedge) may depend on exogenous actor-level attributes, such as age or gender, which can be represented in eventnet through node-level attributes. 
+
+In general, attributes of all classes can be exogenous (i.e., properties of actors, dyads, or hyperedges that are defined irrespective of any interaction events) or they can be endogenous (attributes depending on the history of past interaction events). Values for both types of attributes are provided to eventnet in a single input file - a CSV file typically having the columns "source", "target", "time", "type", "weight", and "event id" (see the introductory tutorials in the eventnet wiki).
+
+### Common arguments for all attribute classes
+
+Irrespective of their class (node, dyad, network, or hyperedge) and their specific type (see below), attribute specifications in eventnet have the following arguments.
+* A list of **event responses** indicating which types of events in the input file cause an update of the attribute. Each event response has an **event type**, a specification of the initial **value** of the update (which is usually the **event weight**, or 1.0 if no column for event weights is given, but can also be a counter in one of five different **time scales**; choosing a time scale allows, for instance, to record the last event time of a node, dyad, network, or hyperedge), and a list of elementary **functions** (which can be empty) which are applied successively to the initial value before updating. (Event responses for node-level attributes can have a few more arguments, discussed below.)
+* An **update type** which is either `INCREMENT_VALUE_BY` or `SET_VALUE_TO`. The first option (increment) specifies that update values are added to the previous value on the same element (node, dyad, network, or hyperedge) and the second option (set to) specifies that the new value of the attribute is set to the update value, irrespective of the previous value on the same element. (Note that all attributes assume the value 0.0 on elements that have never been updated before.) Setting values to the given update value is often chosen for exogenously defined attributes (for instance, a node-level attribute names "smokes" taking the value 1.0 for smokers and 0.0 for non-smokers). Incrementing values allows, for instance, to count the cumulative number of prior events on nodes, dyads, networks, or hyperedges.
+
 ### Node-level attributes
 
 ### Dyad-level attributes
