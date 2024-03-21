@@ -42,6 +42,13 @@ There are two types of node-level attributes in eventnet.
 
 ### Dyad-level attributes
 
+Dyad-level attributes are used in the specification of RHEM only for the definition of **hyperedge closure statistics** (in future versions of eventnet, also for "hyperedge four-cycle statistics" and "hyperedge neighbor statistics", yet to be implemented). Another thinkable scenario would be to represent dyadic attributes (such as being in a kinship relation or being co-workers) and let these attributes influence the probability to jointly participate in hyperevents. Such effects, however, can be specified by the use of hyperedge attributes (recall that a hyperedge may also contain exactly two nodes), together with **hyperedge subset repetition statistics** (see below).
+
+Eventnet implements three types of dyad-level attributes
+* `DEFAULT_DYAD_LEVEL_ATTRIBUTE` can update the value on a dyad $(i,j)$ due to an event on the same dyad $(i,j)$. Note that dyads in eventnet are always directed and that the value is always updated on the "forward dyad" (from the source to the target). Effects dependent on reverse dyads (such as reciprocation) specify this reversal in the definition of the respective statistic, by setting the direction to `IN`. Similarly, if an effect is "undirected" (for instance, if interaction on a dyad $(i,j)$ are assumed to depend on past interaction from $i$ to $j$ or from $j$ to $i$), statistics can specify this by setting the direction to `SYM`. The default dyad-level attribute has no additional arguments (apart from those common to all attributes).
+* `DYAD_LEVEL_ATTRIBUTE_FROM_UHE` can update values on all pairs of two different nodes $(i,i')_{i\neq i'\in[i_1,\dots,i_k]}$ due to an undirected hyperevent with participants $[i_1,\dots,i_k]$.
+* `DYAD_LEVEL_ATTRIBUTE_FROM_DHE`
+
 ### Network-level attributes
 
 ### Hyperedge attributes
