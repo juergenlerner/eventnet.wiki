@@ -34,6 +34,11 @@ Irrespective of their class (node, dyad, network, or hyperedge) and their specif
 
 ### Node-level attributes
 
+Node-level attributes can be used in the specification of RHEM in three different ways. (1) In **node attribute statistics** which are defined as summary statistics of attribute values over the nodes participating in a hyperevent. (2) To let node properties moderate the effect of "common neighbors" in **hyperedge closure statistics**. (3) To specify which nodes are **at risk** of participating in an event at a given point in time. The third usage applies when defining **observations**, the other two usage scenarios apply in the specification of hyperedge statistics (see below). The first usage scenario could even be replaced by specifying **hyperedge subset repetition statistics** on appropriate hyperedge attributes (note that a hyperedge may also contain just one node so that a hyperedge attribute could mimick a node-level attribute; see further explanation below).
+
+There are two types of node-level attributes in eventnet.
+* `DEFAULT_NODE_LEVEL_ATTRIBUTE` can update values on the source $i$, the target $j$, or both due to an event on the dyad $(i,j)$.
+
 ### Dyad-level attributes
 
 ### Network-level attributes
