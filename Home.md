@@ -4,6 +4,13 @@ To use eventnet, download the file [eventnet-0.5.6.jar](https://github.com/juerg
 
 Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.6.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.6.jar). 
 
+**Pre-release of eventnet one is available** and can be downloaded as [eventnet-1.0-pre.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.0-pre.jar). Eventnet one (Version 1.0 or later) comes with three important changes.
+* The functionality for dyadic relational event models (REM) and for relational hyperevent models (RHEM) is now provided in a single JAR file (`eventnet-1.0-pre.jar` or later).
+* RHEM can now also be specified purely in the graphical user interface (GUI).
+* RHEM effects have been completely reorganized. The number of different core types of RHEM statistics could be reduced but a more efficent use of the arguments of statistics actually provides a much larger variation of possible RHEM effects than in prior versions. Note that because of this reorganization, configuration files from versions prior to 1.0 will most likely no longer work with eventnet one. (Note, however, that the JAR files of prior versions are still available at [https://github.com/juergenlerner/eventnet/tree/master/jars](https://github.com/juergenlerner/eventnet/tree/master/jars).)
+
+RHEM effects available in Version 1.0 or later are exhaustively listed and discussed in the [Reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)). However, users new to eventnet are recommended to first have a look at the more basic tutorials linked below.
+
 ## First steps and tutorials.
 
 A first introduction to eventnet is provided in the [first-steps tutorial](First-steps-(tutorial)).
