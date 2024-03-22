@@ -55,6 +55,12 @@ A network-level attribute defines one single value for the entire network, where
 
 ### Undirected hyperedge attributes
 
+Undirected hyperedge attributes define values on undirected hyperedges, that is, unordered sets of nodes $[i_1,\dots,i_k]$, where the values may change over time. Hyperedge attributes are used in the RHEM effect families repetition and subset repetition. Hyperedge attributes may store information on prior interaction events (e.g., the number of prior events with participant list $[i_1,\dots,i_k]$) but may also represent exogenous properties of nodes, dyads, or larger subsets. For instance, a hyperedge attribute may provide the information which actors are members of the same family, organization, or department. Subset repetition statistics defined on such attributes can then test if members of the same family (organization, department) are likely to co-attend the same events.
+
+There are two types of undirected hyperedge attributes.
+* `DEFAULT_UHE_ATTRIBUTE`
+* `UHE_P_DEGREE_ATTRIBUTE` (rarely used)
+
 ### Directed hyperedge attributes
 
 ## RHEM statistics
