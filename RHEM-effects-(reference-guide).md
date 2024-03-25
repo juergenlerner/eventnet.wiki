@@ -87,10 +87,21 @@ RHEM statistics are the explanatory variables of RHEM, that is, the variables se
 
 ### Hyperedge size
 
-The hyperedge size statistic for undirected hyperedges has the type name `UHE_SIZE_STAT` and gives the number of participating nodes, that is the value $k$ for the hyperevent $(t,[i_1,\dots,i_k])$. Hyperedge size for directed hyperedges has the type name `DHE_SIZE_STAT` and gives the number of source nodes, target nodes, or the sum of the two. `DHE_SIZE_STAT` has one argument.
+Typenames `UHE_SIZE_STAT` and `DHE_SIZE_STAT`. 
+
+The hyperedge size statistic for undirected hyperedges gives the number of participating nodes, that is the value $k$ for the hyperevent $(t,[i_1,\dots,i_k])$. Hyperedge size for directed hyperedges gives the number of source nodes ($k$), target nodes ($\ell$), or the sum of the two ($k+\ell$) for the hyperevent $(t,[i_1,\dots,i_k],[j_1,\dots,j_{\ell}])$. `DHE_SIZE_STAT` has one argument.
 * **endpoint** indicates whether the number of sources (if endpoint is `SOURCE`), targets (if endpoint is `TARGET`), or the sum of the two (if endpoint is _unspecified_) should be returned. 
 
 ### Node attribute statistics
+
+Typenames `UHE_NODE_STAT` and `DHE_NODE_STAT`.
+
+Node attribute statistics aggregate the value of a node-level attribute over the participants, sources, targets, or sources and targets of hyperedges. An **aggregation function** can be specified to indicate how values are aggregated. A specified **na value** is used to indicate missing values. (Nodes with missing values are ignored in the aggregation.) Node attribute statistics have the following arguments, where the argument **endpoint** is only for the directed version (all other arguments are for the directed and undirected version).
+
+* **node attribute name** gives the name of the node-level attribute that should be aggregated.
+* **endpoint** (only for `DHE_NODE_STAT`) takes the values `SOURCE` (aggregation is over source nodes), `TARGET` (aggregation is over target nodes), or is _unspecified_ (aggregation is over source and target nodes). Note that the precise meaning of the latter depends on the specified aggregation function (see below).
+* **na value** a decimal number specifying which value should indicate a "missing value". Missing values are ignored in the aggregation. If no nodes have any non-missing value, the attribute takes a default value, dependent on the specified aggregation function.
+* **aggregation function** specifies the type of function used to aggregate values. The default is `AVERGAGE`: the arithmetic mean of the values over the nodes is taken. 
 
 ### Exact repetition (and exact reciprocation)
 
