@@ -161,4 +161,21 @@ We point out that (undirected and directed) subset repetition statistics can rep
 
 ### Triadic closure
 
+Typenames: `UHE_CLOSURE_STAT` and `DHE_CLOSURE_STAT`.
+
+Triadic closure denotes a large family of RHEM effects around the following pattern. If nodes $i$ and $i'$ have jointly participated in an event and nodes $j$ and $i'$ have also jointly participated in a potentially different event, then $i$ and $j$ are indirectly related over the "third" node $i'$. Given this precondition, if $i$ and $j$ co-participate in a future event, then they "close" the triad comprising $i$, $i'$, and $j$ - an effect that is often denoted as triadic closure. Triadic closure statistics for hyperevent networks aggregate the value of two-paths $i$-$i'$-$j$ over all pairs of nodes $(i,j)$ participating in some way (depending on the setting of some arguments) in an undirected or directed hyperevent (see below)
+
+Triadic closure statistics in hyperevent networks are more lenient (that is, they apply to a larger set of dynamic patterns) than subset repetition of order three or higher. This is because subset repetition of order three requires that all three actors, $i$, $j$, and $i'$, repeatedly co-participate in the same events. In contrast, triadic closure allows that $i$ and $i'$ co-participate in a different prior event than $j$ and $i'$ and that the third node $i'$ does not need to participate in the future event linking $i$ and $j$. 
+
+Formally, triadic closure statistics aggregate values of indirect two-paths $i$-$i'$-$j$, where the two nodes $i$ and $j$ iterate over all participants, sources, targets, or sources and targets of undirected or directed hyperevents. Setting the arguments of triadic closure statistics can specialize this general pattern to several hyperevent effects. Directed closure statistics have an endpoint, allowing to specifiy whether $i$ and $j$ iterate over the sources or targets of a directed hyperevent or whether $i$ iterates over the sources and $j$ iterates over the targets. Two possibly different dyad-level attributes (and associated directions) specify the value of the dyads $(i,i')$ and $(j,i')$. A dyadic function (such as product or minimum) specifies how to combine these two values to a value for the concatenated two-path $i$-$i'$-$j$. An optional node-level attribute may specify how properties of the third actor $i'$ moderates the value of a two-path $i$-$i'$-$j$. Another dyadic function (such as sum or maximum) specifies how to combine the values of several "parallel" two-paths $i$-$i'$-$j$, $i$-$i''$-$j$, when iterating over different "third" actors $i'$, $i''$, etc. Finally, an aggregation function (such as average) specifies how to aggregate the values over all pairs of nodes $(i,j)$. 
+
+`UHE_CLOSURE_STAT` and `DHE_CLOSURE_STAT` have the following type-specific arguments, where **endpoint** only applies to the directed variant and all other arguments apply to directed and undirected triadic closure.
+* **endpoint** (only for `DHE_CLOSURE_STAT`)
+* **dyad-level attribute.1** and associated **direction.1**
+* **dyad-level attribute.2** and associated **direction.2**
+* **function to combine concatenated / serial paths**
+* **node-level attribute**
+* **function to combine parallel paths**
+* **aggregation function**
+
 ### Network (global) statistics
