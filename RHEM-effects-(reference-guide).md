@@ -179,3 +179,10 @@ Formally, triadic closure statistics aggregate values of indirect two-paths $i-i
 * **aggregation function** gives a function aggregating the values for the strength of indirect connections via two-paths over all node pairs $(i,j)$, where $i$ and $j$ iterate over the sets of nodes determined by other arguments, especially the endpoint (see above). The default is `AVERAGE`. However, all other choices for the aggregation function (see the discussion given for the node attribute statistics above) are also supported (irrespective of whether they make sense in a given application). 
 
 ### Network (global) statistics
+
+Typenames: `UHE_NETWORK_STAT` and `DHE_NETWORK_STAT`.
+
+The network statistics return the value of a specified network-level attribute (see above) at the given point in time. The only type-specific argument is
+* **network-level attribute**, giving the name of the attribute providing the values.
+
+Since values are identical for all undirected or directed hyperedges (and may only change over time), values of this statistic cannot be used to explain whether some hyperedges are likely to experience events at a higher or lower rate. However, these statistics could be interacted with other statistics to test whether some RHEM effects are stronger or weaker in certain periods of time (testing "time heterogeneity of effects"). In addition, in a RHEM with a fully specified hazard rate this statistic could explain changes in the baseline (or average) rate over time. 
