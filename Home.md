@@ -1,11 +1,16 @@
 Event network analyzer (eventnet) is a software for the statistical analysis of networks of relational events.
 
-To use eventnet, download the file [eventnet-0.5.6.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-0.5.6.jar) and start the program by double-clicking or via the command `java -jar eventnet-0.5.6.jar`. Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 or higher.
+A **relational event** represents time-stamped interaction ( _who does when what to whom_). Examples include a person sending an message to another person, a Wikipedia user editing a Wikipedia article, a customer buying a certain product, or a country signing an agreement with another country. A **relational hyperevent** represents time-stamped interaction among varying and potentially large numbers of "nodes". Examples include meeting events, team work (e.g., coauthoring of papers), multi-cast or "one-to-many" communication such as email, or papers citing lists of other papers in their references. 
 
-Relational hyperevent models (RHEM) can be analyzed with eventnet.hyper which is an extension of eventnet to events involving any number of actors or nodes. To use eventnet.hyper, download the file [eventnet.hyper-0.6.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet.hyper-0.6.jar). 
+Relational (hyper) event models **R(H)EM** seek to model sequences of such interaction events to uncover or test factors explaining that some nodes interact at a higher rate than others. While the core statistical models are well-established in survival or event-history analysis (e.g., Cox regression) and are implemented in numerous free and commercial statistical software packages, typical explanatory variables of REM and RHEM are novel, network-specific, and sometimes conceptually and computationally demanding to understand and implement. This gap is filled by the eventnet software.
 
-**Pre-release of eventnet one is available** and can be downloaded as [eventnet-1.0-pre.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.0-pre.jar). Eventnet one (Version 1.0 or later) comes with three important changes.
-* The functionality for dyadic relational event models (REM) and for relational hyperevent models (RHEM) is now provided in a single JAR file (`eventnet-1.0-pre.jar` or later).
+To **use eventnet** (for REM and for RHEM), download the file [eventnet-1.0.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.0.jar) and start the program by either of:
+* double-clicking on the JAR file opens the eventnet graphical user interface (GUI)
+* typing the command `java -jar eventnet-x.y.jar` opens the eventnet GUI
+* typing the command `java -jar eventnet-x.y.jar <configuration_filename.xml>`, where `<configuration_filename.xml>` is the name of a file containing a fully specified eventnet configuration, executes this configuration without opening the GUI.
+
+**Eventnet one** (Version 1.0 or later) has been released and comes with three important changes.
+* The functionality for dyadic relational event models (REM) and for relational hyperevent models (RHEM) is now provided in a single JAR file (`eventnet-1.0.jar` or later).
 * RHEM can now also be specified purely in the graphical user interface (GUI).
 * RHEM effects have been completely reorganized. The number of different core types of RHEM statistics could be reduced but a more efficent use of the arguments of statistics actually provides a much larger variation of possible RHEM effects than in prior versions. Note that because of this reorganization, configuration files from versions prior to 1.0 will most likely no longer work with eventnet one. (Note, however, that the JAR files of prior versions are still available at [https://github.com/juergenlerner/eventnet/tree/master/jars](https://github.com/juergenlerner/eventnet/tree/master/jars).)
 
