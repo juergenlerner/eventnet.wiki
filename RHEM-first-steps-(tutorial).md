@@ -72,11 +72,9 @@ Eventnet configurations specify what the software should do with the input data.
 
 ## RHEM configurations (files, events, and time)
 
-The first part specifies one or several input **files** and their formatting. The snippet from `dgg.config.txt` below specifies the location of the single input file `DGG.csv` in the current directory and declares that the output of eventnet should also be written to the current directory.
+In the **files tab** (see below) you can specify the input directory and input file(s), e.g., `DGG.csv`, CSV settings, such as the cell delimiter (`COMMA`) and the output directory.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="800px" alt="files tab" />
-
-The values of the input/output directory, file name(s), cell delimiters, or quote characters can be updated if needed. 
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="500px" alt="files tab" />
 
 The structure of the **events** is specified as in the following snippet.
 ``` XML
