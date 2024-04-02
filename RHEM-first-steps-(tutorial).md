@@ -2,7 +2,7 @@ Relational hyperevent models **(RHEM)** are models for events involving any numb
 
 As an example, using the illustrating data from this tutorial (see the detailed data description below), the image below displays the participants of meeting event number seven in red (circles represent actors, square nodes represent past meeting events). 
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_2mode_07.png" width="800px" alt="files tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_2mode_07.png" width="800px" alt="participants of Event 7 embedded in the network of past events" />
 
 RHEM seek to estimate patterns in such multi-actor event data that might explain, for instance, why is Event 7 co-attended by Evelyn, Theresa, Laura, Frances, Brenda, and Charlotte - rather than by any other combination of actors. A possible explanation is that event attendees of Event 7 partially repeat the participant list of a previous event (Event 2). Thus, these actors already have co-attended an event and might be more likely to do so again. Indeed, RHEM models estimated in this tutorial will rank the probability of the observed participant list of Event 7 far above most alternative participant lists that potentially could have co-attended an event, but did not.
 
@@ -73,15 +73,9 @@ Eventnet configurations specify what the software should do with the input data.
 ## RHEM configurations (files, events, and time)
 
 The first part specifies one or several input **files** and their formatting. The snippet from `dgg.config.txt` below specifies the location of the single input file `DGG.csv` in the current directory and declares that the output of eventnet should also be written to the current directory.
-``` XML
-...
-  <input.files accept=".csv" has.header="true" delimiter="COMMA" quote.char="DOUBLEQUOTE">
-    <input.directory name="."/>
-    <file name="DGG.csv"/>
-  </input.files>
-  <output.directory name="."/>
-...
-```
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="800px" alt="files tab" />
+
 The values of the input/output directory, file name(s), cell delimiters, or quote characters can be updated if needed. 
 
 The structure of the **events** is specified as in the following snippet.
