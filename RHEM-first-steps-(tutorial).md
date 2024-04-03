@@ -127,18 +127,11 @@ that is on February 23, 1936 at midnight (24:00), the value of `prior_events` on
 
 **Dyad-level attribute: prior_events_dyadic**
 
-The dyad-level attribute `prior.events.dyadic` records for each pair of actors, the number of previous events in which both jointly participated (possibly together with further members).
-``` XML
-...
-  <attribute name="prior.events.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_UNDIR_HYPEREVENT" 
-                                        description="number of previous events of the dyad">
-    <attr.update type="INCREMENT_VALUE_BY"/>
-    <event.response event.type="event">
-      <function type="CONSTANT" parameter="1.0"/>
-    </event.response>
-  </attribute>
-```
-This attribute may seem unnecessary since the information on past events is already recorded in the hyperedge attribute `prior.events`. (It is even the case that `prior.events.dyadic` entails an information loss since in some cases it cannot be reconstructed which hyperevents led to given values of the dyadic attribute.) Moreover, the dyadic representation uses more memory than the hyperedge representation. The purpose of `prior.events.dyadic` is purely for computational efficiency, as some hyperedge statistics (mostly the "closure" statistics) can be more efficiently computed, given the dyadic information. 
+The dyad-level attribute `prior_events_dyadic` records for each pair of actors (in both directions), the number of previous events in which both jointly participated (possibly together with further members). The specification of this attribute can be done as shown below. The attribute class is `DYAD_LEVEL`, the attribute type is `DYAD_LEVEL_ATTRIBUTE_FROM_UHE` (that is, a dyad-level attribute that is updated due to undirected hyperedges), all other settings - including the event response to events of type `event` - is exactly as for the hyperedge attribute `prior_events`.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_attribute_dialog_prior_events_dyadic_upper.png" width="600px" alt="attribute dialog upper part" />
+
+This attribute may seem unnecessary since the information on (co-)participation in past events is already recorded in the hyperedge attribute `prior_events`. (It is even the case that `prior_events_dyadic` entails an information loss since in some cases it cannot be reconstructed which hyperevents led to given values of the dyadic attribute.) Moreover, the dyadic representation uses more memory than the hyperedge representation. The purpose of `prior_events_dyadic` is purely for computational efficiency, as some hyperedge statistics (mostly the "closure" statistics) can be more efficiently computed, given the dyadic information. 
 
 ## RHEM configurations (statistics)
 
