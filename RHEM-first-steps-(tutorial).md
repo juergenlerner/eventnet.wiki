@@ -141,7 +141,7 @@ Hyperedge statistics assign values to hyperedges and are the explanatory variabl
 
 The hyperedge statistic `event_size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified in the **statistics dialog** as follows. The class of the statistic is `UHE` ("undirected hyperedge") and its type name is `UHE_SIZE_STAT`. This statistic does not have any other specific settings.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_size.png" width="600px" alt="statistics dialog" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_size.png" width="500px" alt="statistics dialog" />
 
 The size statistic is relevant if the event hyperedge and the matched non-event hyperedges not all have the same size ("unconstrained risk set"; see below), since typically the size of a set of actors (i.e., the number of its members) has a large impact on the probability that this set constitutes the participant list of an event.
 
@@ -151,11 +151,11 @@ The `closure` statistic computes to what extent the members of a hyperedge have 
 
 For this case study, the upper part of the _create statistic dialog_ can be specified as shown below. The closure statistic iterates over all pairs of participants of a hyperedge and for each pair $(i,j)$ it computes the values of two paths $i-i'-j$ over "third actors" $i'$. The name of a dyad-level attribute specifying the value of the "first dyad", connecting the source $i$ with the third actor $i'$, is selected in **dyad attribute 1** (in the current configuration there is just one dyad-level attribute available, namely `prior_events_dyadic`); the direction set to `OUT` means that the directed dyad from the source $i$ to the third actor $i'$ is evaluated. (Since the dyad-level attribute `prior_events_dyadic` results from undirected hyperevents, choosing the direction `IN` wouldn't make any difference in this particular case.) Likewise, the attribute for the "second dyad" from the target $j$ to the third node $i'$ is set in **dyad attribute 2**.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_upper.png" width="600px" alt="statistics dialog" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_upper.png" width="500px" alt="statistics dialog" />
 
-At the bottom of the _create statistic dialog_ one can specify how to combine the values of the two concatenated dyads $(i,i')$ and $(j,i')$; in this case, we take the minimum (`MIN`) of these two values (an alternative would be `PRODUCT`). Moreover, one can specify how to combine the values of "parallel" two paths $i-i'-j$, $i-i''-j$, over different third actors $i',i''$, etc. In this case we add up these values (`SUM`); an alternative would be to take the maximum (`MAX`). Finally, it can be specified how to aggregate the values over the different pairs of participants $(i,j)$ of this hyperedge. The default, which is also chosen here, is to take their mean value (`AVERAGE`). Other options are discussed in the reference guide linked above.
+At the bottom of the _create statistic dialog_ (see below) one can specify how to combine the values of the two concatenated dyads $(i,i')$ and $(j,i')$; in this case, we take the minimum (`MIN`) of these two values (an alternative would be `PRODUCT`). Moreover, one can specify how to combine the values of "parallel" two paths $i-i'-j$, $i-i''-j$, over different third actors $i',i''$, etc. In this case we add up these values (`SUM`); an alternative would be to take the maximum (`MAX`). Finally, it can be specified how to aggregate the values over the different pairs of participants $(i,j)$ of this hyperedge. The default, which is also chosen here, is to take their mean value (`AVERAGE`). Other options are discussed in the reference guide linked above.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_lower.png" width="600px" alt="statistics dialog" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_lower.png" width="500px" alt="statistics dialog" />
 
 
 **Subset repetition / partial repetition**
