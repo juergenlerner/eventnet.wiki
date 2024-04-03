@@ -135,13 +135,17 @@ This attribute may seem unnecessary since the information on (co-)participation 
 
 ## RHEM configurations (statistics)
 
-Hyperedge statistics assign values to hyperedges and are the explanatory variables that may explain why the next event more likely happens on one hyperedge than on another. Hyperedge statistics can be functions of attributes (which might be, depending on the type of the statistic, node-level, dyad-level, hyperedge-level, or network-level attributes) and therefore they can be functions of past events. The values of hyperedge statistics are computed for all hyperedges of observed events - but also for all (possibly: sampled) non-event hyperedges from the risk set. In the example configuration for the DGG data, there are five hyperedge statistics: event size, closure, and subset repetition of order one, two, and three.
+Hyperedge statistics assign values to hyperedges and are the explanatory variables that may explain why the next event more likely happens on one hyperedge than on another. Hyperedge statistics can be functions of attributes (which might be, depending on the type of the statistic, node-level, dyad-level, hyperedge-level, or network-level attributes) and therefore they can be functions of past events. The values of hyperedge statistics are computed for all hyperedges of observed events - but also for all (possibly: sampled) non-event hyperedges from the risk set. In the example configuration for the DGG data, there are five hyperedge statistics: event size, closure, and subset repetition of order one, two, and three. Statistics are defined in the **statistics tab** by clicking on the **create statistic** button or by clicking on the **edit copy** button of a similar statistic (if there is any).
 
-The hyperedge statistic `event.size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified as follows.
-``` XML
-  <statistic name="event.size" type="UNDIR_HYPEREDGE_SIZE_STATISTIC"/>
-```
+**Event size**
+
+The hyperedge statistic `event_size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified in the **statistics dialog** as follows.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_size.png" width="600px" alt="statistics dialog" />
+
 This statistic is relevant if the event hyperedge and the matched non-event hyperedges not all have the same size ("unconstrained risk set"; see below), since typically the size of a set of actors (i.e., the number of its members) has a large impact on the probability that this set constitutes the participant list of an event.
+
+**Triadic closure**
 
 The `closure` statistic computes to what extent the members of a hyperedge have prior events with common third actors. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of this statistic.
 ``` XML
