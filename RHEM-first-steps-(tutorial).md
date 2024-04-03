@@ -98,7 +98,13 @@ The node-level attribute `at_risk` is defined as a function of events of type `a
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_attribute_dialog_at_risk_upper.png" width="600px" alt="attribute dialog upper part" />
 
-The attribute `at_risk` is a node-level attribute of type `DEFAULT_NODE_LEVEL_ATTRIBUTE`. (This is the attribute type for node-level attributes used in the vast majority of applications.)
+The attribute `at_risk` is a node-level attribute of type `DEFAULT_NODE_LEVEL_ATTRIBUTE`. (This is the type for node-level attributes used in the vast majority of applications.) The update type is `SET_VALUE_TO`, which means that values of this attribute are set to (rather than incremented by) the values of events specified in the CSV file. (There are several other possible settings, specifying a decay, threshold values, or other, none of which is used in this example.) Which event types cause an update of this attribute is specified by defining an event response by clicking on the button **add event type** at the bottom. This opens the dialog shown below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_add_event_response_at_risk.png" width="600px" alt="add event response dialog" />
+
+It is specified that the `at risk` attribute gets updated as a response to events of type `add_actor`. The initial value for the update is the event `WEIGHT` (rather than an indicator of time), which is by default equal to `1.0` for events without a specified weight. This initial value gets transformed by the function `CONSTANT` setting the value to `1.0`. Obviously, this function is not needed here since the initial value is already `1.0`. However, this demonstrates how possible events of type `remove_actor` could set the value of the `at_risk` attribute to `0.0`, namely by specifying an event response of which the update value is defined by the function `CONSTANT` with parameter `0.0`. This mechanism could be used to manage a risk set that is changing over time. The **direction** set to `OUT` means that the source node of the event has its value updated. Since the `add_actor` events are given as loops with source equal to target, setting the direction to `IN` would be equivalent. Settings further down in the dialog are not needed in this example. After clicking on the **set** button, the event response is added to the attribute definition, which is shown as follows.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_attribute_dialog_at_risk_lower.png" width="600px" alt="attribute dialog lower part" />
 
 
 The attribute `prior.events` assigns values to undirected hyperedges (attribute class is `UNDIR_HYPER_LEVEL`). For each hyperedge _h_ and each point in time _t_, the attribute counts the number of past events (that is, events that happend strictly before _t_) and whose set of participants are exactly the members of _h_.  
