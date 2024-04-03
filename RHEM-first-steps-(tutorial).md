@@ -139,11 +139,11 @@ Hyperedge statistics assign values to hyperedges and are the explanatory variabl
 
 **Event size**
 
-The hyperedge statistic `event_size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified in the **statistics dialog** as follows.
+The hyperedge statistic `event_size` merely computes the size of the hyperedge (that is, the number of event participants) and is specified in the **statistics dialog** as follows. The class of the statistic is `UHE` ("undirected hyperedge") and its type name is `UHE_SIZE_STAT`. This statistic does not have any other specific settings.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_size.png" width="600px" alt="statistics dialog" />
 
-This statistic is relevant if the event hyperedge and the matched non-event hyperedges not all have the same size ("unconstrained risk set"; see below), since typically the size of a set of actors (i.e., the number of its members) has a large impact on the probability that this set constitutes the participant list of an event.
+The size statistic is relevant if the event hyperedge and the matched non-event hyperedges not all have the same size ("unconstrained risk set"; see below), since typically the size of a set of actors (i.e., the number of its members) has a large impact on the probability that this set constitutes the participant list of an event.
 
 **Triadic closure**
 
