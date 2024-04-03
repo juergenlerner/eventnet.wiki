@@ -90,22 +90,16 @@ It is declared that time is given in date strings following the pattern `yyyy/MM
 
 ## RHEM configurations (attributes)
 
-Attributes record essential information of past events. The set of all attributes represent the state of the network at any time and future events are distributed conditionally on this state. In eventnet for dyadic events and in eventnet, attributes can be specified for nodes, dyads (pairs of nodes), and for the entire network. Additionally, eventnet can specify attributes assigning values to hyperedges (i.e., sets of nodes) of any size. For instance, a hyperedge attribute can assign a different value to the set `{Nora, Helen, Olivia}` than to `{Nora, Helen, Olivia, Flora}`. (Attributes for directed hyperedges are not explained here, but in a later tutorial.)
+Attributes record essential information of past events. The set of all attributes represent the state of the network at any time and future events are distributed conditionally on this state. In eventnet, attributes can be specified for nodes, dyads (pairs of nodes), for the entire network (global attributes), or for hyperedges (i.e., sets of nodes) of any size. For instance, a hyperedge attribute can assign a different value to the set `{Nora, Helen, Olivia}` than to `{Nora, Helen, Flora}`. Attributes for directed hyperedges, that have a set of source nodes and a set of target nodes, are explained in [another tutorial](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). All attributes that can be used to specify RHEM are exhaustively listed and discussed in the [reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)). Here, in this tutorial, we discuss only those needed for the given case study.
 
-In the example configuration we have three different attributes: one binary node-level attribute, one hyperedge attribute, and one dyadic attribute (see below).
+In the example configuration we have three different attributes: a binary node-level attribute, a hyperedge attribute, and a dyad-level attribute (see below).
 
-The node-level attribute `at_risk` is defined as a function of events of type `add_actor` by the snippet below. This attribute indicates when an actor can potentially participate in an event - information that is later used in the definition of the risk set when specifying observations. (In our example, all 18 actors can participate from the beginning to the end of the observation.)
-``` XMX
-...
-  <attribute name="at.risk" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" 
-                            description="binary attribute; one if node can participate">
-    <attr.update type="SET_VALUE_TO"/>
-    <event.response event.type="add_actor" direction="OUT">
-      <function type="CONSTANT" parameter="1.0"/>
-    </event.response>
-  </attribute>
-...
-```
+The node-level attribute `at_risk` is defined as a function of events of type `add_actor` by the snippet below. This attribute indicates when an actor can potentially participate in an event - information that is later used in the definition of the risk set when specifying observations. (In our example, all 18 actors can participate from the beginning to the end of the observation.) The screenshot below shows the upper part of the _create attribute dialog_ for this attribute.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_attribute_dialog_at_risk_upper.png" width="600px" alt="attribute dialog upper part" />
+
+The attribute `at_risk` is a node-level attribute of type `DEFAULT_NODE_LEVEL_ATTRIBUTE`. (This is the attribute type for node-level attributes used in the vast majority of applications.)
+
 
 The attribute `prior.events` assigns values to undirected hyperedges (attribute class is `UNDIR_HYPER_LEVEL`). For each hyperedge _h_ and each point in time _t_, the attribute counts the number of past events (that is, events that happend strictly before _t_) and whose set of participants are exactly the members of _h_.  
 ``` XML
