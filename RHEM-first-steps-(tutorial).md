@@ -74,20 +74,19 @@ Eventnet configurations specify what the software should do with the input data.
 
 In the **files tab** (see below) you can specify the input directory and input file(s), e.g., `DGG.csv`, CSV settings, such as the cell delimiter (`COMMA`) and the output directory. 
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="500px" alt="files tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="600px" alt="files tab" />
 
 The **events tab** tells which event component can be found in which column of the CSV file; see the following screenshot.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_events_tab.png" width="500px" alt="events tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_events_tab.png" width="600px" alt="events tab" />
 
 As indicated above, the only aspect of this part of the configuration that is different for hyperevents, than for dyadic events, is that the component `EVENT_INTERVAL_ID` has to be mapped to the column specifying which rows belong to the same event (in our example it is the column `event_index_chronologic` - but `time` would do as well since in this example, event times are unique). The event participants (the identifiers of the nodes that are part of the event's hyperedge) are given in the column `participant` to which we map the components `SOURCE` and `TARGET`. It may seem counterintuitive that undirected hyperevents should have sources or targets (actually they don't; all participants of one hyperevent are treated equally). This somewhat unfortunate naming just appears because the same software can also be used for directed hyperevents (or directed dyadic events) in which there is a distinction between sources and targets. So, for specifying undirected hyperevents we just map the `SOURCE` and `TARGET` to the same column (`participant`). Further down in the events tab it is declared that we analyze a one-mode network. (Actually, only directed hyperevents can be multi-mode where sources and targets are from different sets.) As explained above in our file we have two event types (`event` and `add_actor`), both of which have to admit loops (since sources and targets are identical). Another event component that is in frequent use (but not used in this example) is `WEIGHT`. As for dyadic events, an event weight is a numeric value associated with a given event. An example of an event weight for meeting events would be "duration"; for co-authoring events (i.e., published papers) the number of citations of the paper would be another example for the weight component.
 
-Finally, the settings regarding **time** are specified in the following XML element.
-``` XML
-  <time time.format.type="DATE_TIME" interval.type="TIME" time.unit="1" 
-        calendar.time.unit="DAY" date.format.pattern="yyyy/MM/dd"/>
-```
-The element declares that time is given in date strings following the pattern `yyyy/MM/dd` (four digits for the year, followed by a slash, followed by up to two digits for the month, followed by a slash, followed by up to two digits for the day). See [https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for an exhaustive explanation of date format patterns. The value of the field `interval.type` declares which events are considered as simultaneous. In this case events with the same event time (i.e., events that happen on the same day) are considered simultaneous. Note, however, that in this example data there are no different events happening on the same day, so that `interval.type="EVENT_INTERVAL"` would specify the identical model.
+The settings in the **time tab** are specified as shown below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_time_tab.png" width="600px" alt="time tab" />
+
+It is declared that time is given in date strings following the pattern `yyyy/MM/dd` (four digits for the year, followed by a slash, followed by up to two digits for the month, followed by a slash, followed by up to two digits for the day). See [https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) for an exhaustive explanation of date format patterns. The value of the field `interval.type` declares which events are considered as simultaneous. In this case events with the same event time (i.e., events that happen on the same day) are considered simultaneous. Note, however, that in this example data there are no different events happening on the same day, so that setting `interval.type` to `EVENT_INTERVAL` would specify the identical model.
 
 ## RHEM configurations (attributes)
 
