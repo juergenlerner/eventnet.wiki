@@ -147,14 +147,18 @@ The size statistic is relevant if the event hyperedge and the matched non-event 
 
 **Triadic closure**
 
-The `closure` statistic computes to what extent the members of a hyperedge have prior events with common third actors. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of this statistic.
-``` XML
-  <statistic name="closure" type="UNDIR_HYPEREDGE_CLOSURE111_FROM_DYAD_ATTR_STATISTIC" 
-             dyad.attr.name.1="prior.events.dyadic">
-    <function.combine.parallel type="SUM"/>
-    <function.combine.serial type="MIN"/>
-  </statistic>
-```
+The `closure` statistic computes to what extent the members of a hyperedge have prior events with common third actors. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the definition and an illustration of this statistic. All arguments to define variants of the closure statistic are exhaustively discussed in the [reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)#triadic-closure).
+
+For this case study, the upper part of the _create statistic dialog_ can be specified as shown below. The closure statistic iterates over all pairs of participants of a hyperedge and for each pair $(i,j)$ it computes the values of two paths $i-i'-j$ over "third actors" $i'$. The name of a dyad-level attribute specifying the value of the "first dyad", connecting the source $i$ with the third actor $i'$, is selected in **dyad attribute 1** (in the current configuration there is just one dyad-level attribute available, namely `prior_events_dyadic`); the direction set to `OUT` means that the directed dyad from the source $i$ to the third actor $i'$ is evaluated. (Since the dyad-level attribute `prior_events_dyadic` results from undirected hyperevents, choosing the direction `IN` wouldn't make any difference in this particular case.) Likewise, the attribute for the "second dyad" from the target $j$ to the third node $i'$ is set in **dyad attribute 2**.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_upper.png" width="600px" alt="statistics dialog" />
+
+At the bottom of the _create statistic dialog_ one can specify how to combine the values of the two concatenated dyads $(i,i')$ and $(j,i')$; in this case, we take the minimum (`MIN`) of these two values (an alternative would be `PRODUCT`). Moreover, one can specify how to combine the values of "parallel" two paths $i-i'-j$, $i-i''-j$, over different third actors $i',i''$, etc. In this case we add up these values (`SUM`); an alternative would be to take the maximum (`MAX`). Finally, it can be specified how to aggregate the values over the different pairs of participants $(i,j)$ of this hyperedge. The default, which is also chosen here, is to take their mean value (`AVERAGE`). Other options are discussed in the reference guide linked above.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_statistics_dialog_closure_lower.png" width="600px" alt="statistics dialog" />
+
+
+**Subset repetition / partial repetition**
 
 Finally, subset repetition is a family of statistics measuring to what extent subsets of actors have previous joint events. These statistics can model whether there is a tendency for partial repetition of participant lists. See [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) for the precise definition and an illustration of these statistics. In the example configuration there are three statistics for subset repetition of order one, two, and three.
 ``` XML
