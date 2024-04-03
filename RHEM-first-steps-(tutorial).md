@@ -72,28 +72,15 @@ Eventnet configurations specify what the software should do with the input data.
 
 ## RHEM configurations (files, events, and time)
 
-In the **files tab** (see below) you can specify the input directory and input file(s), e.g., `DGG.csv`, CSV settings, such as the cell delimiter (`COMMA`) and the output directory.
+In the **files tab** (see below) you can specify the input directory and input file(s), e.g., `DGG.csv`, CSV settings, such as the cell delimiter (`COMMA`) and the output directory. 
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_files_tab.png" width="500px" alt="files tab" />
 
-The structure of the **events** is specified as in the following snippet.
-``` XML
-...
-  <event.components>
-    <component name="SOURCE" column.name="participant"/>
-    <component name="TARGET" column.name="participant"/>
-    <component name="TIME" column.name="time"/>
-    <component name="TYPE" column.name="event_type"/>
-    <component name="EVENT_INTERVAL_ID" column.name="event_index_chronologic"/>
-  </event.components>
-  <network.mode is.multimode="false"/>
-  <event.types>
-    <type name="event" implied="false" admits.loops="true"/>
-    <type name="add_actor" implied="false" admits.loops="true"/>
-  </event.types>
-...
-```
-As indicated above, the only aspect of this part of the configuration that is different for hyperevents, than for dyadic events, is that the component `EVENT_INTERVAL_ID` has to be mapped to the column specifying which rows belong to the same event (in our example it is the column `event_index_chronologic` - but `time` would do as well since in this example, event times are unique). The event participants (the identifiers of the nodes that are part of the event's hyperedge) are given in the column `participant` to which we map the components `SOURCE` and `TARGET`. It may seem counterintuitive that undirected hyperevents should have sources or targets (actually they don't; all participants of one hyperevent are treated equally). This somewhat unfortunate naming just appears because the same software can also be used for directed hyperevents (or directed dyadic events) in which there is a distinction between sources and targets. So, for specifying undirected hyperevents just map the `SOURCE` and `TARGET` to the same column. The setting `<network.mode is.multimode="false"/>` declares that we analyze a one-mode network. (Actually, only directed hyperevents can be multi-mode where sources and targets are from different sets.) As explained above in our file we have two event types (`event` and `add_actor`), both of which have to admit loops (since sources and targets are identical). Another event component that is in frequent use (but not used in this example) is `WEIGHT`. As for dyadic events, an event weight is a numeric value associated with a given event. An example of an event weight for meeting events would be "duration"; for co-authoring events (i.e., published papers) the number of citations of the paper would be another example for the weight component.
+The **events tab** tells which event component can be found in which column of the CSV file; see the following screenshot.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_events_tab.png" width="500px" alt="events tab" />
+
+As indicated above, the only aspect of this part of the configuration that is different for hyperevents, than for dyadic events, is that the component `EVENT_INTERVAL_ID` has to be mapped to the column specifying which rows belong to the same event (in our example it is the column `event_index_chronologic` - but `time` would do as well since in this example, event times are unique). The event participants (the identifiers of the nodes that are part of the event's hyperedge) are given in the column `participant` to which we map the components `SOURCE` and `TARGET`. It may seem counterintuitive that undirected hyperevents should have sources or targets (actually they don't; all participants of one hyperevent are treated equally). This somewhat unfortunate naming just appears because the same software can also be used for directed hyperevents (or directed dyadic events) in which there is a distinction between sources and targets. So, for specifying undirected hyperevents we just map the `SOURCE` and `TARGET` to the same column (`participant`). Further down in the events tab it is declared that we analyze a one-mode network. (Actually, only directed hyperevents can be multi-mode where sources and targets are from different sets.) As explained above in our file we have two event types (`event` and `add_actor`), both of which have to admit loops (since sources and targets are identical). Another event component that is in frequent use (but not used in this example) is `WEIGHT`. As for dyadic events, an event weight is a numeric value associated with a given event. An example of an event weight for meeting events would be "duration"; for co-authoring events (i.e., published papers) the number of citations of the paper would be another example for the weight component.
 
 Finally, the settings regarding **time** are specified in the following XML element.
 ``` XML
