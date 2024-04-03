@@ -110,31 +110,22 @@ It is specified that the `at risk` attribute gets updated as a response to event
 
 **Hyperedge attribute: prior_events**
 
-The attribute `prior_events` assigns values to undirected hyperedges (attribute class is `UNDIR_HYPER_LEVEL`). For each hyperedge _h_ and each point in time _t_, the attribute counts the number of past events (that is, events that happend strictly before _t_) and whose set of participants are exactly the members of _h_.  
-``` XML
-...
-  <attribute name="prior.events" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" 
-                                 description="number of previous events of the hyperedge">
-    <attr.update type="INCREMENT_VALUE_BY"/>
-    <event.response event.type="event">
-      <function type="CONSTANT" parameter="1.0"/>
-    </event.response>
-  </attribute>
-...
-```
-To provide an examples, right after the first event
+The attribute `prior_events` assigns values to undirected hyperedges (attribute class is `UNDIR_HYPER_LEVEL` and the attribute type is `DEFAULT_UHE_ATTRIBUTE`, which is the usual attribute type for undirected hyperedges in the vast majority of cases). For each hyperedge _h_ and each point in time _t_, the attribute counts the number of past events (that is, events that happend strictly before _t_) and whose set of participants are exactly the members of _h_.  This attribute is specified as shown in the following dialog.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_attribute_dialog_prior_events_upper.png" width="600px" alt="attribute dialog upper part" />
+
+Besides having a different attribute class and type than the node-level attribute `at_risk`, the hyperedge attribute `prior_events` has the update type `INCREMENT_VALUE_BY`, which means that the update value defined in an event response gets added to the current attribute value on the same hyperedge. This results in counting the number of events on hyperedges. Settings in the event response dialog are very similar to those for the `at_risk` attribute - the important difference being that `prior_events` respond to events of type `event`. 
+
+To provide an example of the functioning of this attribute, right after the first event
 ```
 1,11,1936/2/23,Nora,event
 1,11,1936/2/23,Helen,event
 1,11,1936/2/23,Olivia,event
 1,11,1936/2/23,Flora,event
 ```
-that is on February 23, 1936 at midnight (24:00), the value of `prior.events` on the hyperedge `{Nora, Helen, Olivia, Flora}` jumps from zero to one - and stays there since this event is never exactly repeated (the number of repeated events on the same hyperedge would be added up). Hyperedge attributes can also have a time decay - similar to all other classes of attributes, compare [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)) - which could be used to let events that happened in the more distant past have a weaker influence on current new events. For instance, a decay with a half-life of seven days could be specified as follows.
-``` XML
-...
-    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="7.0"/>
-...
-```
+that is on February 23, 1936 at midnight (24:00), the value of `prior_events` on the hyperedge `{Nora, Helen, Olivia, Flora}` jumps from zero to one - and stays there since this event is never exactly repeated (the number of repeated events on the same hyperedge would be added up). Hyperedge attributes can also have a time decay - similar to all other classes of attributes, compare [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)) - which could be used to let events that happened in the more distant past have a weaker influence on current new events. 
+
+**Dyad-level attribute: prior_events_dyadic**
 
 The dyad-level attribute `prior.events.dyadic` records for each pair of actors, the number of previous events in which both jointly participated (possibly together with further members).
 ``` XML
