@@ -1,8 +1,8 @@
-You tried to apply eventnet (or eventnet.hyper) in your own project, or just to repeat the illustrative analyses from the tutorials, **but it did not work.**
+You tried to apply eventnet in your own project, or just to repeat the illustrative analyses from the tutorials, **but it did not work.**
 
 This page tries to go systematically over typical problems and tries to suggest solutions. 
 
-For most parts of this page we use "eventnet" and "eventnet.hyper" interchangeably. We point out explicitly when we refer to a specific one of these two versions of the software. We assume that you are at least familiar with the [first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/First-steps-(tutorial)), or with the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)) if your interest is in applying RHEM.
+We assume that you are at least familiar with the [first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/First-steps-(tutorial)), or with the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)) if your interest is in applying RHEM.
 
 ## Recommendation: start eventnet from the command line
 
@@ -28,11 +28,11 @@ If your computer is administrated by someone else (e.g., system administrator), 
 
 ## Starting eventnet
 
-Once the points above have been solved, it should be possible that you start eventnet. The command `java -jar eventnet-x.y.jar` or `java -jar eventnet.hyper-x.y.jar` (where "x.y" is to be replaced by the version number of the jar file) should open the eventnet graphical user interface (GUI). If this succeeds, the remaining errors are likely due to problems with reading/writing/locating files, formatting of the input data (CSV file), or with misspecification of the eventnet configuration.
+Once the points above have been solved, it should be possible that you start eventnet. The command `java -jar eventnet-x.y.jar` (where "x.y" is to be replaced by the version number of the jar file) should open the eventnet graphical user interface (GUI). If this succeeds, the remaining errors are likely due to problems with reading/writing/locating files, formatting of the input data (CSV file), or with misspecification of the eventnet configuration.
 
 ## Processing an eventnet configuration
 
-We assume now that you can open the eventnet GUI. Processing a configuration can be started either by loading a configuration file in the GUI (or putting together the configuration in the GUI from scratch) and clicking on the **process** button, or from a command line with a command like `java -jar eventnet-x.y.jar <configuration_filename>`. These two ways are essentially equivalent (please still start the GUI from a command line with `java -jar eventnet-x.y.jar` to get more detailed error messages, as discussed above). The problems discussed below may appear when processing an example configuration from the tutorials, or when processing your own configuration.
+We assume now that you can open the eventnet GUI. Processing a configuration can be started either by loading a configuration file in the GUI (or putting together the configuration in the GUI from scratch) and clicking on the **process** button, or from a command line with a command like `java -jar eventnet-x.y.jar <configuration_filename>`, where the latter option is preferred to get more detailed error messages, if any. The problems discussed below may appear when processing an example configuration from the tutorials, or when processing your own configuration.
 
 The following symptoms may indicate that something does not work properly.
 * (1) The configuration file cannot be loaded into the GUI.
@@ -56,7 +56,7 @@ An eventnet configuration is written in XML, however, the filename suffix does n
 
 Such a configuration file (with the suffix `.txt`) can be opened and edited with word processing software. However, it must not be saved in a formatted document format (such as `.docx`, `.odt`, etc) but it must be saved as plain text file (`.txt`). I use a text editor called [Emacs](https://www.gnu.org/software/emacs/) (available for all common operating systems) to open, read, edit, and save eventnet configuration files, which works fine and can even recognize and highlight formatting errors in XML files (provided that the filename suffix is `.xml`).
 
-XML has a specific syntax which is too complex to be discussed here. If the configuration file is not wellformed, it cannot be opened or processed in eventnet. This will be revealed in an error message in the console from which you execute the command `java -jar eventnet-x.y.jar <configuration_filename>`. In will also result in an error message in the console if you open the (malformed) configuration file in the eventnet GUI - provided that you've started the GUI via `java -jar eventnet-x.y.jar` (not by double-clicking on the JAR file).
+XML has a specific syntax which is too complex to be discussed here. If the configuration file is not wellformed, it cannot be opened or processed in eventnet. This will be revealed in an error message in the console from which you execute the command `java -jar eventnet-x.y.jar <configuration_filename>`. If this happens, we recommend to edit eventnet configurations in the GUI and then save them to a file - which will produced wellformed XML. Editing an XML configuration file in an editor is never really needed (although it might be faster when creating very large and complex configurations).
 
 ## Directories and files
 
