@@ -173,7 +173,7 @@ Eventnet implements yet other statistics for hyperevents than those listed above
 
 Finally, observations specify which hyperedges are considered in the analysis by imposing conditions on events and by specifying the risk set, that is the set of hyperedges that could potentially constitute the participant lists of events. The example configuration for the DGG data specifies two observations, the first conditioning on the size of observed events, the second considering the unconstrained risk set.
 
-The two screenshots below show how to specify the conditional-size observation. This observation is named `EVENTS_CONDITIONAL_SIZE` and has the type `COND_SIZE_UHE_OBS`. It considers events that have the type `event` (not the other event type `add_actor`) and - notably - **unchecks the box apply case-control sampling**, which is very uncommon and only possible because of the small data size (see below). 
+The two screenshots below show how to specify the conditional-size observation. This observation is named `EVENTS_CONDITIONAL_SIZE` and has the type `COND_SIZE_UHE_OBS`. It considers events that have the type `event` (not the other event type `add_actor`) and - notably - **unchecks the box _apply case-control sampling_**, which is very uncommon and only possible because of the small data size (see below). 
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/DGG_tutorial_obs_cond_size_upper.png" width="600px" alt="observations dialog" />
 
@@ -189,10 +189,9 @@ Once a configuration for eventnet has been created, it can be processed, either 
 
 Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
 
-
 ## Fitting RHEM with R
 
-Once the statistics table/s has/have been computed by eventnet, RHEM parameters can be estimated with standard statistical software for event data. In the following we use the **survival** package in the [R software for statistical computing](https://cran.r-project.org/).
+Once the statistics table has been computed by eventnet, RHEM parameters can be estimated with standard statistical software for event data. In the following we use the **survival** package in the [R software for statistical computing](https://cran.r-project.org/).
 
 First we attach the library `survival` which contains the function `coxph` to fit Cox Proportional Hazard models (the library has to be installed first which has to be done only once for a given R installation). The library `texreg` is not necessary - but provides functions to display parameter tables conveniently.
 ``` R
@@ -203,7 +202,7 @@ First we attach the library `survival` which contains the function `coxph` to fi
 ## package for survial analysis
 library(survival)
 
-## package for nice formatting of parameter tables
+## package for formatting of parameter tables
 library(texreg)
 ```
 We then read the table for the **conditional-size RHEM** and fit the model via the `coxph` function. In conditional-size RHEM an observed hyperevent is only compared to non-event hyperedges of the same size. For instance, if the first events contains the four actors Nora, Helen, Olivia, and Flora, then the model effectively seeks to explain why this event happend on the hyperedge `{Nora, Helen, Olivia, Flora}` but not on the alternative hyperedges (possible alternative participant lists for the first event) `{Nora, Helen, Olivia, Ruth}`, `{Nora, Helen, Laura, Ruth}`, etc. Thus, the hyperedge of the observed event is compared with all `choose(18,4)=3,060` subsets of size four of the 18 actors. Conditional-size RHEM can be interpreted in the way that actors compete for participation in events. For instance, Flora is more likely than Ruth to co-participate in an event with Nora, Helen, and Olivia, etc. 
@@ -217,30 +216,30 @@ setwd("<eventnet output directory>")
 events.cond <- read.csv("DGG_EVENTS_CONDITIONAL_SIZE.csv")
 
 ## fit the RHEM 
-model.cond.size <- coxph(Surv(time = rep(1,dim(events.cond)[1]), event = events.cond$IS_OBSERVED) ~ 
-                      individual.activity 
-                    + dyadic.shared.activity 
-                    + triadic.shared.activity 
+model.cond.size <- coxph(Surv(time = rep(1,nrow(events.cond)), event = events.cond$IS_OBSERVED) ~ 
+                      individual_activity 
+                    + dyadic_shared_activity 
+                    + triadic_shared_activity 
                     + closure
                     + strata(TIME)
                     , data = events.cond)
 print(summary(model.cond.size))
 ```
-The response variable of the CoxPH model is a `Surv` object: `Surv(time = rep(1,dim(events.cond)[1]), event = events.cond$IS_OBSERVED)`. The argument `event` is set to the binary variable `IS_OBSERVED` which indicates whether the respective row in the table corresponds to one of the 14 events in our data (value equal to one) or to one of the non-event hyperedges (value equal to zero). The argument `time` gives the so-called "follow-up time" (how long have individuals been observed until they either experience the event or get censored). This argument matters only very little for RHEM fitted with `coxph` since the "follow-up time" for each observed event is equal to all its associated non-events (all those hyperedges are "observed" starting from the time of the last event until the time of this observed event) and, thus, can all be assigned the same value. Since a `coxph` model does not estimate the "baseline intensity" but only the relative increase, it does not matter whether this value is one (as in the example above) or any other value. 
+The response variable of the CoxPH model is a `Surv` object: `Surv(time = rep(1,nrow(events.cond)), event = events.cond$IS_OBSERVED)`. The argument `event` is set to the binary variable `IS_OBSERVED` which indicates whether the respective row in the table corresponds to one of the 14 events in our data (value equal to one) or to one of the non-event hyperedges (value equal to zero). The argument `time` gives the so-called "follow-up time" (how long have individuals been observed until they either experience the event or get censored). This argument matters only very little for RHEM fitted with `coxph` since the "follow-up time" for each observed event is equal to all its associated non-events (all those hyperedges are "observed" starting from the time of the last event until the time of this observed event) and, thus, can all be assigned the same value. Since a `coxph` model does not estimate the "baseline intensity" but only the relative increase due to explanatory variables, it does not matter whether this value is one (as in the example above) or any other value. 
 
-The right-hand side of the formula lists the names of the statistics that we want to include in the model (sub-models can be specified by dropping one or several of those names) and it contains the important argument `strata(TIME)`. The `strata` argument tells the `coxph` function which events are matched with which non-event hyperedges. In this case events and non-events are matched if they have the same time stamp. In general, the matching variable (`TIME` in this example) is typically the same as the variable defining which events are considered as simultaneous which has been done by the argument `interval.type="TIME"` when specifying the time settings in the eventnet configuration (see above). 
+The right-hand side of the formula lists the names of the statistics that we want to include in the model (sub-models can be specified by dropping one or several of those names) and it contains the important argument `strata(TIME)`. The `strata` argument tells the `coxph` function which events are matched with which non-event hyperedges. In this case events and non-events are matched if they have the same time stamp. 
 
-Fitting RHEM with unconstrained risk set (that is, comparing an observed event with all subsets of actors of any size) is very similar. The only two differences are that we read the table from a different file and that we additionally include the explanatory variable `event.size` (the latter cannot be  included in conditional-size models since the size of every observed event matches the size of all of its associated non-events).
+Fitting RHEM with unconstrained risk set (that is, comparing an observed event with all subsets of actors of any size) is very similar. The only two differences are that we read the table from a different file and that we additionally include the explanatory variable `event_size` (the latter cannot be  included in conditional-size models since the size of every observed event matches the size of all of its associated non-events).
 ``` R
 ## read the events from the unconstrained-size RHEM
 events.unconstr <- read.csv("DGG_EVENTS_UNCONSTRAINED_SIZE.csv")
 
 ## fit the RHEM 
-model.unconstr <- coxph(Surv(time = rep(1,dim(events.unconstr)[1]), event = events.unconstr$IS_OBSERVED) ~ 
-                          event.size
-                        + individual.activity 
-                        + dyadic.shared.activity 
-                        + triadic.shared.activity 
+model.unconstr <- coxph(Surv(time = rep(1,nrow(events.unconstr)), event = events.unconstr$IS_OBSERVED) ~ 
+                          event_size
+                        + individual_activity 
+                        + dyadic_shared_activity 
+                        + triadic_shared_activity 
                         + closure
                         + strata(TIME)
                         , data = events.unconstr)
@@ -260,11 +259,11 @@ This produces the following output.
 =================================================================
                          conditional-size    unconstrained       
 -----------------------------------------------------------------
-individual.activity          -4.11 (1.76) *       -2.64 (1.10) * 
-dyadic.shared.activity        8.33 (3.67) *        4.52 (1.54) **
-triadic.shared.activity      -0.68 (2.17)          1.41 (1.01)   
+individual_activity          -4.11 (1.76) *       -2.64 (1.10) * 
+dyadic_shared_activity        8.33 (3.67) *        4.52 (1.54) **
+triadic_shared_activity      -0.68 (2.17)          1.41 (1.01)   
 closure                      -0.52 (0.26) *       -0.37 (0.21) . 
-event.size                                        -0.21 (0.15)   
+event_size                                        -0.21 (0.15)   
 -----------------------------------------------------------------
 AIC                         210.45               284.15          
 Num. events                  14                   14             
@@ -274,7 +273,7 @@ Num. obs.                207978              3670016
 ```
 In this case the findings from the conditional-size RHEM are qualitatively very similar to those of the RHEM with unconstrained risk set. (This, however, is rather rare and is probably due to the fact that events involving about half of the actors, that is, events with about nine participants, are rather normal in the DGG data. In larger networks, small events will typically be strongly over-represented. In general, [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001) recommend to use conditional-size RHEM - although the issue is certainly far from being settled.)
 
-Concretely, we find that `individual.activity` is associated with a significantly negative parameters. This finding has to be interpreted together with the positive parameter of `dyadic.shared.activity`. If a group of actors has a history of prior joint events (such as `{Nora, Helen, Olivia, Flora}` after the first event), then they become more inclined to co-participate in future events with members of that group - but they become less inclined to co-participate in future events with actors with which they do not have a history of joint event attendance. This re-inforcement of dense groups agrees with a qualitative, visual analysis of the data (see for instance the visualization of the evolving network linked from [https://github.com/juergenlerner/eventnet/tree/master/data/dgg](https://github.com/juergenlerner/eventnet/tree/master/data/dgg)) which suggests that participant lists of events are often partially repeated and that the whole network leads to the formation of two dense groups (although with blurred boundaries). The parameter of `triadic.shared.activity` is not significantly different from zero - a finding which is probably due to the small number of events.
+Concretely, we find that `individual_activity` is associated with a significantly negative parameters. This finding has to be interpreted together with the positive parameter of `dyadic_shared_activity`. If a group of actors has a history of prior joint events (such as `{Nora, Helen, Olivia, Flora}` after the first event), then they become more inclined to co-participate in future events with members of that group - but they become less inclined to co-participate in future events with actors with which they do not have a history of joint event attendance. This re-inforcement of dense groups agrees with a qualitative, visual analysis of the data (see for instance the visualization of the evolving network linked from [https://github.com/juergenlerner/eventnet/tree/master/data/dgg](https://github.com/juergenlerner/eventnet/tree/master/data/dgg)) which suggests that participant lists of events are often partially repeated and that the whole network leads to the formation of two dense groups (although with blurred boundaries). The parameter of `triadic_shared_activity` is not significantly different from zero - a finding which is probably due to the small number of events.
 
 The parameter associated with `closure` is significantly negative (although only significant at the 10% level in the unconstrained RHEM). As discussed in  [Lerner et al. (2021)](https://doi.org/10.1016/j.socnet.2021.04.001), negative closure together with a positive effect of prior shared events can explain the emergence of overlapping, dense groups that do not merge over time. (In contrast, positive closure would imply that overlapping groups have a tendency to merge.)
 
