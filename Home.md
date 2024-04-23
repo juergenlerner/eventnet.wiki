@@ -9,6 +9,9 @@ To **use eventnet** (for REM and for RHEM), download the file [eventnet-1.1.jar]
 * typing the command `java -jar eventnet-x.y.jar` opens the eventnet GUI
 * typing the command `java -jar eventnet-x.y.jar <configuration_filename.xml>`, where `<configuration_filename.xml>` is the name of a file containing a fully specified eventnet configuration, executes this configuration without opening the GUI.
 
+Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 (JRE version 1.8) or higher. An alternative to the JRE by Oracle is the [Eclipse Temurin JRE](https://adoptium.net/temurin/releases/).
+
+
 **Eventnet one** (Version 1.0 or later) comes with three important changes.
 * The functionality for dyadic relational event models (REM) and for relational hyperevent models (RHEM) is now provided in a single JAR file (`eventnet-1.0.jar` or later).
 * RHEM can now also be specified purely in the graphical user interface (GUI).
