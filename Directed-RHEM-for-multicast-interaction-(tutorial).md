@@ -93,10 +93,9 @@ Clicking on the **learn event types from file** button fills the first column of
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_events_tab_lower.png" width="600px" alt="events tab" />
 
-In the Enron email data, time is given as integers (representing seconds). However, since time resolution is by the minute, we define a time unit to be 60 (seconds).
-``` XML
-  <time time.format.type="INTEGER" interval.type="EVENT_INTERVAL" time.unit="60"/>
-```
+In the Enron email data, **time** is given as integers (representing seconds). However, since time resolution is by the minute, we define a **time unit** to be 60 (seconds). The **event interval type** is set to `EVENT_INTERVAL`, which implies that each hyperevent is assumed to happen on its own - even if another hyperevent has the same time stamp. (This happens in only a few cases in the enron data so that simultaneous events can be ignored.) See a screenshot of the **time tab** below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_time_tab.png" width="600px" alt="time tab" />
 
 ## RHEM configurations (attributes)
 
