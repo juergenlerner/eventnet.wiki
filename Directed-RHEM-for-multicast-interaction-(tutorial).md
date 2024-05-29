@@ -87,24 +87,12 @@ In the **events tab**, we map the event component `SOURCE` to the column `sender
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_events_tab_upper.png" width="600px" alt="events tab" />
 
-The email communication network is a one-mode network (senders and receivers belong to the same set of nodes), which also mean that node set names do not have to be specified. 
+The email communication network is a one-mode network (senders and receivers belong to the same set of nodes), which also means that node set names do not have to be specified. 
 
 Clicking on the **learn event types from file** button fills the first column of the table in the lower part of the **events tab**. Source node sets and target node sets do not have to be specified (since it is a one-mode network). In the last column (**allow loops**) we check the box of all event types except `email` (see the screenshot below). Indeed, events of type `email` indicate which sender sends a message to which receivers and in the enron data a sender never sends an email to herself. All other event types are dummy events, setting the values of node-level attributes, where the id of the node whose values are to be set are given in the `SOURCE` and `TARGET` fields, implying that the event types have to admit loops.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_events_tab_lower.png" width="600px" alt="events tab" />
 
-``` XML
-  <network.mode is.multimode="false"/>
-  <event.types>
-    <type name="is.senior" implied="false" admits.loops="true"/>
-    <type name="is.in.Trading" implied="false" admits.loops="true"/>
-    <type name="is.female" implied="false" admits.loops="true"/>
-    <type name="is.in.Legal" implied="false" admits.loops="true"/>
-    <type name="department" implied="false" admits.loops="true"/>
-    <type name="email" implied="false" admits.loops="false"/>
-    <type name="add.actor" implied="false" admits.loops="true"/>
-  </event.types>
-```
 In the Enron email data, time is given as integers (representing seconds). However, since time resolution is by the minute, we define a time unit to be 60 (seconds).
 ``` XML
   <time time.format.type="INTEGER" interval.type="EVENT_INTERVAL" time.unit="60"/>
