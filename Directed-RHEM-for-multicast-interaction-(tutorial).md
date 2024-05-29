@@ -75,7 +75,7 @@ The R code file [`enron_preprocess.R`](https://github.com/juergenlerner/eventnet
 
 ## Differences to configurations for undirected RHEM
 
-In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). One notable difference is that for directed RHEM the event components `SOURCE` and `TARGET`, specified in the **events** tab, map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
+In the first part of a configuration for directed RHEM there are few differences to configurations for undirected RHEM, discussed in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). One notable difference is that for directed RHEM the event components `SOURCE` and `TARGET`, specified in the **events tab**, map to different columns in the input CSV file since there is a distinction between the sources of events and the targets of events. (Recall that when specifying configurations for undirected RHEM, the components `SOURCE` and `TARGET` typically map to the same column giving the participant of the undirected hyperevent.) Other major differences are that attributes, statistics, and observations for directed hyperevents are different from their counterparts for undirected hyperevents. In fact, there are many more possibilities for directed hyperevents.
 
 In the following we provide details on the configuration for the Enron email data, serving as an example for directed RHEM.
 
@@ -83,18 +83,16 @@ In the following we provide details on the configuration for the Enron email dat
 
 The parts in the configuration giving the location and format of the input file(s) and the output directory can be set as usual for [dyadic REM](https://github.com/juergenlerner/eventnet/wiki/Basic-tutorial) or for [undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). 
 
-In a configuration for the Enron email data, we map the event component `SOURCE` to the column `sender.id` (giving the id of the employee that sends the message) and we map `TARGET` to the column `receiver.id` in which the ids of the receivers are listed. The `EVENT_INTERVAL_ID` is mapped to the column giving the message ids, which serve to identify which rows in the input file belong together to define one hyperevent (see the discussion on the input format given above).
-``` XML
-  <event.components>
-    <component name="SOURCE" column.name="sender.id"/>
-    <component name="TARGET" column.name="receiver.id"/>
-    <component name="TIME" column.name="time"/>
-    <component name="TYPE" column.name="type"/>
-    <component name="WEIGHT" column.name="weight"/>
-    <component name="EVENT_INTERVAL_ID" column.name="message.id"/>
-  </event.components>
-```
-The email communication network is a one-mode network (senders and receivers belong to the same set of nodes) and all event types except `email` admit loops. 
+In the **events tab**, we map the event component `SOURCE` to the column `sender.id` (giving the id of the employee that sends the message) and we map `TARGET` to the column `receiver.id` in which the ids of the receivers are listed. The `EVENT_INTERVAL_ID` is mapped to the column giving the message ids, which serve to identify which rows in the input file belong together to define one hyperevent (see the discussion on the input format given above). The event components `TIME`, `TYPE`, and `WEIGHT` map to the columns of the respective name in lower case. See the screenshot below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_events_tab_upper.png" width="600px" alt="events tab" />
+
+The email communication network is a one-mode network (senders and receivers belong to the same set of nodes), which also mean that node set names do not have to be specified. 
+
+Clicking on the **learn event types from file** button fills the first column of the table in the lower part of the **events tab**. Source node sets and target node sets do not have to be specified (since it is a one-mode network). In the last column (**allow loops**) we check the box of all event types except `email` (see the screenshot below). Indeed, events of type `email` indicate which sender sends a message to which receivers and in the enron data a sender never sends an email to herself. All other event types are dummy events, setting the values of node-level attributes, where the id of the node whose values are to be set are given in the `SOURCE` and `TARGET` fields, implying that the event types have to admit loops.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_events_tab_lower.png" width="600px" alt="events tab" />
+
 ``` XML
   <network.mode is.multimode="false"/>
   <event.types>
