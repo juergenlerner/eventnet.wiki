@@ -14,9 +14,9 @@ The input data for eventnet is in the single CSV file [`enron_events.csv`](https
 ```
 java -Xmx8g -jar eventnet.hyper-0.3.jar enron_config.txt
 ```
-This requires that the data file `enron_events.csv` is in the same directory from which you execute the command (otherwise update the input directory in the configuration file). As noted in the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), not all parts of a configuration for hyperevents can be edited from the eventnet GUI, but have to be edited directly in the configuration file as explained below. While the example configuration [`enron_config.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config.txt) is sufficient for the analysis described below, some variations are illustrated in the larger configuration file [`enron_config_large.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config_large.txt).
+This requires that the data file `enron_events.csv` is in the same directory from which you execute the command (otherwise update the input directory in the configuration file). While the example configuration [`enron_config.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config.txt) is sufficient for the analysis described below, some variations are illustrated in the larger configuration file [`enron_config_large.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/enron/enron_config_large.txt).
 
-Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
+In the following we describe how to specify the configuration from scratch via the eventnet GUI (which is possible since eventnet version 1.0). Recall that there is a [troubleshooting help page](https://github.com/juergenlerner/eventnet/wiki/Troubleshooting-(help)), which lists some common problems and tries to come up with solutions.
 
 ## Structure of the input data for directed RHEM
 
