@@ -180,7 +180,7 @@ For each of the two actor-level attributes `is.female` and `is.senior`, we defin
 
 To create the attribute `sender.seniority`, click on the **create attribute** button. Then select the class `DHE`, type name `DHE_NODE_STAT`, give the name of the statistic, select the node attribute `is.senior`, endpoint `SOURCE`, and missing value `-1.0` (or any negative number). At the bottom of the dialog, check the box below **set function to aggregate values** and choose `AVERAGE`. Click on **ok** to create the attribute.
  
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_statistics_sender_seniority.png" width="500px" alt="statistics tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_statistics_sender_seniority_upper.png" width="500px" alt="statistics tab" />
 
 To create the attribute `receiver.avg.seniority` proceed very similarly. The only difference is to select `TARGET` as the endpoint. The most efficient way is to click on the **edit copy** button right of `sender.seniority`, adapt the name, and make the single change; then click on **ok**. To define `receiver.pair.abs.diff.seniority`, set endpoint equal to `TARGET` and set the function to aggregate values to `ABSDIFF`. Finally, for `sender.receiver.abs.diff.seniority`, **uncheck the box before endpoint** and set the function to aggregate values to `ABSDIFF`. The snippet from the configuration file defining these four attributes looks like this.
 
