@@ -103,11 +103,11 @@ In the configuration for the Enron email data, there are different types of attr
 
 Click on the button **create attribute**. In the next dialog, set **attribute class** to `NODE_LEVEL` and the **type name** to `DEFAULT_NODE_LEVEL_ATTRIBUTE`; click on **ok**. In the next dialog enter the **name** `is.female` and choose `SET_VALUE_TO` as the *update type*. The latter setting declares that values encountered in the CSV file overwrite previous values of the same attribute (if any) and do not increment previous values (contrast this to the settings for the attributes recording past `email` events, explained below). At the bottom of this dialog, under **updates by events**, click on the button **add event type** and in the next dialog that opens select `is.female` for the **event type** and click on the button **set**. The event type `is.female` then appears in the former dialog and clicking on the **ok** button creates the attribute.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_upper.png" width="400px" alt="attribute tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_upper.png" width="450px" alt="attribute tab" />
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_event_response.png" width="400px" alt="attribute tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_event_response.png" width="350px" alt="attribute tab" />
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_lower.png" width="400px" alt="attribute tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_lower.png" width="450px" alt="attribute tab" />
 
 
 ``` XML
