@@ -148,21 +148,18 @@ To specify the directed hyperedge attribute `emails` via the eventnet GUI, click
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_emails_upper.png" width="500px" alt="attribute tab" />
 
-Further down in the dialog, click on the **add event type** button and in the dialog that opens, select the **event type** `email` and click on the **set** button. In the former dialog click on **ok** to create the attribute.
+Further down in the dialog, click on the **add event type** button and in the dialog that opens, select the **event type** `email` and click on the **set** button. In the former dialog click on **ok** to create the attribute. The corresponding snipped in the configuration file looks like this:
 
 ``` XML
-  <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DIR_HYPEREDGE_ATTRIBUTE" description="">
+  <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DHE_ATTRIBUTE" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
     <event.response event.type="email"/>
   </attribute>
 ```
-Strictly speaking, the attribute `emails` captures all information about past events that is needed to define hyperedge statistics (i.e., explanatory variables in RHEM). However, for speeding up the computation of some statistics we define two more attributes, `èmails.dyadic` and `emails.undirected`, that redundantly store information about past email events in different ways. Specifically, `emails.dyadic` is a dyad-level attribute, dependent on past events. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the values of the attribute `emails.dyadic` on three dyads: `(A,B)`, `(A,C)`, and `(A,D)`. This attribute is later used to compute the various triadic closure statistics (see below).
-``` XML
-  <attribute name="emails.dyadic" class="DYAD_LEVEL" type="DYAD_LEVEL_ATTRIBUTE_FROM_DIR_HYPEREVENT" description="">
-    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
-    <event.response event.type="email"/>
-  </attribute>
-```
+Strictly speaking, the attribute `emails` captures all information about past events that is needed to define hyperedge statistics (i.e., explanatory variables in RHEM). However, for defining some statistics (see below) we specify two more attributes, `èmails.dyadic` and `emails.undirected`, that redundantly store information about past email events in different ways. Specifically, `emails.dyadic` is a dyad-level attribute, dependent on past events. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the values of the attribute `emails.dyadic` on three dyads: `(A,B)`, `(A,C)`, and `(A,D)`. This attribute is later used to compute the various triadic closure statistics (see below). To create the attribute `emails.dyadic` via the GUI, click on **create attribute** and in the next dialog, choose the class `DYAD_LEVEL` and the type name `DYAD_LEVEL_ATTRIBUTE_FROM_DHE`; click on **ok** and in the following dialogs type the name `emails.dyadic` and otherwise choose the identical settings as for the directed hyperedge attribute `emails`.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_emails_dyadic_class.png" width="500px" alt="attribute tab" />
+
 Finally, the attribute `emails.undirected` stores information of past email events on undirected hyperedges. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the value of the attribute `emails.undirected` on the undirected hyperedge `{A,B,C,D}` (disregarding who is the sender of the email). This attribute is later used to compute the statistic `undirected.repetition`, which recognizes patters of repeated communication within a fixed group with turn-taking among the senders. This pattern arises for instance from the reply-to-all functionality typically offered by email clients: a receiver of a past message replies to the sender and to all other receivers.
 ``` XML
   <attribute name="emails.undirected" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" description="">
