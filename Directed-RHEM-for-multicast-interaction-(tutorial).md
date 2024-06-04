@@ -177,22 +177,34 @@ The statistic `num.receivers` gives the size of the target set of the directed h
 
 ### Statistics: actor-level attributes
 For each of the two actor-level attributes `is.female` and `is.senior`, we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the `is.female` attribute are done by changing the node attribute name.
+
+To create the attribute `sender.seniority`, click on the **create attribute** button. Then select the class `DHE`, type name `DHE_NODE_STAT`, give the name of the statistic, select the node attribute `is.senior`, endpoint `SOURCE`, and missing value `-1.0` (or any negative number). At the bottom of the dialog, check the box below **set function to aggregate values** and choose `AVERAGE`. Click on **ok** to create the attribute.
+ 
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_statistics_sender_seniority.png" width="500px" alt="statistics tab" />
+
+To create the attribute `receiver.avg.seniority` proceed very similarly. The only difference is to select `TARGET` as the endpoint. The most efficient way is to click on the **edit copy** button right of `sender.seniority`, adapt the name, and make the single change; then click on **ok**. To define `receiver.pair.abs.diff.seniority`, set endpoint equal to `TARGET` and set the function to aggregate values to `ABSDIFF`. Finally, for `sender.receiver.abs.diff.seniority`, **uncheck the box before endpoint** and set the function to aggregate values to `ABSDIFF`. The snippet from the configuration file defining these four attributes looks like this.
+
 ``` XML
-  <statistic name="sender.seniority" type="DIR_HYPEREDGE_SRC_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
-  <statistic name="receiver.avg.seniority" type="DIR_HYPEREDGE_TRG_COVAR_AVG_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
-  <statistic name="sender.receiver.abs.diff.seniority" type="DIR_HYPEREDGE_SRC_TRG_COVAR_DIFF_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
-  <statistic name="receiver.pair.abs.diff.seniority" type="DIR_HYPEREDGE_TRG_PAIR_COVAR_DIFF_STATISTIC" node.attr.name.1="is.senior" na.value="-1.0"/>
+  <statistic name="sender.seniority" type="DHE_NODE_STAT" node.attr.name.1="is.senior" na.value="-1.0" endpoint="SOURCE">
+    <aggregation.function type="AVERAGE"/>
+  </statistic>
+  <statistic name="receiver.avg.seniority" type="DHE_NODE_STAT" node.attr.name.1="is.senior" na.value="-1.0" endpoint="TARGET">
+    <aggregation.function type="AVERAGE"/>
+  </statistic>
+  <statistic name="receiver.pair.abs.diff.seniority" type="DHE_NODE_STAT" node.attr.name.1="is.senior" na.value="-1.0" endpoint="TARGET">
+    <aggregation.function type="ABSDIFF"/>
+  </statistic>
+  <statistic name="sender.receiver.abs.diff.seniority" type="DHE_NODE_STAT" node.attr.name.1="is.senior" na.value="-1.0">
+    <aggregation.function type="ABSDIFF"/>
+  </statistic>
 ```
 The effect of the statistic `sender.seniority` can reveal whether senior employees are more or less likely to send emails, while `receiver.avg.seniority` measures whether senior employees are more or less likely to receive emails. The effect of the statistic `sender.receiver.abs.diff.seniority` can reveal whether employees have a tendency to send emails to other employees of the same or different seniority. Note that the statistic captures the difference in seniority; that is, a **negative**  parameter would reveal **homophily** with respect to seniority. Finally, the statistic `receiver.pair.abs.diff.seniority` can assess whether employees have a tendency to send emails to homogeneous receiver sets (mostly composed of senior employees or mostly composed of junior employees), regardless of the sender's own seniority. Again, receiver-set homophily would be revealed by a negative parameter.
 
-The parameter `na.value` in the definitions above has no importance in our empirical example since none of the actor-level attributes has any missing value (so we just set `na.value` to an arbitrary value that does not appear in our data). However, given data with missing values (represented by `-1` in the example above), the statistics would compute averages only over nodes (senders or receivers) with non-missing values. In such a situation one would have to additionally include related statistics of type `DIR_HYPEREDGE_TRG_COVAR_FRAC_NON_NA_STATISTIC`, etc, to control for the fraction of non-missing values (or, potentially, to remove all observations with any missing value).
+The respective attributes related with the node attribute `is.female` are done accordingly, changing `is.senior` to `is.female`. It might be most efficient to do this in the configuration file, doing copy, past, search, and replace with a text editor; then the modified configuration file has to be merged into the current configuration in the eventnet GUI.
 
-The two statistics giving the attribute value of the sender and the average value over the receivers are also specified for the two binary attribute `is.in.legal` and `is.in.trading` (see the example configuration). However, the respective homophily statistics (measuring differences between sender and receiver, or among the receivers) are defined on the categorical attribute `department`. Recall that `department` takes integer values: `2` for the trading department, `1` for the legal department, and `0` for employees working in any other department (see above). However, these values are not interpreted numerically but as categorical values that just reveal whether employees work in the same or in different departments. Specifically, we define the following two hyperedge statistics.
-``` XML
-  <statistic name="sender.receiver.frac.diff.department" type="DIR_HYPEREDGE_SRC_TRG_CAT_COVAR_DIFF_STATISTIC" node.attr.name.1="department" na.value="-1.0"/>
-  <statistic name="receiver.pair.frac.diff.department" type="DIR_HYPEREDGE_TRG_PAIR_CAT_COVAR_DIFF_STATISTIC" node.attr.name.1="department" na.value="-1.0"/>
-```
-The first of these statistics computes the fraction of sender-receiver pairs such that the sender works in a different department than the receiver. The second computes the fraction of receiver pairs working in different departments. Again, negative parameter values would point to homophily with respect to the employees' department.
+The parameter `na.value` in the definitions above has no importance in our empirical example since none of the actor-level attributes has any missing value (so we just set `na.value` to an arbitrary value that does not appear in our data). However, given data with missing values (represented by `-1` in the example above), the statistics would compute averages only over nodes (senders or receivers) with non-missing values. 
+
+The two statistics giving the attribute value of the sender and the average value over the receivers are also specified for the two binary attributes `is.in.legal` and `is.in.trading` (see the example configuration). However, the respective homophily statistics (measuring differences between sender and receiver, or among the receivers) are defined on the categorical attribute `department`. Recall that `department` takes integer values: `2` for the trading department, `1` for the legal department, and `0` for employees working in any other department (see above). However, these values are not interpreted numerically but as categorical values that just reveal whether employees work in the same or in different departments. This is specified by setting `CATDIFF` (instead of `ABSDIFF`) for the function to aggregate values. These statistics computes the fraction of sender-receiver pairs such that the sender works in a different department than the receiver, respectively the fraction of receiver pairs working in different departments. Again, negative parameter values would point to homophily with respect to the employees' department.
 
 ### Statistics for network effects: exact repetition
 
