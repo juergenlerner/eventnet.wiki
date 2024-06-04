@@ -251,7 +251,7 @@ We define two observation generators for directed hyperevents. Both specify cond
 
 Observations can be created in the **observations tab**. The screenshot below illustrates how to define settings for the conditional-sender observation; for the other uncheck the box **condition on source**.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_observation.png" width="500px" alt="observations tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_observation.png" width="600px" alt="observations tab" />
 
 This configuration can be executed from within the eventnet GUI or from a command line; see for instance the [tutorial for undirected RHEM](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)). Executing the configuration will produce two output files, one for each observation. In these output files are all statistics for the observed events and the sampled non-event hyperedges. These tables serve as input for subsequent estimation of RHEM parameters.
 
