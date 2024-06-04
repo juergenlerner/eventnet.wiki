@@ -327,13 +327,13 @@ cyclic.closure                        4.454e-03  1.004e+00  3.637e-02   0.122 0.
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
-For instance, we find that female employees and senior employees receive emails at a higher rate. We find homophily between the sender and receiver, and among receiver pairs, for the attributes `gender`, `seniority`, and `department`. 
+For instance, we find that female employees and senior employees receive emails at a higher rate. We find homophily for the attributes `gender`, `seniority`, and `department` (negative parameters associated with the `diff` statistics). 
 
 Among the network effects we get a negative parameter for `repetition` and a positive parameter for `undirected.repetition`. These two effects have to be considered together. Both effects consider repeated interaction within a fixed set of actors. However, while repetition requires that the sender of repeated events has to be identical to the sender of past events, undirected repetition allows turn taking among the given set of actors. Together the findings on these two effects suggest that actors have a tendency to interact within given groups - but that the sender of the last event within that group is less likely to be the sender of the next event than another member of the group.
 
-All effects on (sender-specific) partial repetition of receiver sets, interaction among receivers, and (generalized) reciprocation are consistently positive. Among the triadic effects, having received emails from a common third actor (`shared.sender` effect) increases interaction rates and there is a tendency against cyclic closure.
+Most effects on (sender-specific) partial repetition of receiver sets, interaction among receivers, and reciprocation are consistently positive. Among the triadic effects, having received emails from a common third actor (`shared.sender` effect) and being transitively connected increases interaction rates and there is a tendency against interaction among actors having received messages from the same third actor.
 
-Estimation of the RHEM that does not condition on the sender of observed events can be done by very similar code. However, since in that RHEM the sender is also varying, we can include additional effects that are only functions of the sender. In the given example configuration, these are the effects `sender.female`, `sender.seniority`, `sender.in.legal`, `sender.in.trading`, `s.r.sub.rep.0` ("sender-specific partial receiver set repetition of order zero", that is, the outdegree of the sender), and `sender.indeg`.
+Estimation of the RHEM that does not condition on the sender of observed events can be done by very similar code. However, since in that RHEM the sender is also varying, we can include additional effects that are only functions of the sender. In the given example configuration, these are the effects `sender.female`, `sender.seniority`, `sender.in.legal`, `sender.in.trading`,  and `sender.indeg`.
 
 ## References
 
