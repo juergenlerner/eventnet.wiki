@@ -168,8 +168,13 @@ Exhaustive information about all classes and types of attributes relevant for sp
 
 We compute a series of hyperedge statistics which later serve as the explanatory variables in RHEM. We have statistics of different types: statistics dependent on the size of the receiver set, statistics that are functions of the actor-level attributes _gender_, _seniority_, and _department_, and statistics dependent on past events, capturing "network effects". Among the latter there are again several different types representing different structural patterns in email communication.
 
+Exhaustive information about all classes and types of statistics relevant for specifying RHEM is given in the [reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)); see the section **RHEM statistics**.
+
 ### Statistics: hyperedge size
-The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. The hyperedge statistic `DIR_HYPEREDGE_TARGETSIZE_STATISTIC` has a counterpart `DIR_HYPEREDGE_SOURCESIZE_STATISTIC`, giving the number of sources of directed hyperedges. However, this statistic is not needed for the email data since each email has exactly one sender, so that the source size does not vary.
+The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. To specify this statistic in the eventnet GUI, go the the **statistics tab** and click on the **create statistic** button. Then, in the dialog that opens, select the class `DHE`, type name `DHE_SIZE_STAT`, give the name (`num.receivers`), check the box **endpoint** and select `TARGET`. (A respective statistic counting the number of source nodes is not needed for the email data since each email has exactly one sender, so that the source size does not vary.)
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_statistics_num_receivers.png" width="500px" alt="statistics tab" />
+
 ``` XML
   <statistic name="num.receivers" type="DIR_HYPEREDGE_TARGETSIZE_STATISTIC"/>
 ```
