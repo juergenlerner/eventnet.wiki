@@ -263,7 +263,7 @@ Once the statistics of all observed events and sampled non-events have been comp
 
 The given example configuration computes two tables containing statistics of events and sampled non-events: `enron_events_EMAILS_COND_SENDER.csv` for RHEM conditioning on the sender of observed events and `enron_events_EMAILS.csv` for models with unconstrained sender. We first demonstrate how to fit the conditional-sender models.
 
-Import of the **survival** package, import of statistics tables, scaling and normalization can be done by the following code.
+Import of the **survival** package, import of statistics tables, and transformation of variables can be done by the following code.
 ``` R
 library(survival)
 
@@ -273,66 +273,30 @@ setwd("<output directory of eventnet>")
 ## read the output table of eventnet (observation that conditions on the sender of events)
 events.cond.sender <- read.csv("enron_events_EMAILS_COND_SENDER.csv")
 
-# scale and standardize statistics of network effects, but not those dependent on actor-level attributes
+# apply square-root transformation to statistics of network effects, but not those dependent on actor-level attributes
 # (network effects are consecutive at the end of the list of variables, starting with "repetition")
 first.network.var <- which(names(events.cond.sender) == "repetition")
-events.cond.sender[,c(first.network.var:ncol(events.cond.sender))] <- 
-  log1p(events.cond.sender[,c(first.network.var:ncol(events.cond.sender))])
-events.cond.sender[,c(first.network.var:ncol(events.cond.sender))] <- 
-  scale(events.cond.sender[,c(first.network.var:ncol(events.cond.sender))])
+events[,c(first.network.var:ncol(events))] <- sqrt(events[,c(first.network.var:ncol(events))])
 ```
 The RHEM parameters are estimated, and printed, by the following code.
 ``` R
-RHEM.cond.sender <- coxph(Surv(time = rep(1,nrow(events.cond.sender)), event = events.cond.sender$IS_OBSERVED) ~ 
-                receiver.avg.female + sender.receiver.abs.diff.gender + receiver.pair.abs.diff.gender
-              + receiver.avg.seniority + sender.receiver.abs.diff.seniority + receiver.pair.abs.diff.seniority
-              + receiver.avg.in.legal + receiver.avg.in.trading
-              + sender.receiver.frac.diff.department + receiver.pair.frac.diff.department
-              + repetition + undirected.repetition
-              + r.sub.rep.1 + r.sub.rep.2 + r.sub.rep.3 + r.sub.rep.4
-              + s.r.sub.rep.1 + s.r.sub.rep.2 + s.r.sub.rep.3
-              + receiver.outdeg + reciprocation # receiver outdegree is generalized reciprocation
-              + interact.receivers.1 + interact.receivers.2 + interact.receivers.3
-              + shared.sender + shared.receiver + transitive.closure + cyclic.closure
-              + strata(EVENT_INTERVAL) # tells the coxph() function which events and non-events belong together
-              , data = events.cond.sender
+RHEM.cond.sender <- coxph(Surv(time = rep(1,nrow(events)), event = events$IS_OBSERVED) ~ 
+                            receiver.avg.female + sender.receiver.abs.diff.female
+                          + receiver.pair.abs.diff.female + receiver.avg.seniority
+                          + sender.receiver.abs.diff.seniority + receiver.pair.abs.diff.seniority
+                          + receiver.avg.in.legal + receiver.avg.in.trading
+                          + sender.receiver.frac.diff.department + receiver.pair.frac.diff.department
+                          + repetition + undirected.repetition 
+                          + r.sub.rep.1 + r.sub.rep.2 + r.sub.rep.3 + s.r.sub.rep.1 + s.r.sub.rep.2
+                         + reciprocation + receiver.outdeg + interact.receivers.1 + interact.receivers.2
+                          + shared.sender + shared.receiver + transitive.closure + cyclic.closure
+                          + strata(EVENT_INTERVAL)
+                          , data = events
 )
 summary(RHEM.cond.sender)
 ```
 The `summary` function produces the following output.
 ``` R
-  n= 2185135, number of events= 21635 
-                                          coef exp(coef)  se(coef)       z Pr(>|z|)    
-receiver.avg.female                   0.219641  1.245630  0.024258   9.054  < 2e-16 ***
-sender.receiver.abs.diff.gender      -0.183692  0.832192  0.022855  -8.037 9.18e-16 ***
-receiver.pair.abs.diff.gender        -0.253179  0.776329  0.065085  -3.890  0.00010 ***
-receiver.avg.seniority                0.293897  1.341646  0.023726  12.387  < 2e-16 ***
-sender.receiver.abs.diff.seniority   -0.424174  0.654310  0.022048 -19.239  < 2e-16 ***
-receiver.pair.abs.diff.seniority     -0.794566  0.451777  0.067545 -11.763  < 2e-16 ***
-receiver.avg.in.legal                 0.056552  1.058182  0.032392   1.746  0.08084 .  
-receiver.avg.in.trading              -0.074086  0.928592  0.027771  -2.668  0.00764 ** 
-sender.receiver.frac.diff.department -0.761449  0.466989  0.022743 -33.480  < 2e-16 ***
-receiver.pair.frac.diff.department   -1.152018  0.315999  0.066083 -17.433  < 2e-16 ***
-repetition                           -0.221134  0.801609  0.010503 -21.054  < 2e-16 ***
-undirected.repetition                 0.391074  1.478567  0.012535  31.199  < 2e-16 ***
-r.sub.rep.1                           0.089352  1.093465  0.017765   5.030 4.92e-07 ***
-r.sub.rep.2                           0.110003  1.116282  0.009434  11.660  < 2e-16 ***
-r.sub.rep.3                           0.139472  1.149666  0.020037   6.961 3.38e-12 ***
-r.sub.rep.4                           0.251532  1.285994  0.053559   4.696 2.65e-06 ***
-s.r.sub.rep.1                         0.673897  1.961867  0.012031  56.012  < 2e-16 ***
-s.r.sub.rep.2                         0.515046  1.673716  0.024208  21.276  < 2e-16 ***
-s.r.sub.rep.3                         1.224557  3.402658  0.165597   7.395 1.42e-13 ***
-receiver.outdeg                       0.049117  1.050343  0.015838   3.101  0.00193 ** 
-reciprocation                         0.062297  1.064278  0.008610   7.236 4.64e-13 ***
-interact.receivers.1                  0.163721  1.177886  0.006907  23.705  < 2e-16 ***
-interact.receivers.2                  0.289874  1.336259  0.037116   7.810 5.72e-15 ***
-interact.receivers.3                  0.630084  1.877769  0.145110   4.342 1.41e-05 ***
-shared.sender                         0.352236  1.422244  0.015731  22.391  < 2e-16 ***
-shared.receiver                      -0.009318  0.990725  0.015840  -0.588  0.55635    
-transitive.closure                   -0.024740  0.975563  0.018704  -1.323  0.18592    
-cyclic.closure                       -0.120893  0.886129  0.013922  -8.684  < 2e-16 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 For instance, we find that female employees and senior employees receive emails at a higher rate. We find homophily between the sender and receiver, and among receiver pairs, for the attributes `gender`, `seniority`, and `department`. 
 
