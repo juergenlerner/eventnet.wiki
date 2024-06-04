@@ -160,13 +160,10 @@ Strictly speaking, the attribute `emails` captures all information about past ev
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_emails_dyadic_class.png" width="500px" alt="attribute tab" />
 
-Finally, the attribute `emails.undirected` stores information of past email events on undirected hyperedges. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the value of the attribute `emails.undirected` on the undirected hyperedge `{A,B,C,D}` (disregarding who is the sender of the email). This attribute is later used to compute the statistic `undirected.repetition`, which recognizes patters of repeated communication within a fixed group with turn-taking among the senders. This pattern arises for instance from the reply-to-all functionality typically offered by email clients: a receiver of a past message replies to the sender and to all other receivers.
-``` XML
-  <attribute name="emails.undirected" class="UNDIR_HYPER_LEVEL" type="DEFAULT_UNDIR_HYPEREDGE_ATTRIBUTE" description="">
-    <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
-    <event.response event.type="email"/>
-  </attribute>
-```
+Finally, the attribute `emails.undirected` stores information of past email events on undirected hyperedges. For instance, a past email sent by actor `A` to the receiver set `{B,C,D}` updates the value of the attribute `emails.undirected` on the undirected hyperedge `{A,B,C,D}` (disregarding who is the sender of the email). This attribute is later used to compute the statistic `undirected.repetition`, which recognizes patterns of repeated communication within a fixed group with turn-taking among the senders. This pattern arises for instance from the reply-to-all functionality typically offered by email clients: a receiver of a past message replies to the sender and to all other receivers. Creating the attribute `emails.undirected` is nearly identical to the creation of `emails` or `emails.dyadic`, taking into account that the attribute class is `UNDIR_HYPER_LEVEL` and the type name is `DEFAULT_UHE_ATTRIBUTE`. 
+
+Exhaustive information about all classes and types of attributes relevant for specifying RHEM is given in the [reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)); see the section **event network attributes**.
+
 ## RHEM configurations (statistics)
 
 We compute a series of hyperedge statistics which later serve as the explanatory variables in RHEM. We have statistics of different types: statistics dependent on the size of the receiver set, statistics that are functions of the actor-level attributes _gender_, _seniority_, and _department_, and statistics dependent on past events, capturing "network effects". Among the latter there are again several different types representing different structural patterns in email communication.
