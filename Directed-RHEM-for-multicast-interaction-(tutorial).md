@@ -134,7 +134,7 @@ Creating the other node-level attributes proceeds in a similar way. The differen
   </attribute>
 ```
 
-Then we have one node-level attribute `at.risk` giving the information which actors can send or receive. (This attribute is not really needed in for this data since the set of actors does not change over time. But in general, this attribute demonstrates the mechanism how varying actor sets could be specified.)
+Then we have one node-level attribute `at.risk` giving the information which actors can send or receive. (This attribute is not really needed in for this data since the set of actors does not change over time. But in general, this attribute demonstrates the mechanism how varying actor sets could be specified.) The snippet from the configuration file below shows the settings of the `at.risk` attributes. The specification via the GUI works similarly to the other node-level attributes.
 
 ``` XML
   <attribute name="at.risk" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
@@ -143,6 +143,13 @@ Then we have one node-level attribute `at.risk` giving the information which act
   </attribute>
 ```
 Finally, there are three attributes storing information on past events in different ways. The directed hyperedge attribute `emails` records for each directed hyperedge all past events on that hyperedge. For instance, for a hyperedge `h=(A,{B,C,D})` the value of the attribute `emails` on `h` at a given time `t` is a function of all emails sent by `A` to the receiver set `{B,C,D}` before `t`. Note that the receiver set has to be exactly the set `{B,C,D}`; if an email has been sent by `A` to, say, `{B,C,D,E}`, then this past email has no influence on the value on the hyperedge `h`. We let the influence of past events decay over time with a half life period of one week (note that 10,080 minutes are one week). See [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Structural-balance-(tutorial)) for general information on specifying decay in eventnet.
+
+To specify the directed hyperedge attribute `emails` via the eventnet GUI, click on the **create attribute** button in the **attributes tab**; then select the attribute class `DIR_HYPER_LEVEL` and the type name `DEFAULT_DHE_ATTRIBUTE`; click on **ok**. In the _create attribute dialog_, give the name `emails`, select the update type `INCREMENT_VALUES_BY` (meaning that update values are added to the current attribute values, rather than set as the new attribute values), check the box right before **decays**, and give a **halflife** of `10080.0` time units. See the screenshot below.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_emails_upper.png" width="500px" alt="attribute tab" />
+
+Further down in the dialog, click on the **add event type** button and in the dialog that opens, select the **event type** `email` and click on the **set** button. In the former dialog click on **ok** to create the attribute.
+
 ``` XML
   <attribute name="emails" class="DIR_HYPER_LEVEL" type="DEFAULT_DIR_HYPEREDGE_ATTRIBUTE" description="">
     <attr.update type="INCREMENT_VALUE_BY" decay.time.scale="TIME_UNIT" halflife="10080.0"/>
