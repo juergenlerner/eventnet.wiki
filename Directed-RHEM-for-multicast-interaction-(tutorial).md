@@ -109,6 +109,7 @@ Click on the button **create attribute**. In the next dialog, set **attribute cl
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_lower.png" width="450px" alt="attribute tab" />
 
+Creating the other node-level attributes proceeds in a similar way. The difference is that these attributes respond to other event types. To create these events more efficiently you can click on the **edit copy** button in the **attributes tab** (and change the settings accordingly), or you could open the current configuration file in a text editor and copy, paste, and adapt the settings of the node level attributes, as shown in the snipped below. (Then read the modified configuration into the eventnet GUI via `file --> merge into current configuration`.)
 
 ``` XML
   <attribute name="is.female" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
@@ -132,7 +133,9 @@ Click on the button **create attribute**. In the next dialog, set **attribute cl
     <event.response event.type="department" direction="OUT"/>
   </attribute>
 ```
+
 Then we have one node-level attribute `at.risk` giving the information which actors can send or receive. (This attribute is not really needed in for this data since the set of actors does not change over time. But in general, this attribute demonstrates the mechanism how varying actor sets could be specified.)
+
 ``` XML
   <attribute name="at.risk" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
     <attr.update type="SET_VALUE_TO"/>
