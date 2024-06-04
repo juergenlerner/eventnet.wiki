@@ -171,13 +171,10 @@ We compute a series of hyperedge statistics which later serve as the explanatory
 Exhaustive information about all classes and types of statistics relevant for specifying RHEM is given in the [reference guide on RHEM effects](https://github.com/juergenlerner/eventnet/wiki/RHEM-effects-(reference-guide)); see the section **RHEM statistics**.
 
 ### Statistics: hyperedge size
-The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. To specify this statistic in the eventnet GUI, go the the **statistics tab** and click on the **create statistic** button. Then, in the dialog that opens, select the class `DHE`, type name `DHE_SIZE_STAT`, give the name (`num.receivers`), check the box **endpoint** and select `TARGET`. (A respective statistic counting the number of source nodes is not needed for the email data since each email has exactly one sender, so that the source size does not vary.)
+The statistic `num.receivers` gives the size of the target set of the directed hyperedge, that is, the number of receivers. To specify this statistic in the eventnet GUI, go the the **statistics tab** and click on the **create statistic** button. Then, in the dialog that opens, select the class `DHE`, type name `DHE_SIZE_STAT`, give the name (`num.receivers`), check the box **endpoint** and select `TARGET`. (A respective statistic counting the number of source nodes is not needed for the email data since each email has exactly one sender, so that the source size does not vary.) Click on **ok** to create the statistic.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_statistics_num_receivers.png" width="500px" alt="statistics tab" />
 
-``` XML
-  <statistic name="num.receivers" type="DIR_HYPEREDGE_TARGETSIZE_STATISTIC"/>
-```
 ### Statistics: actor-level attributes
 For each of the two actor-level attributes `is.female` and `is.senior`, we define a series of four hyperedge statistics: giving the covariate value of the sender, the average over the receivers, the average absolute difference between the sender and the receivers, and the average absolute difference among all pairs of receivers. Below we illustrate the definition of these statistics for the attribute `is.senior`; the respective definitions for the `is.female` attribute are done by changing the node attribute name.
 ``` XML
