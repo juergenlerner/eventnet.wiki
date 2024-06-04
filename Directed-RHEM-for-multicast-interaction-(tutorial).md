@@ -99,7 +99,16 @@ In the Enron email data, **time** is given as integers (representing seconds). H
 
 ## RHEM configurations (attributes)
 
-In the configuration for the Enron email data, there are different types of attributes. First there is a series of five node-level attributes recording the given actor attributes (see above):
+In the configuration for the Enron email data, there are different types of attributes. First there is a series of five node-level attributes recording the given actor attributes (see above): `is.female`, `is.senior`, `is.in.Trading`, `is.in.Legal`, and `department`. Attributes can be specified in the **attributes tab** in the eventnet GUI. The screenshots below demonstrate how to define the node-level attribute `is.female`. 
+
+Click on the button **create attribute**. In the next dialog, set **attribute class** to `NODE_LEVEL` and the **type name** to `DEFAULT_NODE_LEVEL_ATTRIBUTE`; click on **ok**. In the next dialog enter the **name** `is.female` and choose `SET_VALUE_TO` as the *update type*. The latter setting declares that values encountered in the CSV file overwrite previous values of the same attribute (if any) and do not increment previous values (contrast this to the settings for the attributes recording past `email` events, explained below). At the bottom of this dialog, under **updates by events**, click on the button **add event type** and in the next dialog that opens select `is.female` for the **event type** and click on the button **set**. The event type `is.female` then appears in the former dialog and clicking on the **ok** button creates the attribute.
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_upper.png" width="300px" alt="attribute tab" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_lower.png" width="300px" alt="attribute tab" />
+
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/enron_tutorial_attribute_tab_female_event_response.png" width="300px" alt="attribute tab" />
+
+
 ``` XML
   <attribute name="is.female" class="NODE_LEVEL" type="DEFAULT_NODE_LEVEL_ATTRIBUTE" description="">
     <attr.update type="SET_VALUE_TO"/>
