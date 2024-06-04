@@ -285,7 +285,7 @@ RHEM.cond.sender <- coxph(Surv(time = rep(1,nrow(events)), event = events$IS_OBS
                           + receiver.pair.abs.diff.female + receiver.avg.seniority
                           + sender.receiver.abs.diff.seniority + receiver.pair.abs.diff.seniority
                           + receiver.avg.in.legal + receiver.avg.in.trading
-                          + sender.receiver.frac.diff.department + receiver.pair.frac.diff.department
+                          + sender.receiver.frac.diff.department 
                           + repetition + undirected.repetition 
                           + r.sub.rep.1 + r.sub.rep.2 + r.sub.rep.3 + s.r.sub.rep.1 + s.r.sub.rep.2
                          + reciprocation + receiver.outdeg + interact.receivers.1 + interact.receivers.2
@@ -297,6 +297,35 @@ summary(RHEM.cond.sender)
 ```
 The `summary` function produces the following output.
 ``` R
+  n= 2185135, number of events= 21635 
+
+                                           coef  exp(coef)   se(coef)       z Pr(>|z|)    
+receiver.avg.female                   2.289e-01  1.257e+00  2.450e-02   9.343  < 2e-16 ***
+sender.receiver.abs.diff.female      -1.709e-01  8.429e-01  2.312e-02  -7.391 1.46e-13 ***
+receiver.pair.abs.diff.female        -2.435e-01  7.839e-01  7.036e-02  -3.461 0.000538 ***
+receiver.avg.seniority                3.242e-01  1.383e+00  2.390e-02  13.564  < 2e-16 ***
+sender.receiver.abs.diff.seniority   -3.664e-01  6.932e-01  2.234e-02 -16.399  < 2e-16 ***
+receiver.pair.abs.diff.seniority     -8.042e-01  4.475e-01  7.303e-02 -11.012  < 2e-16 ***
+receiver.avg.in.legal                 9.675e-02  1.102e+00  3.347e-02   2.891 0.003845 ** 
+receiver.avg.in.trading              -1.218e-01  8.853e-01  2.807e-02  -4.339 1.43e-05 ***
+sender.receiver.frac.diff.department -6.563e-01  5.188e-01  2.334e-02 -28.124  < 2e-16 ***
+repetition                           -4.978e-01  6.079e-01  5.827e-02  -8.543  < 2e-16 ***
+undirected.repetition                 1.233e+00  3.432e+00  5.123e-02  24.069  < 2e-16 ***
+r.sub.rep.1                          -1.031e-01  9.020e-01  1.456e-02  -7.085 1.39e-12 ***
+r.sub.rep.2                           4.670e-01  1.595e+00  6.314e-02   7.396 1.41e-13 ***
+r.sub.rep.3                           3.193e+00  2.436e+01  2.206e-01  14.476  < 2e-16 ***
+s.r.sub.rep.1                         1.635e+00  5.129e+00  3.604e-02  45.357  < 2e-16 ***
+s.r.sub.rep.2                         5.986e+00  3.979e+02  2.302e-01  26.002  < 2e-16 ***
+reciprocation                         3.231e-01  1.381e+00  3.214e-02  10.054  < 2e-16 ***
+receiver.outdeg                       1.241e-02  1.012e+00  1.521e-02   0.816 0.414584    
+interact.receivers.1                  2.695e+00  1.480e+01  9.436e-02  28.559  < 2e-16 ***
+interact.receivers.2                  9.915e+00  2.024e+04  8.349e-01  11.875  < 2e-16 ***
+shared.sender                         6.706e-01  1.955e+00  2.990e-02  22.430  < 2e-16 ***
+shared.receiver                      -1.457e-01  8.644e-01  2.797e-02  -5.208 1.90e-07 ***
+transitive.closure                    2.653e-01  1.304e+00  3.351e-02   7.916 2.46e-15 ***
+cyclic.closure                        4.454e-03  1.004e+00  3.637e-02   0.122 0.902531    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 For instance, we find that female employees and senior employees receive emails at a higher rate. We find homophily between the sender and receiver, and among receiver pairs, for the attributes `gender`, `seniority`, and `department`. 
 
