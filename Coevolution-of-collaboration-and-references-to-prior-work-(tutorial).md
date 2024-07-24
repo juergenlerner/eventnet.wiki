@@ -6,9 +6,13 @@ Besides scientific networks, there are several other social settings giving rise
 
 Technically, hypotheses in networks of collaboration and citation networks can be tested with the use of the eventnet software by specifying appropriate hyperedge statistics quantifying how _instances_ (that is, actually observed or possible publications by given teams of coauthors that cite a given list of references) are embedded into the network of past publication events - similar to models explaining multicast communication described in [the tutorial on directed RHEM](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)). The difference is that many more structurally different RHEM effects are possible in mixed two-mode networks. This tutorial explains such effects - and how they can be specified with eventnet - using as an illustrative example a public dataset on more than a million scientific papers written by more than a million unique authors.
 
-## Reference
+## References
 
-A preliminary reference for the model discussed in this tutorial is the (non peer-reviewed) preprint: Lerner, Hancean, & Lomi (2023). [**Relational hyperevent models for the coevolution of coauthoring and citation networks**](https://arxiv.org/abs/2308.01722). _arXiv preprint arXiv:2308.01722_.
+Models presented in this tutorial have been proposed and applied to the same data in the following paper.
+* Jürgen Lerner, Marian-Gabriel Hâncean, and Alessandro Lomi: [Relational hyperevent models for the coevolution of coauthoring and citation networks](https://doi.org/10.1093/jrsssa/qnae068). _Journal of the Royal Statistical Society Series A: Statistics in Society_, qnae068, 2024. [https://doi.org/10.1093/jrsssa/qnae068](https://doi.org/10.1093/jrsssa/qnae068)
+
+Moreover, the same model family has been applied in a study of cultural production to analyze collaboration and use of shared stylistic references of filmmakers by:
+* Katharina Burgdorf, Mark Wittek, and Jürgen Lerner: [Communities of Style: Artistic Transformation and Social Cohesion in Hollywood, 1930 to 1999](https://doi.org/10.1177/23780231241257334). _Socius_, 10, 23780231241257334, 2024. [https://doi.org/10.1177/23780231241257334](https://doi.org/10.1177/23780231241257334)
 
 ## Reproducibility (data, preprocessing, modeling)
 
