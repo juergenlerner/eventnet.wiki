@@ -93,8 +93,10 @@ In Bright et al., 2024, RHEM are applied to explain the offense types (crime cat
 
 * David Bright, Jürgen Lerner, Giovanni Radhitio Putra Sadewo, and Chad Whelan. [Offence versatility among co-offenders: A dynamic network analysis](https://doi.org/10.1016/j.socnet.2023.10.003). _Social Networks_, 2024. 
 
-### Coevolution of scientific collaboration and references to prior work
+### Coevolution of collaboration and references to prior work
 
-Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in the (non peer-reviewed) preprint: 
+Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in: 
+* Jürgen Lerner, Marian-Gabriel Hâncean, and Alessandro Lomi: [Relational hyperevent models for the coevolution of coauthoring and citation networks](https://doi.org/10.1093/jrsssa/qnae068). _Journal of the Royal Statistical Society Series A: Statistics in Society_, qnae068, 2024. [https://doi.org/10.1093/jrsssa/qnae068](https://doi.org/10.1093/jrsssa/qnae068)
 
-* Lerner, Hancean, & Lomi (2023). [**Relational hyperevent models for the coevolution of coauthoring and citation networks**](https://arxiv.org/abs/2308.01722). _arXiv preprint arXiv:2308.01722_.
+Moreover, the same model family has been applied in a study of cultural production to analyze collaboration and use of shared stylistic references of filmmakers by:
+* Katharina Burgdorf, Mark Wittek, and Jürgen Lerner: [Communities of Style: Artistic Transformation and Social Cohesion in Hollywood, 1930 to 1999](https://doi.org/10.1177/23780231241257334). _Socius_, 10, 23780231241257334, 2024. [https://doi.org/10.1177/23780231241257334](https://doi.org/10.1177/23780231241257334)
