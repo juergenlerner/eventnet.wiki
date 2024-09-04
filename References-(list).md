@@ -93,6 +93,10 @@ In Bright et al., 2024, RHEM are applied to explain the offense types (crime cat
 
 * David Bright, Jürgen Lerner, Giovanni Radhitio Putra Sadewo, and Chad Whelan. [Offence versatility among co-offenders: A dynamic network analysis](https://doi.org/10.1016/j.socnet.2023.10.003). _Social Networks_, 2024. 
 
+While the previous article explains the crime categories of offense events, the following one "looks at the other side of the coin" and seeks to explain the (group of) offenders of crime events with an emphasis on explaining re-offense probabilities, among others estimating transition probabilities from one crime category to another.
+
+* David Bright, Jürgen Lerner, and Giovanni Radhitio Putra Sadewo. [Examining co-offending and re-offending across crime categories using relational hyperevent models](https://doi.org/10.1177/26338076241272864). _Journal of Criminology_, 2024. [https://doi.org/10.1177/26338076241272864](https://doi.org/10.1177/26338076241272864)
+
 ### Coevolution of collaboration and references to prior work
 
 Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in: 
