@@ -77,3 +77,8 @@ For relational hyperevent models please cite:  Lerner and Lomi (2023). [**Relati
 
 ## Funding
 We acknowledge financial support from [Deutsche Forschungsgemeinschaft (DFG)](http://www.dfg.de/en/) under Project No. **321869138**. From 2017 to 2020: "_Statistical analysis of structural balance in signed social networks_" (LE 2237/2-1) and from 2021 to 2025: "_Statistical analysis of time-stamped multi-actor events in social networks_" (LE 2237/2-2).
+
+## Third-party material
+Below is a list of potentially useful resources related with eventnet, created by third parties. 
+
+* [_Game Changers: A Data-Driven Exploration of Team Design and Network Effects in Board Game Innovation_](https://github.com/creamartin/master_css) by **Martin Koch** illustrates the use of 2-mode RHEM and RHOM for analyzing formation and success of creative teams. 
