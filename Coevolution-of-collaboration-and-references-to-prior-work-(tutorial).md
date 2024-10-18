@@ -22,8 +22,6 @@ This tutorial illustrates modeling with data from the Aminer citation network da
 
 Auxiliary software for preprocessing ([`AminerJSON2CSVDocType.java`](https://github.com/juergenlerner/eventnet/raw/master/data/scientific_networks/aminer_2023/AminerJSON2CSVDocType.java)) and an eventnet configuration file ([`aminer.config.joint.txt`](https://github.com/juergenlerner/eventnet/raw/master/data/scientific_networks/aminer_2023/aminer.config.joint.txt)) and R script ([`aminer_model.R`](https://github.com/juergenlerner/eventnet/raw/master/data/scientific_networks/aminer_2023/aminer_model.R)) to reproduce the analysis described below is linked from the README file of [this directory](https://github.com/juergenlerner/eventnet/tree/master/data/scientific_networks/aminer_2023), where we also give the commands to start the processing. 
 
-Note that the configuration files linked above still need to be processed with the [older versions of eventnet](https://github.com/juergenlerner/eventnet/tree/master/jars/old_versions-0.x), in particular with `eventnet.hyper-0.6.jar`. In the near future we will adapt these configuration files to the newer versions of eventnet (1.0 or later).
-
 The following sections focus on a high-level description of the steps to be done.
 
 ## Structure of the input data
