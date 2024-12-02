@@ -84,6 +84,7 @@ Use the [**eventnet-users forum**](https://groups.google.com/g/eventnet-users) t
 We acknowledge financial support from [Deutsche Forschungsgemeinschaft (DFG)](http://www.dfg.de/en/) under Project No. **321869138**. From 2017 to 2020: "_Statistical analysis of structural balance in signed social networks_" (LE 2237/2-1) and from 2021 to 2025: "_Statistical analysis of time-stamped multi-actor events in social networks_" (LE 2237/2-2).
 
 ## Third-party material
-Below is a list of potentially useful resources related with eventnet, created by third parties. 
+Below is a list of potentially useful resources related with eventnet, REM, and/or RHEM created by third parties. 
 
 * [_Game Changers: A Data-Driven Exploration of Team Design and Network Effects in Board Game Innovation_](https://github.com/creamartin/master_css) by **Martin Koch** illustrates the use of 2-mode RHEM and RHOM for analyzing formation and success of creative teams. 
+* Material of the [**REM 2.0 tutorial**](https://github.com/martinaboschi/REM-tutorial) by **Martina Boschi**, **Ruta Juozaitiene**, and **Edoardo Filippi-Mazzola** covers a basic introduction to REM and many advanced topics, such as non-linear, time-varying, or random effects, global covariates, dyadic and triadic covariates and more. It is recommended to start with the [slides](https://github.com/martinaboschi/REM-tutorial/raw/main/01-REM2point0/00-Theoretical-Slides/Rem%202.0.pdf) and then look up the material (code, data) in the other folders.
