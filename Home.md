@@ -4,7 +4,7 @@ A **relational event** represents time-stamped interaction ( _who does when what
 
 Relational (hyper) event models **R(H)EM** seek to model sequences of such interaction events to uncover or test factors explaining that some nodes interact at a higher rate than others. While the core statistical models are well-established in survival or event-history analysis (e.g., Cox regression) and are implemented in numerous free and commercial statistical software packages, typical explanatory variables of REM and RHEM are novel, network-specific, and sometimes conceptually and computationally demanding to understand and implement. This gap is filled by the eventnet software.
 
-To **use eventnet** (for REM and for RHEM), download the file [eventnet-1.1.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.1.jar) and start the program by either of:
+To **use eventnet** (for REM and for RHEM), download the file [eventnet-1.2.jar](https://github.com/juergenlerner/eventnet/raw/master/jars/eventnet-1.2.jar) and start the program by either of:
 * double-clicking on the JAR file opens the eventnet graphical user interface (GUI)
 * typing the command `java -jar eventnet-x.y.jar` opens the eventnet GUI
 * typing the command `java -jar eventnet-x.y.jar <configuration_filename.xml>`, where `<configuration_filename.xml>` is the name of a file containing a fully specified eventnet configuration, executes this configuration without opening the GUI.
