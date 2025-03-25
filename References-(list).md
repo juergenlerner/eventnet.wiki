@@ -83,6 +83,10 @@ Lerner and Lomi, 2023 propose directed RHEM for multicast communication events, 
 
 * Jürgen Lerner and Alessandro Lomi (2023). [Relational hyperevent models for polyadic interaction networks](https://doi.org/10.1093/jrsssa/qnac012). _Journal of the Royal Statistical Society: Series A_.
 
+Diviák and Lerner, 2025 apply the model from Lerner and Lomi, 2023 to study multicast communication networks related with three corruption cases.
+
+* Tomáš Diviák and Jürgen Lerner (2025). [Understanding the Mechanisms that Drive Relational Events Dynamics and Structure in Corruption Networks](https://doi.org/10.1007/s10940-025-09605-x). _Journal of Quantitative Criminology_.
+
 ### RHEM for co-offending networks
 
 Bright et al., 2023 propose RHEM for co-offending networks, that is sequences of events in which varying number of actors (offenders) jointly commit crimes.
