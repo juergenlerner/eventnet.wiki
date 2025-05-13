@@ -106,5 +106,8 @@ While the previous article explains the crime categories of offense events, the 
 Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in: 
 * Jürgen Lerner, Marian-Gabriel Hâncean, and Alessandro Lomi: [Relational hyperevent models for the coevolution of coauthoring and citation networks](https://doi.org/10.1093/jrsssa/qnae068). _Journal of the Royal Statistical Society Series A: Statistics in Society_, qnae068, 2024. [https://doi.org/10.1093/jrsssa/qnae068](https://doi.org/10.1093/jrsssa/qnae068)
 
+This model has been applied in the more substantively oriented paper
+* Alejandro Espinosa-Rada, Jürgen Lerner], and Cornelius Fritz: **Socio-cognitive Networks between Researchers: Investigating Scientific Dualities with the Group-Oriented Relational Hyperevent Model**. _Social Networks_ (accepted for publication). (Accepted manuscript available [here](https://arxiv.org/abs/2407.21067).)
+
 Moreover, the same model family has been applied in a study of cultural production to analyze collaboration and use of shared stylistic references of filmmakers by:
 * Katharina Burgdorf, Mark Wittek, and Jürgen Lerner: [Communities of Style: Artistic Transformation and Social Cohesion in Hollywood, 1930 to 1999](https://doi.org/10.1177/23780231241257334). _Socius_, 10, 23780231241257334, 2024. [https://doi.org/10.1177/23780231241257334](https://doi.org/10.1177/23780231241257334)
