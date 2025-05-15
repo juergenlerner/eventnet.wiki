@@ -89,7 +89,7 @@ Diviák and Lerner, 2025 apply the model from Lerner and Lomi, 2023 to study mul
 
 A much older form of multicast communication networks, namely letter exchanges and mentions of actors in letters, has been analyzed and modeled with RHEM in:
 
-* José Luis Molina, Jürgen Lerner, and Javier Anton Pelayo: [La dimensión global de la red personal de Martí de Burguès (1756-1809) a partir de sus intercambios epistolares](https://doi.org/10.5565/rev/redes.1101). _REDES, 37(1):16-25, 2025. [https://doi.org/10.5565/rev/redes.1101](https://doi.org/10.5565/rev/redes.1101)
+* José Luis Molina, Jürgen Lerner, and Javier Anton Pelayo: [La dimensión global de la red personal de Martí de Burguès (1756-1809) a partir de sus intercambios epistolares](https://doi.org/10.5565/rev/redes.1101). _REDES_, 37(1):16-25, 2025. [https://doi.org/10.5565/rev/redes.1101](https://doi.org/10.5565/rev/redes.1101)
 
 ### RHEM for co-offending networks
 
@@ -111,7 +111,7 @@ Variants of RHEM for modeling the coevolution of coauthoring networks and citati
 * Jürgen Lerner, Marian-Gabriel Hâncean, and Alessandro Lomi: [Relational hyperevent models for the coevolution of coauthoring and citation networks](https://doi.org/10.1093/jrsssa/qnae068). _Journal of the Royal Statistical Society Series A: Statistics in Society_, qnae068, 2024. [https://doi.org/10.1093/jrsssa/qnae068](https://doi.org/10.1093/jrsssa/qnae068)
 
 This model has been applied in the more substantively oriented paper
-* Alejandro Espinosa-Rada, Jürgen Lerner], and Cornelius Fritz: [Socio-cognitive Networks between Researchers: Investigating Scientific Dualities with the Group-Oriented Relational Hyperevent Model](https://doi.org/10.1016/j.socnet.2025.04.005). _Social Networks_, 38, 2025. [https://doi.org/10.1016/j.socnet.2025.04.005](https://doi.org/10.1016/j.socnet.2025.04.005) (Accepted manuscript available [here](https://arxiv.org/abs/2407.21067).)
+* Alejandro Espinosa-Rada, Jürgen Lerner, and Cornelius Fritz: [Socio-cognitive Networks between Researchers: Investigating Scientific Dualities with the Group-Oriented Relational Hyperevent Model](https://doi.org/10.1016/j.socnet.2025.04.005). _Social Networks_, 38, 2025. [https://doi.org/10.1016/j.socnet.2025.04.005](https://doi.org/10.1016/j.socnet.2025.04.005) (Accepted manuscript available [here](https://arxiv.org/abs/2407.21067).)
 
 Moreover, the same model family has been applied in a study of cultural production to analyze collaboration and use of shared stylistic references of filmmakers by:
 * Katharina Burgdorf, Mark Wittek, and Jürgen Lerner: [Communities of Style: Artistic Transformation and Social Cohesion in Hollywood, 1930 to 1999](https://doi.org/10.1177/23780231241257334). _Socius_, 10, 23780231241257334, 2024. [https://doi.org/10.1177/23780231241257334](https://doi.org/10.1177/23780231241257334)
