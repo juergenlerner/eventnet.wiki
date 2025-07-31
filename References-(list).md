@@ -103,7 +103,12 @@ In Bright et al., 2024, RHEM are applied to explain the offense types (crime cat
 
 While the previous article explains the crime categories of offense events, the following one "looks at the other side of the coin" and seeks to explain the (group of) offenders of crime events with an emphasis on explaining re-offense probabilities, among others estimating transition probabilities from one crime category to another.
 
-* David Bright, Jürgen Lerner, and Giovanni Radhitio Putra Sadewo. [Examining co-offending and re-offending across crime categories using relational hyperevent models](https://doi.org/10.1177/26338076241272864). _Journal of Criminology_, 2024. [https://doi.org/10.1177/26338076241272864](https://doi.org/10.1177/26338076241272864)
+* David Bright, Jürgen Lerner, and Giovanni Radhitio Putra Sadewo. [**Examining co-offending and re-offending across crime categories using relational hyperevent models**](https://doi.org/10.1177/26338076241272864). _Journal of Criminology_, 2024. [https://doi.org/10.1177/26338076241272864](https://doi.org/10.1177/26338076241272864)
+
+The following article introduces a variation of RHEM for two-mode, geo-located co-offending networks, where crime events have participants (first mode) and **geographic locations** (second mode). Several new effects are proposed that test and control actors' tendency to repeatedly commit crimes in the same locations, adjacent locations, or nearby locations. The model can also be applied to other data on events associated with geographic locations.
+
+* David Bright, Jürgen Lerner, Giles Oatley, and Chad Whelan. [**Assessing the geospatial dispersion of crime events in co-offending networks**](https://doi.org/10.1080/17440572.2025.2537146). _Global Crime_, 2025. [https://doi.org/10.1080/17440572.2025.2537146](https://doi.org/10.1080/17440572.2025.2537146)
+
 
 ### Coevolution of collaboration and references to prior work
 
