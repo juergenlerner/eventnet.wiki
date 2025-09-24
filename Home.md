@@ -9,6 +9,8 @@ To **use eventnet** (for REM and for RHEM), download the file [eventnet-1.3.jar]
 * typing the command `java -jar eventnet-x.y.jar` opens the eventnet GUI
 * typing the command `java -jar eventnet-x.y.jar <configuration_filename.xml>`, where `<configuration_filename.xml>` is the name of a file containing a fully specified eventnet configuration, executes this configuration without opening the GUI.
 
+**To get started, see the tutorials linked below.**
+
 Eventnet is written in java and needs the <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">java runtime environment (JRE)</a>, Java 8 (JRE version 1.8) or higher. An alternative to the JRE by Oracle is the [Eclipse Temurin JRE](https://adoptium.net/temurin/releases/).
 
 
@@ -51,9 +53,10 @@ Use the [**eventnet-users forum**](https://groups.google.com/g/eventnet-users) t
 Moreover, training **workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
 
 **Next training events**
-* The workshop **Extending the relational event model** by Ernst Wit, Alessandro Lomi, Jürgen Lerner, Martina Boschi, and Melania Lembo at the [INSNA Sunbelt 2025](https://sunbelt2025.org/), 23-29 June 2025 in Paris, France will teach several basic and advanced concepts on REM and RHEM, including non-linear effects, time-varying effects, polyadic interaction events (hyperevents), and methods to asses the goodness-of-fit.
+* Courses _Relational event models and their extensions_ and _Data Workshop: REM/RHEM case studies_ at the [**5th Summer School in Social Statistics**](https://v0-summer-school-of-soc-stats.vercel.app/), September 28 to October 2, 2025 in Gorizia, Italy.
 
 **Past training events** 
+* The workshop **Extending the relational event model** by Ernst Wit, Alessandro Lomi, Jürgen Lerner, Martina Boschi, and Melania Lembo at the _INSNA Sunbelt 2025_, 23-29 June 2025 in Paris, France teaches several basic and advanced concepts on REM and RHEM, including non-linear effects, time-varying effects, polyadic interaction events (hyperevents), and methods to asses the goodness-of-fit.
 * RHEM course at the _International "Winter Course," Theory, Methods and Applications of Personal Networks_ February 3-7, 2025. UAB Egolab, Barcelona, Spain.
 * REM/RHEM course at the _POLNET Winter School on Social Network Analysis_ 13-17 January 2025. IBEI, Barcelona, Spain.
 * _REM beyond dyads: relational hyperevent modeling with eventnet (beginners and advanced)_, within the _INSNA Sunbelt Conference 2024_, Edinburgh. 24-30 June 2024.
