@@ -91,7 +91,7 @@ A much older form of multicast communication networks, namely letter exchanges a
 
 * José Luis Molina, Jürgen Lerner, and Javier Anton Pelayo: [La dimensión global de la red personal de Martí de Burguès (1756-1809) a partir de sus intercambios epistolares](https://doi.org/10.5565/rev/redes.1101). _REDES_, 37(1):16-25, 2025. [https://doi.org/10.5565/rev/redes.1101](https://doi.org/10.5565/rev/redes.1101)
 
-### RHEM for co-offending networks
+### RHEM for co-offending networks and other applications in criminology
 
 Bright et al., 2023 propose RHEM for co-offending networks, that is sequences of events in which varying number of actors (offenders) jointly commit crimes.
 
@@ -109,6 +109,9 @@ The following article introduces a variation of RHEM for two-mode, geo-located c
 
 * David Bright, Jürgen Lerner, Giles Oatley, and Chad Whelan. [**Assessing the geospatial dispersion of crime events in co-offending networks**](https://doi.org/10.1080/17440572.2025.2537146). _Global Crime_, 2025. [https://doi.org/10.1080/17440572.2025.2537146](https://doi.org/10.1080/17440572.2025.2537146)
 
+Calderoni et al (2025) propose and apply RHEM for multiplex networks given by relational hyperevents of two different types: meetings and phone calls. This data allows to test if and how meetings precede communication and vice versa.
+
+* Francesco Calderoni, Jürgen Lerner, and David Bright. [**The dynamics of criminal collaboration: Multiplex ties in mafia networks**](http://doi.org/10.1111/1745-9125.70026). _Criminology_, 2025. DOI: [http://doi.org/10.1111/1745-9125.70026](http://doi.org/10.1111/1745-9125.70026)
 
 ### Coevolution of collaboration and references to prior work
 
