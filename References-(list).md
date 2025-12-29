@@ -59,10 +59,14 @@ Relational hyperevents are time-stamped events connecting a varying and potentia
 
 ### Undirected RHEM for meeting events
 
-The two papers below specify RHEM for undirected hyperevents (that is, events that may have any number of participants but no distinction into "sources" and "targets") representing meetings or social gatherings. Lerner et al., 2021 illustrates RHEM with the meetings events from former British Prime Minister Margaret Thatcher's contact diaries, which was the initializing application motivating the development of RHEM. Lerner and Lomi, 2022, analyzes the canonical Davis, Gardner, and Gardner "Deep South" data, suggests RHEM as a dynamic model for Breiger's "duality" in the case of time-stamped events, proposes ways for visually linking model results back to the original data, and demonstrates that RHEM do not only scale up to big data - but may also scale down to small event networks. 
+The two papers below specify RHEM for undirected hyperevents (that is, events that may have any number of participants but no distinction into "sources" and "targets") representing meetings or social gatherings. Lerner et al., 2021 illustrates RHEM with the meetings events from former British Prime Minister Margaret Thatcher's contact diaries, which was the initial application triggering the development of RHEM. Lerner and Lomi, 2022, analyzes the canonical Davis, Gardner, and Gardner "Deep South" data, suggests RHEM as a dynamic model for Breiger's "duality" in the case of time-stamped events, proposes ways for visually linking model results back to the original data, and demonstrates that RHEM do not only scale up to big data - but may also scale down to small event networks. 
 
 * Jürgen Lerner, Alessandro Lomi, John Mowbray, Neil Rollings, and Mark Tranmer (2021). [Dynamic network analysis of contact diaries](https://doi.org/10.1016/j.socnet.2021.04.001). _Social Networks_, 66:224-236.
 * Jürgen Lerner and Alessandro Lomi (2022). [A dynamic model for the mutual constitution of individuals and events](https://doi.org/10.1093/comnet/cnac004). _Journal of Complex Networks_, 10(2):cnac004.
+
+Lerner et al., 2025 discuss RHEM in the context of the vast body of literature on higher-order networks and illustrate the use of RHEM as null models for temporal hypergraphs, where the illustrating data set is the co-appearance network of actors in Victor Hugo's novel _Les Misérables_
+
+* Jürgen Lerner, Marian-Gabriel Hâncean, and Matjaž Perc (2025). [**Modeling temporal hypergraphs**](https://doi.org/10.1093/comnet/cnaf054). Journal of Complex Networks 13(6). DOI: [https://doi.org/10.1093/comnet/cnaf054](https://doi.org/10.1093/comnet/cnaf054) (Accepted manuscript available as: [https://arxiv.org/abs/2506.01408](https://arxiv.org/abs/2506.01408))
 
 ### RHEM and RHOM for coauthoring networks
 
