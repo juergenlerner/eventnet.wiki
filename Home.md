@@ -53,11 +53,11 @@ Use the [**eventnet-users forum**](https://groups.google.com/g/eventnet-users) t
 Moreover, training **workshops or courses** introducing eventnet are offered at the following conferences or summerschools.
 
 **Next training events**
-* Course _Modeling alter nominations with RHEM_ at the [**International "Winter Course," Theory, Methods and Applications of Personal Networks**](https://webs.uab.cat/egolab/15th-personal-networks-course/) February 2-6, 2026. UAB Egolab, Barcelona, Spain.
-* Workshop _All You Need to Know about Relational Hyper-event Modeling_ (by Martina Boschi and Melania Lembo) and lecture _What and Whom Do We Cite? Relational Hyperevent Models for Citation Networks_ at the [**SUPSI Winter School in Network Data Science and Artificial Intelligence**](https://www.supsi.ch/en/winter-school-in-network-data-science-and-artificial-intelligence) February 9-13, 2026. USI Lugano, Switzerland
 * Workshops _Introduction to Relational Event Models_ and _All You Need to Know about Relational Hyper-event Modeling_ (by Martina Boschi and Melania Lembo) at the [**Sunbelt Social Networks Conference**](https://www.insna.org/events/sunbelt-2026---daytona-beach), June 22-28, 2026. Daytona Beach, FL.
 
 **Past training events** 
+* Course _Modeling alter nominations with RHEM_ at the **International "Winter Course," Theory, Methods and Applications of Personal Networks**, February 2-6, 2026. UAB Egolab, Barcelona, Spain.
+* Workshop _All You Need to Know about Relational Hyper-event Modeling_ (by Martina Boschi and Melania Lembo) and lecture _What and Whom Do We Cite? Relational Hyperevent Models for Citation Networks_ at the **SUPSI Winter School in Network Data Science and Artificial Intelligence**, February 9-13, 2026. USI Lugano, Switzerland
 * Courses _Relational event models and their extensions_ and _Data Workshop: REM/RHEM case studies_ at the **5th Summer School in Social Statistics**, September 28 to October 2, 2025 in Gorizia, Italy.
 * The workshop **Extending the relational event model** by Ernst Wit, Alessandro Lomi, Jürgen Lerner, Martina Boschi, and Melania Lembo at the _INSNA Sunbelt 2025_, 23-29 June 2025 in Paris, France teaches several basic and advanced concepts on REM and RHEM, including non-linear effects, time-varying effects, polyadic interaction events (hyperevents), and methods to asses the goodness-of-fit.
 * RHEM course at the _International "Winter Course," Theory, Methods and Applications of Personal Networks_ February 3-7, 2025. UAB Egolab, Barcelona, Spain.
@@ -92,6 +92,7 @@ Previously the project was also supported by [Deutsche Forschungsgemeinschaft (D
 ## Third-party material
 Below is a list of potentially useful resources related with eventnet, REM, and/or RHEM created by third parties. 
 
+* [**amorem**](https://franciscorichter.github.io/amorem/) - end-to-end simulation, sampling, feature engineering, model selection, and inference for relational event models (REMs) in R - by Francisco Richter, Martina Boschi, Ernst C. Wit, and Melania Lembo offers, among others, variants for timing and closure effects, effects of global covariates, non-linear and/or time-varying effects, and goodness-of-fit tests.
 * A tutorial-style comprehensive discussion of many aspects and variants of REM is given in: Martina Boschi and Ernst C. Wit (2026). [**Introduction to Relational Event Modelling**](https://arxiv.org/abs/2604.07063). arXiv preprint [_arXiv:2604.07063_](https://arxiv.org/abs/2604.07063).
 * [_Game Changers: A Data-Driven Exploration of Team Design and Network Effects in Board Game Innovation_](https://github.com/creamartin/master_css) by **Martin Koch** illustrates the use of 2-mode RHEM and RHOM for analyzing formation and success of creative teams. 
 * Material of the [**REM 2.0 tutorial**](https://github.com/martinaboschi/REM-tutorial) by **Martina Boschi**, **Ruta Juozaitiene**, and **Edoardo Filippi-Mazzola** covers a basic introduction to REM and many advanced topics, such as non-linear, time-varying, or random effects, global covariates, dyadic and triadic covariates and more. It is recommended to start with the [slides](https://github.com/martinaboschi/REM-tutorial/raw/main/01-REM2point0/00-Theoretical-Slides/Rem%202.0.pdf) and then look up the material (code, data) in the other folders.
