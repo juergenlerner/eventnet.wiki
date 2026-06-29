@@ -117,6 +117,10 @@ Calderoni et al (2025) propose and apply RHEM for multiplex networks given by re
 
 * Francesco Calderoni, Jürgen Lerner, and David Bright. [**The dynamics of criminal collaboration: Multiplex ties in mafia networks**](http://doi.org/10.1111/1745-9125.70026). _Criminology_, 2025. DOI: [http://doi.org/10.1111/1745-9125.70026](http://doi.org/10.1111/1745-9125.70026)
 
+Bright et al (2026) apply RHEM to analyze how actors' formal rank in criminal groups, among others, explains tendencies to participate in crime events of various types and to co-offend with members of different groups.
+
+* David Bright, Jürgen Lerner, Hamid Azizi, Chad Whelan, and Callum D. Jones. [**Co-Offending Networks of Outlaw Motorcycle Gangs: The Relationship Between Rank and Participation in Co-Offending**](https://doi.org/10.1080/01639625.2026.2683997). _Deviant Behavior_, 2026. DOI: [https://doi.org/10.1080/01639625.2026.2683997](https://doi.org/10.1080/01639625.2026.2683997)
+
 ### Coevolution of collaboration and references to prior work
 
 Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in: 
