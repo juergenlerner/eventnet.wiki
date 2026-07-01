@@ -121,6 +121,10 @@ Bright et al (2026) apply RHEM to analyze how actors' formal rank in criminal gr
 
 * David Bright, Jürgen Lerner, Hamid Azizi, Chad Whelan, and Callum D. Jones. [**Co-Offending Networks of Outlaw Motorcycle Gangs: The Relationship Between Rank and Participation in Co-Offending**](https://doi.org/10.1080/01639625.2026.2683997). _Deviant Behavior_, 2026. DOI: [https://doi.org/10.1080/01639625.2026.2683997](https://doi.org/10.1080/01639625.2026.2683997)
 
+Diviák and Lerner (2026) is a tutorial-style introductory paper for typical use cases of RHEM in criminology. It covers methods for two frequent types of criminal networks: co-offending networks and communication/coordination networks in criminology.
+
+* Tomáš Diviák and Jürgen Lerner: [**Introduction to using relational hyperevent models to study criminal networks**](https://doi.org/10.1080/17440572.2026.2689945). _Global Crime_, 2026. [https://doi.org/10.1080/17440572.2026.2689945](https://doi.org/10.1080/17440572.2026.2689945)
+
 ### Coevolution of collaboration and references to prior work
 
 Variants of RHEM for modeling the coevolution of coauthoring networks and citation networks, as discussed in [this tutorial](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)), are proposed in: 
