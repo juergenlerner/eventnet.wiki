@@ -6,7 +6,7 @@ Eventnet two provides extended functionality to model such multi-mode hyperevent
 
 This tutorial provides a first introduction to GRHEM. It is recommended to first read, or be otherwise familiar with, three other RHEM tutorials, in particular: the [RHEM first steps tutorial](https://github.com/juergenlerner/eventnet/wiki/RHEM-first-steps-(tutorial)), the tutorial for [directed RHEM](https://github.com/juergenlerner/eventnet/wiki/Directed-RHEM-for-multicast-interaction-(tutorial)), and the tutorial for the [co-evolution of collaboration and reference networks](https://github.com/juergenlerner/eventnet/wiki/Coevolution-of-collaboration-and-references-to-prior-work-(tutorial)). This tutorial uses a tiny made-up data set on generalized hyperevents representing paper publication and it illustrates the use of eventnet two with the graphical user interface (GUI). As before, it is also possible to execute eventnet with a given configuration file from the command line (as described [here](https://github.com/juergenlerner/eventnet/wiki)), without opening the GUI, and for larger data sets this is even the recommended way.
 
-## Input data format for generalized hyperevents
+## Data format for generalized hyperevents
 
 To specify a sequence of generalized hyperevents, to be processed with eventnet, we need to extend CSV files by one additional column, giving the **parent event id** that binds the various sub-hyperedges constituting a generalized hyperevent. We illustrate this by a made-up data set on two paper publication events, each of which gives information on the paper's authors, references, keywords, and editor.
 
