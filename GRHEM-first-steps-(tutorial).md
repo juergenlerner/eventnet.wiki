@@ -56,9 +56,11 @@ The additional column `parent.id` binds together those hyperedges that belong to
 ```
 The authors (`scientist.2` and `scientist.3`) and references (`article.1` through `article.3`) of that generalized hyperevent would still be linked to the other nodes of the same generalized hyperevent, that is, to the published paper `article.5`, to its keywords, and to its editor, simply because they all have the same parent event id. It is not even necessary that there is any node representing a generalized hyperevent - although this useful in the case of paper publication events, since the node representing a published paper becomes a possible reference for subsequent papers.
 
-To define generalized hyperevents in the eventnet GUI, we first have to indicate the column representing the parent event id in the events tab as shown below.
+To define the structure of generalized hyperevents in the eventnet GUI, we first indicate the number of different node types, and their names, in the events tab as shown below.
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/screenshot_GHE_events.png" width="800px" alt="defining the column representing the parent event id for generalized hyperevents" />
+
+In our example, we have nodes representing `papers`, `scientists`, and `keywords`. Note that the papers can appear in two different event positions (as the published paper or as the cited paper in the references of another paper) and the scientists can also appear in two positions (as authors or editors of papers). The five different event types (`editor`, `publication`, `reference`, `author`, and `keyword`) and the node sets that are linked by them can be specified in the same way as explained in prior RHEM tutorials (see the screenshot above). For example, the events that have the type `reference` link papers to papers and the events of type `author` link papers to scientists. Note that events of type `publication` are the only ones that allow loops since they link the published paper to itself (compare the data snipped above). To define settings specific for generalized hyperevents we have to select a column that defines the `PARENT_EVENT_ID`, compare the screenshot above. Only if this column is defined, some other settings specific for GHE will become available. (There is another setting for the `ROOT_EVENT_ID` which is currently unused but will be used in future versions of eventnet.)
 
 We can then define the type (`publication` in the given example) for generalized hyperevents in the dialog shown the the following image.
 
