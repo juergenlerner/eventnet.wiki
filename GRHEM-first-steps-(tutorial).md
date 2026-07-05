@@ -62,4 +62,4 @@ To define generalized hyperevents in the eventnet GUI, we first have to indicate
 
 We can then define the type (`publication` in the given example) for generalized hyperevents in the dialog shown the the following image.
 
-<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/screenshot_create_GHE_type.png" width="800px" alt="defining a type for generalized hyperevents" />
+<img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/screenshot_GHE_create_GHE_type.png" width="800px" alt="defining a type for generalized hyperevents" />
