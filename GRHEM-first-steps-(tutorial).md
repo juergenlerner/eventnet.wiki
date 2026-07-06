@@ -94,3 +94,5 @@ The non-events for a GRHEM are sampled as defined by a GHE observation. Currentl
 
 <img src="https://github.com/juergenlerner/eventnet/blob/master/img/wiki/screenshot_GHE_create_obs.png" width="800px" alt="defining an observation for generalized hyperevents" />
 
+Once the configuration for GRHEM is fully specified, it can be executed from the GUI or from a command line. Its output table(s) can then be used to fit models with standard statistical software, e.g., `coxph()` in the R-package `survival`, as it is explained in many other tutorials. Thus, GRHEM are not different (to REM or RHEM) from the point of view of the statistical modeling framework - but they allow to specify much more complex effects, interacting any number of event positions, given as hyperedge covariates computed by eventnet.
+
