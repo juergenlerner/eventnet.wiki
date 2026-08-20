@@ -45,6 +45,12 @@ Being technically related to the two papers above, but much more focused on the 
 
 * Marco Tonellato, Stefano Tasselli, Guido Conaldi, Jürgen Lerner, and Alessandro Lomi (2023). [A Microstructural Approach to Self-Organizing: The Emergence of Attention Networks](https://doi.org/10.1287/orsc.2023.1674). _Organization Science_. 
 
+### Communication networks (dyadic)
+
+Radhitio et al. (2026) fit REM to communication networks of a ransomware group with an emphasis on how communication patterns (REM effects) change over time.
+
+* Giovanni Radhitio Putra Sadewo, David Bright, Chad Whelan, and Jürgen Lerner. [**Managing Conti: Temporal Dynamics of Managerial Communication in a Ransomware Group**](https://doi.org/10.1177/08944393261478555). _Social Science Computer Review_, 2026. DOI: [https://doi.org/10.1177/08944393261478555](https://doi.org/10.1177/08944393261478555)
+
 ### Animal collective behavior
 
 The article below applies REM to analyze data from a feeding experiment with wild jackdaws that have been randomly assigned to two groups. Individuals appearing at specially prepared feeders with a member of their own group get access to high quality food (whereas they get low quality food if they turn to the feeders alone and no food at all if they arrive with a member of the other group). REM have been used to analyze how interaction probabilities change as individuals learn which peers provide the best reward. As a novel methodological contribution, the article designed a variety of permutation procedures to generate controls (i.e., dyads that could have interacted, but did not).
