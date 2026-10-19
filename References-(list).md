@@ -119,9 +119,10 @@ The following article introduces a variation of RHEM for two-mode, geo-located c
 
 * David Bright, Jürgen Lerner, Giles Oatley, and Chad Whelan. [**Assessing the geospatial dispersion of crime events in co-offending networks**](https://doi.org/10.1080/17440572.2025.2537146). _Global Crime_, 2025. [https://doi.org/10.1080/17440572.2025.2537146](https://doi.org/10.1080/17440572.2025.2537146)
 
-Calderoni et al (2025) propose and apply RHEM for multiplex networks given by relational hyperevents of two different types: meetings and phone calls. This data allows to test if and how meetings precede communication and vice versa.
+Calderoni et al (2025) propose and apply RHEM for multiplex networks given by relational hyperevents of two different types: meetings and phone calls. This data allows to test if and how meetings precede communication and vice versa. Diviák et al. 2026 extend this multiplex analysis to co-offending events.
 
 * Francesco Calderoni, Jürgen Lerner, and David Bright. [**The dynamics of criminal collaboration: Multiplex ties in mafia networks**](http://doi.org/10.1111/1745-9125.70026). _Criminology_, 2025. DOI: [http://doi.org/10.1111/1745-9125.70026](http://doi.org/10.1111/1745-9125.70026)
+* Tomáš Diviák, Caterina Paternoster, Jürgen Lerner, and Francesco Calderoni. [**Exploring the dynamic interplay between communication and co-offending using relational hyperevent data on an Italian mafia network**](https://doi.org/10.1007/s12117-026-09626-3). _Trends in Organized Crime_, 2026. DOI: [https://doi.org/10.1007/s12117-026-09626-3](https://doi.org/10.1007/s12117-026-09626-3)
 
 Bright et al (2026) apply RHEM to analyze how actors' formal rank in criminal groups, among others, explains tendencies to participate in crime events of various types and to co-offend with members of different groups.
 
